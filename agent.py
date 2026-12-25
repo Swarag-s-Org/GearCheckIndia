@@ -1,18 +1,20 @@
 """Instagram news agent with Telegram review.
 
-  python agent.py draft   fetch RSS feeds -> Claude picks one story and writes the card text +
-                          caption -> render an original news card -> send it to you on Telegram
-                          with Approve / Reject buttons.
-  python agent.py check   read your Telegram button taps -> expire stale drafts -> publish the
-                          oldest approved draft via the Instagram Graph API (within daily caps).
+  python agent.py draft   (hourly) handle pending taps, then fetch RSS feeds -> Claude picks 1-4
+                          stories and writes the slide text + caption -> render cards, source-photo
+                          versions and a cover -> send the draft to you on Telegram, where you set
+                          each slide to photo / card / drop, then Post or Reject.
+  python agent.py check   listen for your Telegram taps (LISTEN_SECONDS) -> expire stale drafts ->
+                          publish approved drafts via the Instagram Graph API (single post or carousel).
   python agent.py telegram-setup   print the chat id of whoever messaged your bot.
 
-Nothing is posted to Instagram without your Approve tap.
+Nothing is posted to Instagram without your Post tap.
 
 Env vars (see README): CLAUDE_CODE_OAUTH_TOKEN (your Claude subscription, from `claude setup-token`;
-or ANTHROPIC_API_KEY instead), CLAUDE_BIN (path to the claude CLI if not on PATH), IG_USER_ID, IG_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN,
-TELEGRAM_CHAT_ID, optional CLOUDINARY_CLOUD_NAME/_API_KEY/_API_SECRET, CLAUDE_MODEL,
-GRAPH_API_VERSION, DRY_RUN=1 (draft: render + print only), NO_AI=1 (skip Claude; layout tests).
+or ANTHROPIC_API_KEY instead), CLAUDE_BIN (path to the claude CLI if not on PATH), IG_USER_ID,
+IG_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, optional CLOUDINARY_CLOUD_NAME/_API_KEY/
+_API_SECRET, CLAUDE_MODEL, GRAPH_API_VERSION, LISTEN_SECONDS, DRY_RUN=1 (draft: render + print
+only), NO_AI=1 (skip Claude; layout tests).
 """
 import hashlib
 import html
@@ -23,17 +25,15 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import feedparser
 import requests
-
-from io import BytesIO
-
 from PIL import Image
 
-from card import render_card, render_photo_card
+from card import render_card, render_cover, render_photo_card
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -46,6 +46,8 @@ MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 GRAPH = f"https://graph.facebook.com/{os.environ.get('GRAPH_API_VERSION', 'v23.0')}"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; news-card-bot/1.0)"}
 OPEN = ("pending", "approved")
+NUM = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+MAX_STORIES = int(CONFIG.get("max_stories_per_post", 4))
 
 
 def log(msg: str) -> None:
@@ -61,10 +63,22 @@ def local_date(iso: str):
 
 
 # ---------------------------------------------------------------- state
+def _normalize(d: dict) -> dict:
+    """Older single-story drafts -> the slide-based format."""
+    if "slides" not in d:
+        d["slides"] = [{
+            "id": d["id"], "title": d["title"], "category": d["category"], "source": d["source"],
+            "link": d["link"], "headline": d["headline"], "blurb": None, "card": d["card"],
+            "photo_card": d.get("photo_card"), "choice": "photo" if d.get("use_photo") else "card"}]
+        d["legacy_caption"], d["legacy_caption_photo"] = d.get("caption"), d.get("caption_photo")
+    return d
+
+
 def load_state() -> dict:
     state = {"drafts": [], "tg_offset": 0}
     if STATE_PATH.exists():
         state.update(json.loads(STATE_PATH.read_text(encoding="utf-8")))
+    state["drafts"] = [_normalize(d) for d in state["drafts"]]
     return state
 
 
@@ -77,6 +91,12 @@ def save_state(state: dict) -> None:
 def posted_today(state: dict) -> list[dict]:
     today = datetime.now(TZ).date()
     return [d for d in state["drafts"] if d["status"] == "posted" and local_date(d["posted_at"]) == today]
+
+
+def all_slides(state: dict):
+    for d in state["drafts"]:
+        for s in d["slides"]:
+            yield d, s
 
 
 # ---------------------------------------------------------------- Telegram
@@ -110,6 +130,41 @@ def close_buttons(d: dict, note: str) -> None:
                      {"text": note, "callback_data": "noop"}]]})
 
 
+def kept(d: dict) -> list[dict]:
+    return [s for s in d["slides"] if s["choice"] != "drop"]
+
+
+def controls(d: dict) -> tuple[str, dict]:
+    """Text + buttons of the draft's review message, reflecting the current slide choices."""
+    expires = datetime.fromisoformat(d["created_at"]).astimezone(TZ) + timedelta(hours=CONFIG["draft_expiry_hours"])
+    k = kept(d)
+    multi = len(d["slides"]) > 1
+    lines = [f"📝 Draft · {len(d['slides'])} stor{'ies' if multi else 'y'} · expires {expires:%d %b %H:%M}", ""]
+    if multi:
+        for n, s in enumerate(d["slides"]):
+            mark = {"photo": "🖼 photo", "card": "🗂 card", "drop": "🚫 dropped"}[s["choice"]]
+            lines.append(f"{NUM[n]} {s['headline']} ({s['source']}) → {mark}")
+        lines += ["", f"Will post: {'carousel of ' + str(len(k) + 1) + ' slides (cover + ' + str(len(k)) + ')' if len(k) > 1 else ('single post' if k else 'nothing – all dropped')}", ""]
+    lines += ["— caption —", build_caption(d)]
+    rows = []
+    for n, s in enumerate(d["slides"]):
+        tag = NUM[n] if multi else ""
+        row = []
+        if s.get("photo_card"):
+            row.append({"text": f"{tag} 🖼 Photo{' ✓' if s['choice'] == 'photo' else ''}".strip(),
+                        "callback_data": f"s:{d['id']}:{n}:p"})
+        row.append({"text": f"{tag} 🗂 Card{' ✓' if s['choice'] == 'card' else ''}".strip(),
+                    "callback_data": f"s:{d['id']}:{n}:c"})
+        if multi:
+            row.append({"text": f"{tag} 🚫 Drop{' ✓' if s['choice'] == 'drop' else ''}".strip(),
+                        "callback_data": f"s:{d['id']}:{n}:x"})
+        rows.append(row)
+    post_label = f"✅ Post carousel ({len(k) + 1} slides)" if len(k) > 1 else "✅ Post"
+    rows.append([{"text": post_label, "callback_data": f"a:{d['id']}"},
+                 {"text": "❌ Reject", "callback_data": f"r:{d['id']}"}])
+    return "\n".join(lines)[:4096], {"inline_keyboard": rows}
+
+
 # ---------------------------------------------------------------- feeds
 def clean(text: str, limit: int) -> str:
     text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
@@ -121,7 +176,9 @@ def story_id(link: str, title: str) -> str:
 
 
 def fetch_candidates(state: dict) -> list[dict]:
-    seen = {d["id"] for d in state["drafts"]} | {d["title"].lower() for d in state["drafts"]}
+    seen = set()
+    for _, s in all_slides(state):
+        seen |= {s["id"], s["title"].lower()}
     cutoff = now_utc() - timedelta(hours=CONFIG["lookback_hours"])
     out = []
     for feed in CONFIG["feeds"]:
@@ -189,64 +246,85 @@ def fetch_source_photo(story: dict) -> Image.Image | None:
 # ---------------------------------------------------------------- Claude
 CATEGORY_KEYS = list(CONFIG["categories"])
 
-SYSTEM = f"""You are the editor of an Instagram news page that posts neutral, factual news cards.
+SYSTEM = f"""You are the editor of an Instagram news page.
 The page: {CONFIG.get("page_description", CONFIG["brand_name"])}.
-From the candidate stories, choose at most ONE to draft now, then write the card text and caption.
+Every hour you pick the news worth posting from the candidate stories. One post can hold 1 to {MAX_STORIES} stories:
+a single story becomes a normal post; 2-{MAX_STORIES} stories become a carousel (cover slide + one slide per story).
 A human editor reviews every draft before it is posted.
 
-Rules:
-- Use ONLY facts stated in the candidate's title and summary. Never add numbers, prices, specs, names, quotes or dates that are not there. If the summary is too thin to write an accurate card, pick another story or skip.
-- Neutral, plain-language tone. No opinions, no clickbait, no emojis in the headline. Attribute claims ("the company said", "according to the report") the way the source does. Clearly label spy shots, leaks and rumoured launches as unconfirmed.
+Choosing:
+- Pick only stories that are genuinely worth posting; never pad the carousel. One strong story is better than four weak ones. Order them most important first.
 - Prefer stories Indian tech and auto fans care about: India launches and prices, bookings and deliveries, sales figures, recalls, EV policy and charging, and major global tech or auto news. Prefer categories ({", ".join(CATEGORY_KEYS)}) with fewer drafts today, so the page stays balanced.
-- Do NOT pick: a story that duplicates or closely follows one already drafted (see recent drafts), live blogs, opinion pieces, reviews or comparisons, deals/discount/coupon posts, sponsored or promotional items, buying guides, quizzes, or stories centred on fatal crashes or graphic injuries.
-- If nothing is suitable, set post=false and explain in reason.
+- Each story must be a different event. Do NOT pick: anything that duplicates or closely follows a recently drafted headline, live blogs, opinion pieces, reviews or comparisons, deals/discount/coupon posts, sponsored or promotional items, buying guides, quizzes, or stories centred on fatal crashes or graphic injuries.
+- If nothing is suitable, set post=false, stories=[], and explain in reason.
+
+Accuracy:
+- Use ONLY facts stated in each candidate's title and summary. Never add numbers, prices, specs, names, quotes or dates that are not there.
+- Attribute claims ("the company said", "according to the report") the way the source does. Clearly mark spy shots, leaks and rumoured launches as unconfirmed.
 
 Output fields:
-- category: one of {", ".join(CATEGORY_KEYS)}. tech = gadgets, phones, AI, software, internet; cars = cars and SUVs (incl. hybrids); bikes = motorcycles and scooters (incl. electric two-wheelers only if the story is mainly about the bike itself); ev = electric cars, EV policy, batteries and charging.
-- headline: max 90 characters, sentence case, accurate.
-- summary: 2-3 short sentences, max 260 characters, for the card image.
-- caption: the Instagram caption, max 700 characters, written like a friendly enthusiast talking to fellow fans (still only source facts):
-  * line 1: a short, engaging hook (may use 1 fitting emoji), not a copy of the headline;
-  * then 2-3 short sentences in plain, conversational language explaining what happened and why it matters to Indian buyers/users;
-  * last line: one natural question inviting comments (e.g. "Would you pick this over the Creta?").
-  Use line breaks between these parts. Max 3 emojis in total. No hashtags or source line in it. Keep unconfirmed details clearly marked as unconfirmed.
+- stories: list of 0-{MAX_STORIES} items, each with:
+  * candidate_index: index of the candidate;
+  * category: one of {", ".join(CATEGORY_KEYS)}. tech = gadgets, phones, AI, software, internet; cars = cars and SUVs (incl. hybrids); bikes = motorcycles and scooters; ev = electric cars, EV policy, batteries and charging;
+  * headline: max 90 characters, sentence case, neutral, accurate, no emojis;
+  * summary: 2-3 short neutral sentences, max 260 characters, printed on the slide;
+  * blurb: the story's part of the caption, conversational, like a friendly enthusiast talking to fellow fans. 1-2 short sentences when there are several stories; 2-3 when it is the only story. Say why it matters to Indian buyers/users where the facts allow.
+- cover_title: max 40 characters, a catchy neutral title for the cover slide naming the main subjects (e.g. "Royal Enfield, Skoda & a Kia milestone"). Used only for carousels.
+- hook: the caption's first line: short and engaging, may use 1 fitting emoji, not a copy of a headline.
+- question: one natural question inviting comments (e.g. "Which of these would you pick?").
 - hashtags: 4-8 relevant hashtags without the # sign, no spaces.
-- candidate_index: index of the chosen candidate (-1 if post=false)."""
+Max 4 emojis across hook, blurbs and question."""
 
-SCHEMA = {
+STORY_SCHEMA = {
     "type": "object",
     "properties": {
-        "post": {"type": "boolean"},
         "candidate_index": {"type": "integer"},
         "category": {"type": "string", "enum": CATEGORY_KEYS},
         "headline": {"type": "string"},
         "summary": {"type": "string"},
-        "caption": {"type": "string"},
+        "blurb": {"type": "string"},
+    },
+    "required": ["candidate_index", "category", "headline", "summary", "blurb"],
+    "additionalProperties": False,
+}
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "post": {"type": "boolean"},
+        "stories": {"type": "array", "items": STORY_SCHEMA},
+        "cover_title": {"type": "string"},
+        "hook": {"type": "string"},
+        "question": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}},
         "reason": {"type": "string"},
     },
-    "required": ["post", "candidate_index", "category", "headline", "summary", "caption", "hashtags", "reason"],
+    "required": ["post", "stories", "cover_title", "hook", "question", "hashtags", "reason"],
     "additionalProperties": False,
 }
 
 
-def choose_story(candidates: list[dict], state: dict) -> dict | None:
+def choose_stories(candidates: list[dict], state: dict) -> dict | None:
     today = datetime.now(TZ).date()
-    todays = [d for d in state["drafts"] if local_date(d["created_at"]) == today]
-    counts = {c: sum(d["category"] == c for d in todays) for c in CONFIG["categories"]}
-    recent = [d["title"] for d in state["drafts"]
-              if datetime.fromisoformat(d["created_at"]) > now_utc() - timedelta(hours=48)]
+    counts = {c: 0 for c in CONFIG["categories"]}
+    recent = []
+    for d, s in all_slides(state):
+        if local_date(d["created_at"]) == today and s["category"] in counts:
+            counts[s["category"]] += 1
+        if datetime.fromisoformat(d["created_at"]) > now_utc() - timedelta(hours=48):
+            recent.append(s["title"])
     listing = [{"index": i, **{k: c[k] for k in ("section", "source", "title", "summary", "hours_ago")}}
                for i, c in enumerate(candidates)]
 
     if NO_AI:  # layout testing only - no editorial judgement
-        c = candidates[0]
-        return {"post": True, "candidate_index": 0, "headline": c["title"][:90],
-                "category": "tech" if c["section"] == "tech" else "cars",
-                "summary": c["summary"][:260] or c["title"], "caption": c["summary"][:600],
-                "hashtags": ["news", c["section"]], "reason": "NO_AI test mode"}
+        picks = candidates[:3]
+        return {"post": True, "reason": "NO_AI test mode", "cover_title": "Test roundup",
+                "hook": "Here's what's new 👇", "question": "Which one caught your eye?",
+                "hashtags": ["news", "tech", "auto"],
+                "stories": [{"candidate_index": i, "category": "tech" if c["section"] == "tech" else "cars",
+                             "headline": c["title"][:90], "summary": c["summary"][:260] or c["title"],
+                             "blurb": c["title"]} for i, c in enumerate(picks)]}
 
-    user = (f"Drafts today by category: {json.dumps(counts)}\n"
+    user = (f"Stories drafted today by category: {json.dumps(counts)}\n"
             f"Recently drafted headlines (avoid duplicates): {json.dumps(recent, ensure_ascii=False)}\n\n"
             f"Candidates:\n{json.dumps(listing, ensure_ascii=False, indent=1)}")
     if os.environ.get("ANTHROPIC_API_KEY"):
@@ -303,7 +381,6 @@ def ask_claude_api(user: str) -> dict | None:
     except anthropic.APIConnectionError as e:
         log(f"Could not reach Claude API: {e}")
         raise
-
     if resp.stop_reason in ("refusal", "max_tokens"):
         log(f"Claude stopped with {resp.stop_reason}; skipping this run")
         return None
@@ -314,18 +391,51 @@ def validate(choice: dict | None, candidates: list[dict]) -> dict | None:
     if not choice or not choice.get("post"):
         log(f"Nothing to draft: {choice.get('reason') if choice else 'no decision'}")
         return None
-    i = choice["candidate_index"]
-    if (not (0 <= i < len(candidates)) or choice.get("category") not in CONFIG["categories"]
-            or not choice["headline"].strip() or not choice["summary"].strip()):
-        log(f"Invalid choice from model, skipping: {choice}")
+    stories, used = [], set()
+    for s in choice.get("stories", []):
+        i = s.get("candidate_index", -1)
+        if (0 <= i < len(candidates) and i not in used and s.get("category") in CONFIG["categories"]
+                and s.get("headline", "").strip() and s.get("summary", "").strip()):
+            used.add(i)
+            stories.append({**s, "headline": s["headline"].strip()[:120],
+                            "summary": s["summary"].strip()[:400], "blurb": s.get("blurb", "").strip()})
+    if not stories:
+        log(f"No valid stories in model output, skipping: {choice}")
         return None
+    choice["stories"] = stories[:MAX_STORIES]
     choice["hashtags"] = ["#" + t for t in (re.sub(r"[^\w]", "", t) for t in choice["hashtags"][:8]) if t]
-    choice["headline"] = choice["headline"].strip()[:120]
-    choice["summary"] = choice["summary"].strip()[:400]
+    choice["cover_title"] = (choice.get("cover_title") or "This hour in tech & auto").strip()[:60]
     return choice
 
 
+# ---------------------------------------------------------------- captions
+def build_caption(d: dict) -> str:
+    k = kept(d)
+    if not k:
+        return "(all slides dropped)"
+    if len(k) == 1 and d.get("legacy_caption"):
+        return d["legacy_caption_photo"] if k[0]["choice"] == "photo" and d.get("legacy_caption_photo") else d["legacy_caption"]
+    tags = " ".join(d["hashtags"])
+    if len(k) == 1:
+        s = k[0]
+        credit = "Source & 📷 Image" if s["choice"] == "photo" else "Source"
+        return f"{d['hook']}\n\n{s['blurb']}\n\n{d['question']}\n\n{credit}: {s['source']}\n{s['link']}\n\n{tags}"[:2200]
+    body = "\n\n".join(f"{NUM[n]} {s['blurb']}" for n, s in enumerate(k))
+    sources = "\n".join(f"{NUM[n]} {s['source']}{' (📷 image)' if s['choice'] == 'photo' else ''}: {s['link']}"
+                        for n, s in enumerate(k))
+    cap = f"{d['hook']}\n\n{body}\n\n{d['question']}\n\nSources:\n{sources}\n\n{tags}"
+    if len(cap) > 2200:  # drop the links before cutting text
+        sources = "\n".join(f"{NUM[n]} {s['source']}{' (📷 image)' if s['choice'] == 'photo' else ''}"
+                            for n, s in enumerate(k))
+        cap = f"{d['hook']}\n\n{body}\n\n{d['question']}\n\nSources:\n{sources}\n\n{tags}"
+    return cap[:2200]
+
+
 # ---------------------------------------------------------------- hosting
+def git(*args: str) -> None:
+    subprocess.run(["git", *args], cwd=ROOT, check=True)
+
+
 def host_image(path: Path) -> str:
     if os.environ.get("CLOUDINARY_CLOUD_NAME"):
         cloud = os.environ["CLOUDINARY_CLOUD_NAME"]
@@ -340,16 +450,23 @@ def host_image(path: Path) -> str:
         r.raise_for_status()
         return r.json()["secure_url"]
 
-    # Default: the card was committed to this (public) repo by the draft run; use its raw URL.
+    # Default: serve from this (public) repo. Images made in this run are pushed first.
     repo, branch = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME", "main")
     if not repo:
         raise RuntimeError("No image host: set CLOUDINARY_* or run inside GitHub Actions (public repo).")
-    url = f"https://raw.githubusercontent.com/{repo}/{branch}/{path.relative_to(ROOT).as_posix()}"
-    for _ in range(12):
+    rel = path.relative_to(ROOT).as_posix()
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", rel], cwd=ROOT, capture_output=True).returncode == 0
+    if not tracked:
+        git("add", rel)
+        git("commit", "-q", "-m", f"image: {path.name}")
+        git("pull", "-q", "--rebase", "--autostash")
+        git("push", "-q")
+    url = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}"
+    for _ in range(18):
         if requests.head(url, timeout=10).status_code == 200:
             return url
         time.sleep(5)
-    raise RuntimeError(f"Card not reachable at {url} (is the repo public?)")
+    raise RuntimeError(f"Image not reachable at {url} (is the repo public?)")
 
 
 # ---------------------------------------------------------------- Instagram
@@ -364,24 +481,57 @@ def graph(method: str, path: str, **params) -> dict:
     return body
 
 
-def publish(image_url: str, caption: str) -> str:
-    ig = os.environ["IG_USER_ID"]
-    container = graph("POST", f"{ig}/media", image_url=image_url, caption=caption)["id"]
-    for _ in range(30):
+def wait_ready(container: str) -> None:
+    for _ in range(40):
         status = graph("GET", container, fields="status_code").get("status_code")
         if status == "FINISHED":
-            break
+            return
         if status in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Media container {status}")
         time.sleep(3)
+    raise RuntimeError("Media container not ready after 2 minutes")
+
+
+def publish(image_urls: list[str], caption: str) -> str:
+    """One image -> single post; 2-10 images -> carousel. Returns the permalink."""
+    ig = os.environ["IG_USER_ID"]
+    if len(image_urls) == 1:
+        container = graph("POST", f"{ig}/media", image_url=image_urls[0], caption=caption)["id"]
+    else:
+        children = []
+        for url in image_urls:
+            cid = graph("POST", f"{ig}/media", image_url=url, is_carousel_item="true")["id"]
+            wait_ready(cid)
+            children.append(cid)
+        container = graph("POST", f"{ig}/media", media_type="CAROUSEL",
+                          children=",".join(children), caption=caption)["id"]
+    wait_ready(container)
     media_id = graph("POST", f"{ig}/media_publish", creation_id=container)["id"]
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
 
 
 # ---------------------------------------------------------------- draft mode
+def in_quiet_hours() -> bool:
+    start, end = CONFIG.get("quiet_hours", [23, 7])
+    h = datetime.now(TZ).hour
+    return (start <= h or h < end) if start > end else (start <= h < end)
+
+
+def cover_for(d: dict, slides: list[dict], name: str) -> Path:
+    when = datetime.fromisoformat(d["created_at"]).astimezone(TZ)
+    return render_cover(
+        CARDS_DIR / name, title=d["cover_title"], kicker=f"Roundup · {when:%d %b, %I %p}".replace(" 0", " "),
+        items=[(CONFIG["categories"][s["category"]]["label"], CONFIG["categories"][s["category"]]["color"],
+                s["headline"]) for s in slides],
+        brand_name=CONFIG["brand_name"], brand=CONFIG["brand_handle"])
+
+
 def run_draft(state: dict) -> int:
     today = datetime.now(TZ).date()
     if not DRY_RUN:
+        if in_quiet_hours():
+            log("Quiet hours; no new drafts.")
+            return 0
         if len([d for d in state["drafts"] if local_date(d["created_at"]) == today]) >= CONFIG["max_drafts_per_day"]:
             log("Daily draft limit reached.")
             return 0
@@ -396,68 +546,72 @@ def run_draft(state: dict) -> int:
     if not candidates:
         log("No fresh stories.")
         return 0
-    choice = validate(choose_story(candidates, state), candidates)
+    choice = validate(choose_stories(candidates, state), candidates)
     if not choice:
         return 0
-    story = candidates[choice["candidate_index"]]
-    story["category"] = choice["category"]
-    cat = CONFIG["categories"][story["category"]]
-    log(f"Drafting [{story['category']}] {story['source']}: {story['title']}")
 
-    stem = f"{datetime.now(TZ):%Y%m%d-%H%M}-{story['id'][:8]}"
-    card = render_card(
-        CARDS_DIR / f"{stem}.jpg",
-        headline=choice["headline"], summary=choice["summary"], category_label=cat["label"],
-        accent=cat["color"], source=story["source"], date_text=f"{datetime.now(TZ):%d %b %Y}",
-        brand=CONFIG["brand_handle"])
-    photo_card = None
-    photo = fetch_source_photo(story)
-    if photo is not None:
-        photo_card = render_photo_card(
-            CARDS_DIR / f"{stem}-photo.jpg", photo, headline=choice["headline"], summary=choice["summary"],
-            category_label=cat["label"], accent=cat["color"], source=story["source"],
-            brand=CONFIG["brand_handle"])
-    else:
-        log("No usable source photo; card version only.")
+    created = now_utc()
+    stem = f"{created.astimezone(TZ):%Y%m%d-%H%M}"
+    did = hashlib.sha1("".join(candidates[s["candidate_index"]]["id"] for s in choice["stories"]).encode()).hexdigest()[:12]
+    slides = []
+    for n, s in enumerate(choice["stories"], 1):
+        story = candidates[s["candidate_index"]]
+        cat = CONFIG["categories"][s["category"]]
+        log(f"Slide {n}: [{s['category']}] {story['source']}: {story['title']}")
+        card = render_card(CARDS_DIR / f"{stem}-{did}-{n}.jpg", headline=s["headline"], summary=s["summary"],
+                           category_label=cat["label"], accent=cat["color"], source=story["source"],
+                           date_text=f"{created.astimezone(TZ):%d %b %Y}", brand=CONFIG["brand_handle"])
+        photo = fetch_source_photo(story)
+        photo_card = None
+        if photo is not None:
+            photo_card = render_photo_card(CARDS_DIR / f"{stem}-{did}-{n}-photo.jpg", photo, headline=s["headline"],
+                                           summary=s["summary"], category_label=cat["label"], accent=cat["color"],
+                                           source=story["source"], brand=CONFIG["brand_handle"])
+        slides.append({"id": story["id"], "title": story["title"], "category": s["category"],
+                       "source": story["source"], "link": story["link"], "headline": s["headline"],
+                       "summary": s["summary"], "blurb": s["blurb"],
+                       "card": card.relative_to(ROOT).as_posix(),
+                       "photo_card": photo_card.relative_to(ROOT).as_posix() if photo_card else None,
+                       "choice": "card"})
 
-    tags = " ".join(choice["hashtags"])
-    body = choice["caption"].strip()
-    caption = f"{body}\n\nSource: {story['source']}\n{story['link']}\n\n{tags}"[:2200]
-    caption_photo = f"{body}\n\nSource & 📷 Image: {story['source']}\n{story['link']}\n\n{tags}"[:2200]
+    d = {"id": did, "status": "pending", "created_at": created.isoformat(), "slides": slides,
+         "cover_title": choice["cover_title"], "hook": choice["hook"].strip(),
+         "question": choice["question"].strip(), "hashtags": choice["hashtags"],
+         "headline": choice["cover_title"] if len(slides) > 1 else slides[0]["headline"]}
+    cover = cover_for(d, slides, f"{stem}-{did}-cover.jpg") if len(slides) > 1 else None
 
     if DRY_RUN:
-        log(f"DRY RUN - card: {card}\n         photo version: {photo_card}\n"
-            f"----- caption -----\n{caption}\n-------------------")
+        log(f"DRY RUN - {len(slides)} stories; cover: {cover}")
+        for s in slides:
+            log(f"   card {s['card']} | photo {s['photo_card']}")
+        log(f"----- caption (all cards) -----\n{build_caption(d)}\n-------------------")
         return 0
 
     chat = os.environ["TELEGRAM_CHAT_ID"]
-    sid = story["id"]
-    if photo_card:
-        with photo_card.open("rb") as p, card.open("rb") as c:
-            tg("sendMediaGroup", files={"p": p, "c": c}, chat_id=chat, media=[
-                {"type": "photo", "media": "attach://p", "caption": "🖼 Photo version"},
-                {"type": "photo", "media": "attach://c", "caption": "🗂 Card version"}])
-        buttons = [[{"text": "✅ Post card", "callback_data": f"a:{sid}"},
-                    {"text": "🖼 Post with photo", "callback_data": f"p:{sid}"}],
-                   [{"text": "❌ Reject", "callback_data": f"r:{sid}"}]]
-    else:
-        with card.open("rb") as c:
-            tg("sendPhoto", files={"photo": c}, chat_id=chat, caption="🗂 Card (no usable source photo)")
-        buttons = [[{"text": "✅ Post card", "callback_data": f"a:{sid}"},
-                    {"text": "❌ Reject", "callback_data": f"r:{sid}"}]]
-    expires = datetime.now(TZ) + timedelta(hours=CONFIG["draft_expiry_hours"])
-    header = f"📝 Draft · {cat['label']} · {story['source']} · expires {expires:%d %b %H:%M}\n\n"
-    msg = tg("sendMessage", chat_id=chat, text=(header + caption)[:4096],
-             disable_web_page_preview=True, reply_markup={"inline_keyboard": buttons})
-    state["drafts"].append({
-        "id": sid, "title": story["title"], "category": story["category"],
-        "source": story["source"], "link": story["link"], "headline": choice["headline"],
-        "caption": caption, "caption_photo": caption_photo,
-        "card": card.relative_to(ROOT).as_posix(),
-        "photo_card": photo_card.relative_to(ROOT).as_posix() if photo_card else None,
-        "status": "pending", "created_at": now_utc().isoformat(), "tg_message_id": msg["message_id"],
-    })
-    log("Draft sent to Telegram for review.")
+    media, files = [], {}
+    if cover:
+        files["cover"] = cover.open("rb")
+        media.append({"type": "photo", "media": "attach://cover", "caption": "Cover"})
+    for n, s in enumerate(slides):
+        tag = NUM[n] if len(slides) > 1 else ""
+        if s["photo_card"]:
+            files[f"p{n}"] = (ROOT / s["photo_card"]).open("rb")
+            media.append({"type": "photo", "media": f"attach://p{n}", "caption": f"{tag} 🖼 photo".strip()})
+        files[f"c{n}"] = (ROOT / s["card"]).open("rb")
+        media.append({"type": "photo", "media": f"attach://c{n}", "caption": f"{tag} 🗂 card".strip()})
+    try:
+        if len(media) == 1:
+            tg("sendPhoto", files={"photo": files["c0"]}, chat_id=chat, caption=media[0]["caption"])
+        else:
+            tg("sendMediaGroup", files=files, chat_id=chat, media=media[:10])
+    finally:
+        for f in files.values():
+            f.close()
+    text, markup = controls(d)
+    d["tg_message_id"] = tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True,
+                            reply_markup=markup)["message_id"]
+    state["drafts"].append(d)
+    log(f"Draft with {len(slides)} stor{'ies' if len(slides) > 1 else 'y'} sent to Telegram for review.")
     return 0
 
 
@@ -465,8 +619,7 @@ def run_draft(state: dict) -> int:
 def process_taps(state: dict, wait: int = 0) -> bool:
     """Handles button taps. wait > 0 long-polls Telegram that many seconds. Returns True if any tap was handled."""
     owner = str(os.environ["TELEGRAM_CHAT_ID"])
-    updates = tg("getUpdates", offset=state["tg_offset"], timeout=wait,
-                 allowed_updates=["callback_query"])
+    updates = tg("getUpdates", offset=state["tg_offset"], timeout=wait, allowed_updates=["callback_query"])
     drafts = {d["id"]: d for d in state["drafts"]}
     handled = False
     for u in updates:
@@ -477,22 +630,39 @@ def process_taps(state: dict, wait: int = 0) -> bool:
         if str(cq["from"]["id"]) != owner:  # only you can approve
             log(f"Ignoring tap from unknown Telegram user {cq['from']['id']}")
             continue
-        action, _, did = (cq.get("data") or "").partition(":")
+        parts = (cq.get("data") or "").split(":")
+        action, did = parts[0], (parts[1] if len(parts) > 1 else "")
         d = drafts.get(did)
+        answer = lambda text="": tg_quiet("answerCallbackQuery", callback_query_id=cq["id"], text=text)
         if not d or d["status"] != "pending":
-            tg_quiet("answerCallbackQuery", callback_query_id=cq["id"],
-                     text="This draft was already handled." if d else "")
+            answer("This draft was already handled." if d else "")
             continue
         handled = True
-        tg_quiet("answerCallbackQuery", callback_query_id=cq["id"],
-                 text="🗑 Rejected" if action == "r" else "👍 Got it – posting now (or as soon as limits allow)")
-        if action == "a" or (action == "p" and d.get("photo_card")):
+        if action == "s" and len(parts) == 4:  # per-slide choice
+            n, pick = int(parts[2]), parts[3]
+            if 0 <= n < len(d["slides"]) and pick in ("p", "c", "x"):
+                s = d["slides"][n]
+                if pick == "p" and not s.get("photo_card"):
+                    answer("No photo for this story")
+                    continue
+                s["choice"] = {"p": "photo", "c": "card", "x": "drop"}[pick]
+                answer(f"Story {n + 1} → {s['choice']}")
+                text, markup = controls(d)
+                tg_quiet("editMessageText", chat_id=owner, message_id=d["tg_message_id"], text=text,
+                         disable_web_page_preview=True, reply_markup=markup)
+        elif action in ("a", "p"):  # post ("p" = legacy single-draft "post with photo")
+            if action == "p" and d["slides"][0].get("photo_card"):
+                d["slides"][0]["choice"] = "photo"
+            if not kept(d):
+                answer("All stories are dropped – tap Reject instead")
+                continue
             d["status"], d["decided_at"] = "approved", now_utc().isoformat()
-            d["use_photo"] = action == "p"
-            close_buttons(d, "👍 Approved (photo) – queued" if d["use_photo"] else "👍 Approved (card) – queued")
-            log(f"Approved ({'photo' if d['use_photo'] else 'card'}): {d['headline']}")
+            answer("👍 Got it – posting now (or as soon as limits allow)")
+            close_buttons(d, "👍 Approved – queued")
+            log(f"Approved: {d['headline']} ({len(kept(d))} stories)")
         elif action == "r":
             d["status"], d["decided_at"] = "rejected", now_utc().isoformat()
+            answer("🗑 Rejected")
             close_buttons(d, "🗑 Rejected")
             log(f"Rejected: {d['headline']}")
     return handled
@@ -530,18 +700,21 @@ def publish_next(state: dict) -> int:
                 if not d.get("queued_notified"):
                     d["queued_notified"] = True
                     eta = (next_ok + timedelta(hours=CONFIG["min_gap_hours"] * n)).astimezone(TZ)
-                    notify(f"🕒 Queued: \"{d['headline']}\"\nPosts are spaced {CONFIG['min_gap_hours']} h apart, "
+                    notify(f"🕒 Queued: \"{d['headline']}\"\nPosts are spaced {CONFIG['min_gap_hours']:g} h apart, "
                            f"so this goes out around {eta:%H:%M} (or a little later).")
             return 0
+
     d = approved[0]
-    notify(f"⏳ Posting to Instagram now: \"{d['headline']}\" "
-           f"({'photo' if d.get('use_photo') else 'card'} version)…")
+    k = kept(d)
+    kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
+    notify(f"⏳ Posting to Instagram now: \"{d['headline']}\" ({kind})…")
     close_buttons(d, "⏳ Posting…")
     try:
-        if d.get("use_photo"):
-            permalink = publish(host_image(ROOT / d["photo_card"]), d["caption_photo"])
-        else:
-            permalink = publish(host_image(ROOT / d["card"]), d["caption"])
+        images = [ROOT / (s["photo_card"] if s["choice"] == "photo" else s["card"]) for s in k]
+        if len(k) > 1:
+            stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
+            images.insert(0, cover_for(d, k, f"{stem}-cover-final.jpg"))
+        permalink = publish([host_image(p) for p in images], build_caption(d))
     except Exception as e:
         d["status"], d["error"] = "failed", str(e)
         close_buttons(d, "⚠️ Failed to post")
@@ -596,10 +769,11 @@ def main() -> int:
     state = load_state()
     try:
         if mode == "draft":
-            # handle any pending taps first, so approvals never wait on the check schedule
-            process_taps(state)
-            expire_stale(state)
-            rc = publish_next(state)
+            rc = 0
+            if not DRY_RUN:  # handle pending taps first, so approvals never wait on the check schedule
+                process_taps(state)
+                expire_stale(state)
+                rc = publish_next(state)
             return run_draft(state) or rc
         if mode == "check":
             return run_check(state)

@@ -3,23 +3,33 @@
 Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
-**Draft run (every 3 h):** reads tech and auto RSS feeds → Claude picks one story, tags it
-TECH / CARS / BIKES / EV, and
-writes the card text + caption using only facts from the feed → renders a 1080×1350 card (no
-publisher photos) → sends it to your Telegram with **✅ Approve / ❌ Reject** buttons.
+**Draft run (hourly, 7 AM–11 PM IST):** first handles any taps waiting on Telegram, then reads
+tech and auto RSS feeds → Claude picks the 1–4 stories worth posting this hour and writes the slide
+text and a conversational caption, using only facts from the feeds → renders a card for each story,
+a version with the article's photo where one is available, and a cover slide → sends the draft to
+your Telegram.
 
-**Check run (every 10 min):** reads your taps → approved drafts are published through the official
-Instagram Graph API and you get the post link on Telegram. Rejected drafts are dropped.
+**On Telegram you decide per story:** 🖼 Photo / 🗂 Card / 🚫 Drop, then **✅ Post** or **❌ Reject**.
+One story kept → a normal post; 2–4 kept → a carousel (cover + one slide per story, caption numbered
+1️⃣ 2️⃣ … with each source, plus "📷 image" credit on photo slides). Slides default to the card design.
+Photo slides use other people's photos: prefer them for official manufacturer images, and use the
+card for spy shots, watermarked or agency photos (copyright strikes can get an account disabled).
+
+**Check run (every 10 min):** stays connected to Telegram for ~7 minutes so taps respond in seconds,
+then publishes approved drafts through the official Instagram Graph API. The bot messages you
+⏳ when posting starts, ✅ with the link when it's live, or 🕒 if it's queued behind a limit.
 
 Limits (edit `config.json`):
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `max_drafts_per_day` | 8 | drafts sent to you per day |
+| `quiet_hours` | [23, 7] | no new drafts between 11 PM and 7 AM (taps are still handled) |
+| `max_stories_per_post` | 4 | stories per carousel |
+| `max_drafts_per_day` | 17 | drafts sent to you per day |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
-| `max_posts_per_day` | 4 | hard cap on Instagram posts |
-| `min_gap_hours` | 1.5 | approved drafts queue so posts are spaced out |
+| `max_posts_per_day` | 8 | hard cap on Instagram posts (a carousel counts as one) |
+| `min_gap_hours` | 1 | approved drafts queue so posts are spaced out |
 
 ## One-time setup
 

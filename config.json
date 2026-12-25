@@ -3,31 +3,36 @@
   "brand_handle": "@gearcheckindia",
   "page_description": "GearCheck India - tech & auto news for Indian readers: car, bike and EV launches, prices, policy, gadgets and major global tech news",
   "timezone": "Asia/Kolkata",
-  "max_posts_per_day": 4,
-  "min_gap_hours": 1.5,
-  "max_drafts_per_day": 8,
+  "quiet_hours": [
+    23,
+    7
+  ],
+  "max_posts_per_day": 8,
+  "min_gap_hours": 1.0,
+  "max_drafts_per_day": 17,
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
   "lookback_hours": 12,
   "max_items_per_feed": 6,
   "categories": {
-    "tech":  { "label": "TECH",  "color": "#38bdf8" },
-    "cars":  { "label": "CARS",  "color": "#f97316" },
+    "tech": { "label": "TECH", "color": "#38bdf8" },
+    "cars": { "label": "CARS", "color": "#f97316" },
     "bikes": { "label": "BIKES", "color": "#facc15" },
-    "ev":    { "label": "EV",    "color": "#34d399" }
+    "ev": { "label": "EV", "color": "#34d399" }
   },
   "feeds": [
-    { "section": "tech", "source": "Gadgets 360",   "url": "https://feeds.feedburner.com/gadgets360-latest" },
-    { "section": "tech", "source": "Beebom",        "url": "https://beebom.com/feed/" },
-    { "section": "tech", "source": "The Verge",     "url": "https://www.theverge.com/rss/index.xml" },
-    { "section": "tech", "source": "TechCrunch",    "url": "https://techcrunch.com/feed/" },
-    { "section": "tech", "source": "Ars Technica",  "url": "https://feeds.arstechnica.com/arstechnica/index" },
-    { "section": "auto", "source": "RushLane",      "url": "https://www.rushlane.com/feed" },
-    { "section": "auto", "source": "GaadiWaadi",    "url": "https://gaadiwaadi.com/feed/" },
-    { "section": "auto", "source": "ET Auto",       "url": "https://auto.economictimes.indiatimes.com/rss/topstories" },
-    { "section": "auto", "source": "Autox",         "url": "https://www.autox.com/feed/" },
-    { "section": "auto", "source": "MotorBeam",     "url": "https://www.motorbeam.com/feed/" },
-    { "section": "auto", "source": "Electrek",      "url": "https://electrek.co/feed/" },
-    { "section": "auto", "source": "InsideEVs",     "url": "https://insideevs.com/rss/news/all/" }
-  ]
+    { "section": "tech", "source": "Gadgets 360", "url": "https://feeds.feedburner.com/gadgets360-latest" },
+    { "section": "tech", "source": "Beebom", "url": "https://beebom.com/feed/" },
+    { "section": "tech", "source": "The Verge", "url": "https://www.theverge.com/rss/index.xml" },
+    { "section": "tech", "source": "TechCrunch", "url": "https://techcrunch.com/feed/" },
+    { "section": "tech", "source": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index" },
+    { "section": "auto", "source": "RushLane", "url": "https://www.rushlane.com/feed" },
+    { "section": "auto", "source": "GaadiWaadi", "url": "https://gaadiwaadi.com/feed/" },
+    { "section": "auto", "source": "ET Auto", "url": "https://auto.economictimes.indiatimes.com/rss/topstories" },
+    { "section": "auto", "source": "Autox", "url": "https://www.autox.com/feed/" },
+    { "section": "auto", "source": "MotorBeam", "url": "https://www.motorbeam.com/feed/" },
+    { "section": "auto", "source": "Electrek", "url": "https://electrek.co/feed/" },
+    { "section": "auto", "source": "InsideEVs", "url": "https://insideevs.com/rss/news/all/" }
+  ],
+  "max_stories_per_post": 4
 }

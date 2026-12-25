@@ -2,7 +2,7 @@ name: Instagram news agent
 
 on:
   schedule:
-    - cron: "17 */3 * * *"    # draft: every 3 hours (UTC), sends a draft to Telegram
+    - cron: "17 * * * *"      # draft: hourly (quiet 11pm-7am IST is handled in code)
     - cron: "*/10 * * * *"    # check: listens ~7 min for Approve/Reject taps and posts approved drafts
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 */3 * * *' && 'draft' || 'check') }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 * * * *' && 'draft' || 'check') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +34,11 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      - name: Configure git (the agent pushes carousel covers it makes at posting time)
+        run: |
+          git config user.name "insta-news-bot"
+          git config user.email "insta-news-bot@users.noreply.github.com"
 
       - name: Install Claude Code (draft runs only)
         if: env.MODE == 'draft'
@@ -56,8 +61,6 @@ jobs:
       - name: Save state and cards
         if: always()
         run: |
-          git config user.name "insta-news-bot"
-          git config user.email "insta-news-bot@users.noreply.github.com"
           for p in state cards; do [ -e "$p" ] && git add "$p"; done
           if ! git diff --cached --quiet; then
             git commit -m "agent: update state"
