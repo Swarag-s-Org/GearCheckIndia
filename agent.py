@@ -29,7 +29,11 @@ from zoneinfo import ZoneInfo
 import feedparser
 import requests
 
-from card import render_card
+from io import BytesIO
+
+from PIL import Image
+
+from card import render_card, render_photo_card
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -139,9 +143,12 @@ def fetch_candidates(state: dict) -> list[dict]:
             sid = story_id(link, title)
             if published < cutoff or not title or sid in seen or title.lower() in seen:
                 continue
+            media = (e.get("media_content") or []) + (e.get("media_thumbnail") or []) + [
+                x for x in e.get("enclosures", []) if str(x.get("type", "")).startswith("image")]
             out.append({
                 "id": sid, "section": feed["section"], "source": feed["source"],
                 "title": title, "summary": clean(e.get("summary", ""), 600), "link": link,
+                "feed_image": next((m.get("url") or m.get("href") for m in media if m.get("url") or m.get("href")), None),
                 "hours_ago": round((now_utc() - published).total_seconds() / 3600, 1),
             })
             count += 1
@@ -149,6 +156,34 @@ def fetch_candidates(state: dict) -> list[dict]:
                 break
     log(f"{len(out)} fresh candidates from {len(CONFIG['feeds'])} feeds")
     return out
+
+
+def fetch_source_photo(story: dict) -> Image.Image | None:
+    """The article's main photo: og:image / twitter:image from the page, else the feed's media."""
+    urls = []
+    try:
+        page = requests.get(story["link"], headers=UA, timeout=20).text[:300_000]
+        for prop in ("og:image", "twitter:image"):
+            m = (re.search(rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]+content=["\']([^"\']+)', page, re.I)
+                 or re.search(rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}["\']', page, re.I))
+            if m:
+                urls.append(html.unescape(m.group(1)))
+    except requests.RequestException as e:
+        log(f"article page fetch failed: {e}")
+    if story.get("feed_image"):
+        urls.append(story["feed_image"])
+    for url in urls:
+        try:
+            r = requests.get(url, headers=UA, timeout=20)
+            if r.status_code != 200 or len(r.content) > 15_000_000:
+                continue
+            img = Image.open(BytesIO(r.content))
+            img.load()
+            if img.width >= 600 and img.height >= 400:
+                return img
+        except Exception as e:
+            log(f"image fetch failed ({url[:80]}): {e}")
+    return None
 
 
 # ---------------------------------------------------------------- Claude
@@ -170,7 +205,11 @@ Output fields:
 - category: one of {", ".join(CATEGORY_KEYS)}. tech = gadgets, phones, AI, software, internet; cars = cars and SUVs (incl. hybrids); bikes = motorcycles and scooters (incl. electric two-wheelers only if the story is mainly about the bike itself); ev = electric cars, EV policy, batteries and charging.
 - headline: max 90 characters, sentence case, accurate.
 - summary: 2-3 short sentences, max 260 characters, for the card image.
-- caption: 2-4 sentences for the Instagram caption expanding slightly on the summary (still only source facts), max 600 characters. Do not include hashtags or the source line in it.
+- caption: the Instagram caption, max 700 characters, written like a friendly enthusiast talking to fellow fans (still only source facts):
+  * line 1: a short, engaging hook (may use 1 fitting emoji), not a copy of the headline;
+  * then 2-3 short sentences in plain, conversational language explaining what happened and why it matters to Indian buyers/users;
+  * last line: one natural question inviting comments (e.g. "Would you pick this over the Creta?").
+  Use line breaks between these parts. Max 3 emojis in total. No hashtags or source line in it. Keep unconfirmed details clearly marked as unconfirmed.
 - hashtags: 4-8 relevant hashtags without the # sign, no spaces.
 - candidate_index: index of the chosen candidate (-1 if post=false)."""
 
@@ -365,33 +404,58 @@ def run_draft(state: dict) -> int:
     cat = CONFIG["categories"][story["category"]]
     log(f"Drafting [{story['category']}] {story['source']}: {story['title']}")
 
+    stem = f"{datetime.now(TZ):%Y%m%d-%H%M}-{story['id'][:8]}"
     card = render_card(
-        CARDS_DIR / f"{datetime.now(TZ):%Y%m%d-%H%M}-{story['id'][:8]}.jpg",
+        CARDS_DIR / f"{stem}.jpg",
         headline=choice["headline"], summary=choice["summary"], category_label=cat["label"],
         accent=cat["color"], source=story["source"], date_text=f"{datetime.now(TZ):%d %b %Y}",
         brand=CONFIG["brand_handle"])
-    caption = (f"{choice['headline']}\n\n{choice['caption'].strip()}\n\n"
-               f"Source: {story['source']}\n{story['link']}\n\n{' '.join(choice['hashtags'])}")[:2200]
+    photo_card = None
+    photo = fetch_source_photo(story)
+    if photo is not None:
+        photo_card = render_photo_card(
+            CARDS_DIR / f"{stem}-photo.jpg", photo, headline=choice["headline"], summary=choice["summary"],
+            category_label=cat["label"], accent=cat["color"], source=story["source"],
+            brand=CONFIG["brand_handle"])
+    else:
+        log("No usable source photo; card version only.")
+
+    tags = " ".join(choice["hashtags"])
+    body = choice["caption"].strip()
+    caption = f"{body}\n\nSource: {story['source']}\n{story['link']}\n\n{tags}"[:2200]
+    caption_photo = f"{body}\n\nSource & 📷 Image: {story['source']}\n{story['link']}\n\n{tags}"[:2200]
 
     if DRY_RUN:
-        log(f"DRY RUN - card saved to {card}\n----- caption -----\n{caption}\n-------------------")
+        log(f"DRY RUN - card: {card}\n         photo version: {photo_card}\n"
+            f"----- caption -----\n{caption}\n-------------------")
         return 0
 
+    chat = os.environ["TELEGRAM_CHAT_ID"]
+    sid = story["id"]
+    if photo_card:
+        with photo_card.open("rb") as p, card.open("rb") as c:
+            tg("sendMediaGroup", files={"p": p, "c": c}, chat_id=chat, media=[
+                {"type": "photo", "media": "attach://p", "caption": "🖼 Photo version"},
+                {"type": "photo", "media": "attach://c", "caption": "🗂 Card version"}])
+        buttons = [[{"text": "✅ Post card", "callback_data": f"a:{sid}"},
+                    {"text": "🖼 Post with photo", "callback_data": f"p:{sid}"}],
+                   [{"text": "❌ Reject", "callback_data": f"r:{sid}"}]]
+    else:
+        with card.open("rb") as c:
+            tg("sendPhoto", files={"photo": c}, chat_id=chat, caption="🗂 Card (no usable source photo)")
+        buttons = [[{"text": "✅ Post card", "callback_data": f"a:{sid}"},
+                    {"text": "❌ Reject", "callback_data": f"r:{sid}"}]]
     expires = datetime.now(TZ) + timedelta(hours=CONFIG["draft_expiry_hours"])
     header = f"📝 Draft · {cat['label']} · {story['source']} · expires {expires:%d %b %H:%M}\n\n"
-    preview = header + caption
-    if len(preview) > 1024:  # Telegram photo caption limit; Instagram gets the full caption
-        preview = preview[:1020] + "…"
-    with card.open("rb") as f:
-        msg = tg("sendPhoto", files={"photo": f}, chat_id=os.environ["TELEGRAM_CHAT_ID"],
-                 caption=preview, reply_markup={"inline_keyboard": [[
-                     {"text": "✅ Approve", "callback_data": f"a:{story['id']}"},
-                     {"text": "❌ Reject", "callback_data": f"r:{story['id']}"}]]})
+    msg = tg("sendMessage", chat_id=chat, text=(header + caption)[:4096],
+             disable_web_page_preview=True, reply_markup={"inline_keyboard": buttons})
     state["drafts"].append({
-        "id": story["id"], "title": story["title"], "category": story["category"],
+        "id": sid, "title": story["title"], "category": story["category"],
         "source": story["source"], "link": story["link"], "headline": choice["headline"],
-        "caption": caption, "card": card.relative_to(ROOT).as_posix(), "status": "pending",
-        "created_at": now_utc().isoformat(), "tg_message_id": msg["message_id"],
+        "caption": caption, "caption_photo": caption_photo,
+        "card": card.relative_to(ROOT).as_posix(),
+        "photo_card": photo_card.relative_to(ROOT).as_posix() if photo_card else None,
+        "status": "pending", "created_at": now_utc().isoformat(), "tg_message_id": msg["message_id"],
     })
     log("Draft sent to Telegram for review.")
     return 0
@@ -416,10 +480,11 @@ def process_taps(state: dict) -> None:
         d = drafts.get(did)
         if not d or d["status"] != "pending":
             continue
-        if action == "a":
+        if action == "a" or (action == "p" and d.get("photo_card")):
             d["status"], d["decided_at"] = "approved", now_utc().isoformat()
-            close_buttons(d, "👍 Approved – queued to post")
-            log(f"Approved: {d['headline']}")
+            d["use_photo"] = action == "p"
+            close_buttons(d, "👍 Approved (photo) – queued" if d["use_photo"] else "👍 Approved (card) – queued")
+            log(f"Approved ({'photo' if d['use_photo'] else 'card'}): {d['headline']}")
         elif action == "r":
             d["status"], d["decided_at"] = "rejected", now_utc().isoformat()
             close_buttons(d, "🗑 Rejected")
@@ -450,7 +515,10 @@ def publish_next(state: dict) -> int:
         return 0
     d = approved[0]
     try:
-        permalink = publish(host_image(ROOT / d["card"]), d["caption"])
+        if d.get("use_photo"):
+            permalink = publish(host_image(ROOT / d["photo_card"]), d["caption_photo"])
+        else:
+            permalink = publish(host_image(ROOT / d["card"]), d["caption"])
     except Exception as e:
         d["status"], d["error"] = "failed", str(e)
         close_buttons(d, "⚠️ Failed to post")

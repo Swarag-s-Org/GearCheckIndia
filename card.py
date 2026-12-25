@@ -69,6 +69,61 @@ def _fit(draw, text, bold, max_size, min_size, max_w, max_h, spacing=1.22):
     return font, lines, line_h
 
 
+def render_photo_card(out_path: Path, photo: Image.Image, *, headline: str, summary: str,
+                      category_label: str, accent: str, source: str, brand: str) -> Path:
+    """Article photo shown whole across the top, headline + summary on a dark panel below."""
+    acc = _hex(accent)
+    img = Image.new("RGB", (W, H), BG_BOTTOM)
+    draw = ImageDraw.Draw(img)
+
+    # photo area: full width, 16:9-ish, cover-fit with minimal cropping and no big upscaling
+    ph = 640
+    photo = photo.convert("RGB")
+    scale = max(W / photo.width, ph / photo.height)
+    photo = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.LANCZOS)
+    left, top = (photo.width - W) // 2, max(0, (photo.height - ph) // 3)
+    img.paste(photo.crop((left, top, left + W, top + ph)), (0, 0))
+    draw.rectangle([0, ph, W, ph + 10], fill=acc)
+
+    # category pill over the photo, image credit chip bottom-right of the photo
+    pill_font = _font(True, 30)
+    pill_w = draw.textlength(category_label, font=pill_font) + 48
+    draw.rounded_rectangle([MARGIN - 30, 40, MARGIN - 30 + pill_w, 96], radius=28, fill=acc)
+    draw.text((MARGIN - 6, 68), category_label, font=pill_font, fill=BG_BOTTOM, anchor="lm")
+    credit = f"Image: {source}"
+    cf = _font(False, 24)
+    cw = draw.textlength(credit, font=cf) + 32
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(overlay).rounded_rectangle([W - 30 - cw, ph - 62, W - 30, ph - 20], radius=20,
+                                               fill=(0, 0, 0, 165))
+    img.paste(overlay, (0, 0), overlay)
+    draw = ImageDraw.Draw(img)
+    draw.text((W - 30 - cw / 2, ph - 41), credit, font=cf, fill=WHITE, anchor="mm")
+
+    # headline + summary panel
+    footer_top = H - 120
+    y = ph + 60
+    font, lines, lh = _fit(draw, headline, True, 64, 40, W - 2 * MARGIN, 300)
+    for line in lines:
+        draw.text((MARGIN, y), line, font=font, fill=WHITE)
+        y += lh
+    y += 24
+    room = footer_top - 30 - y
+    if summary and room > 80:
+        font, lines, lh = _fit(draw, summary, False, 36, 26, W - 2 * MARGIN, room, 1.35)
+        for line in lines:
+            draw.text((MARGIN, y), line, font=font, fill=MUTED)
+            y += lh
+
+    draw.line([(MARGIN, footer_top), (W - MARGIN, footer_top)], fill=(51, 65, 85), width=2)
+    draw.text((MARGIN, footer_top + 55), f"Source: {source}", font=_font(False, 30), fill=DIM, anchor="lm")
+    draw.text((W - MARGIN, footer_top + 55), brand, font=_font(True, 30), fill=WHITE, anchor="rm")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "JPEG", quality=92, optimize=True)
+    return out_path
+
+
 def render_card(out_path: Path, *, headline: str, summary: str, category_label: str,
                 accent: str, source: str, date_text: str, brand: str) -> Path:
     img = Image.new("RGB", (W, H), BG_TOP)
