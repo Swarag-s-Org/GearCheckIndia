@@ -295,9 +295,46 @@
       "queued_notified": true,
       "posted_at": "2026-12-25T17:00:56.704013+00:00",
       "permalink": "https://www.instagram.com/p/DhYQ-GWj0_9/"
+    },
+    {
+      "id": "c681b67e940a",
+      "status": "posted",
+      "created_at": "2026-12-25T17:43:58.357064+00:00",
+      "slides": [
+        {
+          "id": "24bf34fe365c0d9d",
+          "title": "Volkswagen is the canary in China’s automotive coal mine",
+          "category": "cars",
+          "source": "The Verge",
+          "link": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+          "headline": "Volkswagen Group in crisis after $6.5 billion quarterly loss",
+          "summary": "The German auto giant is reeling from a $6.5 billion quarterly loss, The Verge reports. The report says it faces an existential threat that money alone can't fix, and frames the trouble around China.",
+          "blurb": "A $6.5 billion loss in a single quarter is huge, even for a giant like Volkswagen. According to The Verge, money alone can't fix this one, and some are even questioning whether the company will live to see its 90th anniversary next year. Anyone who follows the brand here will want to watch what happens next.",
+          "card": "cards/20261225-2313-c681b67e940a-1.jpg",
+          "photo_card": "cards/20261225-2313-c681b67e940a-1-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Volkswagen's big crisis",
+      "hook": "One of the biggest names in cars is in serious trouble 😮",
+      "question": "What do you think Volkswagen needs to change to bounce back?",
+      "hashtags": [
+        "#Volkswagen",
+        "#VolkswagenGroup",
+        "#AutoNews",
+        "#CarNews",
+        "#AutoIndustry",
+        "#China",
+        "#GearCheckIndia"
+      ],
+      "headline": "Volkswagen Group in crisis after $6.5 billion quarterly loss",
+      "tg_message_id": 82,
+      "decided_at": "2026-12-25T17:44:43.925353+00:00",
+      "posted_at": "2026-12-25T17:45:02.249557+00:00",
+      "permalink": "https://www.instagram.com/p/DhYWA0_mNsn/"
     }
   ],
-  "tg_offset": 274461395,
+  "tg_offset": 274461399,
   "last_error": {
     "at": "2026-12-25T16:38:44.892713+00:00",
     "mode": "check",
