@@ -168,7 +168,57 @@
       ],
       "headline": "Mahindra Beacon, Pulsar 220F & Tata",
       "tg_message_id": 39
+    },
+    {
+      "id": "02ee7f57809c",
+      "status": "failed",
+      "created_at": "2026-12-25T16:23:30.169401+00:00",
+      "slides": [
+        {
+          "id": "71bbf90a89179d0a",
+          "title": "New Royal Enfield Roadster Spied – RE’s First 250cc?",
+          "category": "bikes",
+          "source": "RushLane",
+          "link": "https://www.rushlane.com/new-royal-enfield-roadster-spied-res-first-250cc-12563953.html",
+          "headline": "New Royal Enfield roadster spied, could be its upcoming 250cc bike",
+          "summary": "A new Royal Enfield bike has been spied in full camouflage ahead of launch, RushLane reports. The report suggests it could be the company's upcoming 250cc offering. This is not confirmed.",
+          "blurb": "Could this be Royal Enfield's first 250cc? 👀 It's still unconfirmed, but anyone wanting a smaller-engined RE should keep an eye on this one.",
+          "card": "cards/20261225-2153-02ee7f57809c-1.jpg",
+          "photo_card": "cards/20261225-2153-02ee7f57809c-1-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "fd39b6372f68e9c8",
+          "title": "Toyota Could Supply Hybrid Engines To Nissan Under New Partnership",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/toyota-could-supply-hybrid-engines-to-nissan-under-new-partnership/",
+          "headline": "Toyota could supply hybrid powertrain tech to Nissan, report says",
+          "summary": "Toyota is understood to have approached Nissan about engine cooperation, including hybrid powertrain supply, according to GaadiWaadi. An equity alliance is ruled out for now. The talks come as Nissan works to restore profitability.",
+          "blurb": "Toyota hybrid tech in a Nissan? It's only at the discussion stage, but it would be a big team-up between two familiar Japanese names.",
+          "card": "cards/20261225-2153-02ee7f57809c-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "A 250cc Royal Enfield? Plus Toyota-Nissan",
+      "hook": "Two interesting auto whispers to chew on this Christmas 🎄",
+      "question": "Would you pick up a 250cc Royal Enfield if it arrives?",
+      "hashtags": [
+        "#RoyalEnfield",
+        "#Toyota",
+        "#Nissan",
+        "#HybridCars",
+        "#BikeNews",
+        "#CarNews",
+        "#SpyShots",
+        "#GearCheckIndia"
+      ],
+      "headline": "A 250cc Royal Enfield? Plus Toyota-Nissan",
+      "tg_message_id": 49,
+      "decided_at": "2026-12-25T16:23:40.296662+00:00",
+      "error": "Image not reachable at https://raw.githubusercontent.com/Swarag-s-Org/GearCheckIndia/trigger/cards/20261225-2153-02ee7f57809c-cover-final.jpg (is the repo public?)"
     }
   ],
-  "tg_offset": 274461379
+  "tg_offset": 274461389
 }
