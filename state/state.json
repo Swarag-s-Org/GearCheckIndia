@@ -382,9 +382,56 @@
       "decided_at": "2026-12-25T18:00:34.056941+00:00",
       "posted_at": "2026-12-25T18:01:27.157128+00:00",
       "permalink": "https://www.instagram.com/p/DhYX4ucI5Zo/"
+    },
+    {
+      "id": "ddf45de3d7aa",
+      "status": "pending",
+      "created_at": "2026-12-25T18:18:23.643308+00:00",
+      "slides": [
+        {
+          "id": "9e7fddc79148e072",
+          "title": "YouTube cracks down on creators earning money from AI content, many accounts demonetised",
+          "category": "tech",
+          "source": "India Today Tech",
+          "link": "https://www.indiatoday.in/technology/news/story/youtube-cracks-down-on-creators-earning-money-from-ai-content-many-accounts-demonetised-3068728-2026-12-25?utm_source=rss",
+          "headline": "YouTube cracks down on AI content earnings, many accounts demonetised",
+          "summary": "YouTube is cracking down on creators earning money from AI content, according to India Today Tech. The report says many accounts have been demonetised.",
+          "blurb": "YouTube is tightening the screws on money made from AI content, with many accounts reportedly demonetised. Creators relying on AI videos, keep an eye on this one.",
+          "card": "cards/20261225-2348-ddf45de3d7aa-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "728f4cc7ba79129c",
+          "title": "The OnePlus N7 Lite could fix its predecessor's biggest limitation",
+          "category": "tech",
+          "source": "GSMArena",
+          "link": "https://www.gsmarena.com/the_oneplus_n7_lite_could_fix_its_predecessors_biggest_limitation-news-76059.php",
+          "headline": "OnePlus N7 Lite leak points to 5G, bigger battery and sharper display",
+          "summary": "A tipster claims the OnePlus N7 Lite will use MediaTek's Dimensity 6360, adding 5G that the 4G-only N6 Lite lacked. It is also said to get a bigger battery and sharper display. Unconfirmed.",
+          "blurb": "Budget buyers, a leak says the OnePlus N7 Lite could bring 5G, which the N6 Lite sold in India missed out on. Nothing is official yet.",
+          "card": "cards/20261225-2348-ddf45de3d7aa-2.jpg",
+          "photo_card": "cards/20261225-2348-ddf45de3d7aa-2-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "YouTube's AI crackdown & a OnePlus leak",
+      "hook": "AI creators and budget phone hunters, this one's for you 👀",
+      "question": "What matters more to you in a budget phone: 5G, battery or display?",
+      "hashtags": [
+        "#GearCheckIndia",
+        "#YouTube",
+        "#AIContent",
+        "#OnePlus",
+        "#OnePlusN7Lite",
+        "#TechNews",
+        "#Smartphones"
+      ],
+      "headline": "YouTube's AI crackdown & a OnePlus leak",
+      "tg_message_id": 107
     }
   ],
-  "tg_offset": 274461401,
+  "tg_offset": 274461402,
   "last_error": {
     "at": "2026-12-25T16:38:44.892713+00:00",
     "mode": "check",
