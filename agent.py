@@ -484,6 +484,16 @@ def main() -> int:
     mode = sys.argv[1] if len(sys.argv) > 1 else "draft"
     if mode == "telegram-setup":
         return telegram_setup()
+    needed = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]
+    needed += ["IG_USER_ID", "IG_ACCESS_TOKEN"] if mode == "check" else []
+    if not DRY_RUN and not all(os.environ.get(k) for k in needed):
+        log(f"Not configured yet (missing secrets: {', '.join(k for k in needed if not os.environ.get(k))}); skipping.")
+        return 0
+    if (mode == "draft" and not DRY_RUN and not NO_AI
+            and not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY"))
+            and os.environ.get("GITHUB_ACTIONS")):
+        log("Not configured yet (missing CLAUDE_CODE_OAUTH_TOKEN); skipping.")
+        return 0
     state = load_state()
     try:
         if mode == "draft":
