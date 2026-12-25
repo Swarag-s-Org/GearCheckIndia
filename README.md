@@ -19,6 +19,10 @@ card for spy shots, watermarked or agency photos (copyright strikes can get an a
 then publishes approved drafts through the official Instagram Graph API. The bot messages you
 ⏳ when posting starts, ✅ with the link when it's live, or 🕒 if it's queued behind a limit.
 
+**Draft on demand:** send `/draft` to the bot. The next check run that's listening makes a draft
+straight away, even during quiet hours or when the hourly limits are reached. Commands from anyone
+other than your chat are ignored.
+
 Limits (edit `config.json`):
 
 | Setting | Default | Meaning |

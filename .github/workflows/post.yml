@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = handle your Telegram taps now (listens 7 min) · draft = make a new draft (also handles pending taps)"
+        description: "check = handle your Telegram taps and /draft commands now (listens 7 min) · draft = make a new draft (also handles pending taps)"
         type: choice
         options: [check, draft]
         default: check
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25   # a /draft sent from Telegram can run inside a check run
     env:
       MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 * * * *' && 'draft' || 'check') }}
     steps:

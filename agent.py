@@ -21,6 +21,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -535,9 +536,35 @@ def cover_for(d: dict, slides: list[dict], name: str) -> Path:
         brand_name=CONFIG["brand_name"], brand=CONFIG["brand_handle"])
 
 
-def run_draft(state: dict) -> int:
+def ensure_claude_cli() -> None:
+    """Check runs don't preinstall Claude Code; install it on demand when you ask for a draft from Telegram."""
+    if os.environ.get("ANTHROPIC_API_KEY") or shutil.which(os.environ.get("CLAUDE_BIN", "claude")):
+        return
+    if os.environ.get("GITHUB_ACTIONS"):
+        log("Installing Claude Code for a requested draft…")
+        subprocess.run(["npm", "install", "-g", "@anthropic-ai/claude-code"], check=False,
+                       capture_output=True, text=True, timeout=300)
+
+
+def run_draft(state: dict, manual: bool = False) -> int:
+    """manual = you asked for it with /draft on Telegram: skips quiet hours and draft limits, and always replies."""
+    before = len(state["drafts"])
+    try:
+        rc = _run_draft(state, manual)
+    except Exception as e:
+        if not manual or DRY_RUN:
+            raise
+        log(f"Requested draft failed: {e}")
+        notify(f"⚠️ Couldn't make the draft: {str(e)[:300]}")
+        return 1
+    if manual and not DRY_RUN and len(state["drafts"]) == before:
+        notify("🤷 No draft this time – no fresh stories worth posting right now. Try /draft again later.")
+    return rc
+
+
+def _run_draft(state: dict, manual: bool) -> int:
     today = datetime.now(TZ).date()
-    if not DRY_RUN:
+    if not DRY_RUN and not manual:
         if in_quiet_hours():
             log("Quiet hours; no new drafts.")
             return 0
@@ -629,11 +656,28 @@ def run_draft(state: dict) -> int:
 def process_taps(state: dict, wait: int = 0) -> bool:
     """Handles button taps. wait > 0 long-polls Telegram that many seconds. Returns True if any tap was handled."""
     owner = str(os.environ["TELEGRAM_CHAT_ID"])
-    updates = tg("getUpdates", offset=state["tg_offset"], timeout=wait, allowed_updates=["callback_query"])
+    updates = tg("getUpdates", offset=state["tg_offset"], timeout=wait,
+                 allowed_updates=["callback_query", "message"])
     drafts = {d["id"]: d for d in state["drafts"]}
     handled = False
     for u in updates:
         state["tg_offset"] = u["update_id"] + 1
+        m = u.get("message")
+        if m:
+            if str(m.get("chat", {}).get("id")) != owner:  # only your chat can give commands
+                continue
+            cmd = (m.get("text") or "").strip().lower().split("@")[0]
+            if cmd in ("/draft", "draft"):
+                if state.get("draft_requested"):
+                    notify("⏳ Already making a draft – it'll arrive shortly.")
+                else:
+                    state["draft_requested"] = True
+                    notify("📝 On it – a fresh draft will arrive in about 2 minutes.")
+                handled = True
+            else:
+                notify("Commands:\n/draft – make a new draft now\n\n"
+                       "Drafts also arrive hourly (7 AM–11 PM). Use the buttons under a draft to post or reject it.")
+            continue
         cq = u.get("callback_query")
         if not cq:
             continue
@@ -747,6 +791,13 @@ def run_check(state: dict) -> int:
         process_taps(state, wait=max(0, min(50, remaining)))
         expire_stale(state)
         rc = publish_next(state) or rc
+        if state.get("draft_requested"):
+            save_state(state)
+            ensure_claude_cli()
+            try:
+                rc = run_draft(state, manual=True) or rc
+            finally:
+                state.pop("draft_requested", None)
         save_state(state)
         if time.monotonic() >= deadline:
             return rc
@@ -784,7 +835,8 @@ def main() -> int:
                 process_taps(state)
                 expire_stale(state)
                 rc = publish_next(state)
-            return run_draft(state) or rc
+            manual = bool(state.pop("draft_requested", None))  # a /draft that arrived just now
+            return run_draft(state, manual=manual) or rc
         if mode == "check":
             return run_check(state)
         print(f"unknown mode {mode!r}; use draft | check | telegram-setup")
