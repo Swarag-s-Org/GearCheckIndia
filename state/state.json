@@ -255,9 +255,45 @@
       "tg_message_id": 60,
       "decided_at": "2026-12-25T16:49:38.613404+00:00",
       "queued_notified": true
+    },
+    {
+      "id": "cc7c0fb42a77",
+      "status": "approved",
+      "created_at": "2026-12-25T16:52:33.780752+00:00",
+      "slides": [
+        {
+          "id": "18bb90fbf9580b87",
+          "title": "No SMS for Transactions Up to Rs. 500? HDFC, SBI, ICICI Users Should Update Email",
+          "category": "tech",
+          "source": "Gadgets 360",
+          "link": "https://www.gadgets360.com/internet/news/no-sms-for-transactions-up-to-rs-500-hdfc-sbi-icici-users-should-update-email-12508711",
+          "headline": "HDFC, SBI, ICICI users: check your email for alerts on payments up to Rs 500",
+          "summary": "A Gadgets 360 report raises the prospect of no SMS for transactions up to Rs 500 and says HDFC, SBI and ICICI users should update their email. It notes lenders cannot charge for such SMS alerts.",
+          "blurb": "Make lots of small payments? According to Gadgets 360, HDFC, SBI and ICICI customers should update their email, as SMS alerts for transactions up to Rs 500 may be in question. Check your bank's official message to see what applies to you.",
+          "card": "cards/20261225-2222-cc7c0fb42a77-1.jpg",
+          "photo_card": "cards/20261225-2222-cc7c0fb42a77-1-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Bank alerts for small payments",
+      "hook": "Is your bank email up to date? 📩",
+      "question": "Do you still rely on SMS alerts for small payments, or is email enough for you?",
+      "hashtags": [
+        "#GearCheckIndia",
+        "#TechNews",
+        "#DigitalPayments",
+        "#BankingAlerts",
+        "#HDFCBank",
+        "#SBI",
+        "#ICICIBank"
+      ],
+      "headline": "HDFC, SBI, ICICI users: check your email for alerts on payments up to Rs 500",
+      "tg_message_id": 66,
+      "decided_at": "2026-12-25T16:52:47.250118+00:00",
+      "queued_notified": true
     }
   ],
-  "tg_offset": 274461391,
+  "tg_offset": 274461393,
   "last_error": {
     "at": "2026-12-25T16:38:44.892713+00:00",
     "mode": "check",
