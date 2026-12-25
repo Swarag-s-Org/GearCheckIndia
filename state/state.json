@@ -220,9 +220,44 @@
       "retry_of_error": "Image not reachable at https://raw.githubusercontent.com/Swarag-s-Org/GearCheckIndia/trigger/cards/20261225-2153-02ee7f57809c-cover-final.jpg (is the repo public?)",
       "posted_at": "2026-12-25T16:36:57.052279+00:00",
       "permalink": "https://www.instagram.com/p/DhYOONUpeZ3/"
+    },
+    {
+      "id": "cc70910592aa",
+      "status": "approved",
+      "created_at": "2026-12-25T16:48:04.438951+00:00",
+      "slides": [
+        {
+          "id": "cfb556f093b959e4",
+          "title": "Mahindra Vision S Spotted Testing Again Ahead Of Launch",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/mahindra-vision-s-spotted-testing-again-ahead-of-launch/",
+          "headline": "Mahindra Vision S test vehicle spotted again ahead of expected 2027 launch",
+          "summary": "A heavily camouflaged test vehicle has been spotted, according to GaadiWaadi. It offers another look at the production model expected from the Vision S concept, with a launch expected in 2027.",
+          "blurb": "Mahindra's Vision S has been caught testing again, still under heavy camouflage. It has been seen on Indian roads several times in recent months, which suggests development is moving along. The 2027 launch is expected, so treat the timeline as unconfirmed for now.",
+          "card": "cards/20261225-2218-cc70910592aa-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Mahindra Vision S spotted again",
+      "hook": "Mahindra's next one is out on test again 👀",
+      "question": "What do you want to see in the production version of the Vision S?",
+      "hashtags": [
+        "#Mahindra",
+        "#MahindraVisionS",
+        "#SpyShots",
+        "#UpcomingCars",
+        "#CarNewsIndia",
+        "#GearCheckIndia"
+      ],
+      "headline": "Mahindra Vision S test vehicle spotted again ahead of expected 2027 launch",
+      "tg_message_id": 60,
+      "decided_at": "2026-12-25T16:49:38.613404+00:00",
+      "queued_notified": true
     }
   ],
-  "tg_offset": 274461389,
+  "tg_offset": 274461391,
   "last_error": {
     "at": "2026-12-25T16:38:44.892713+00:00",
     "mode": "check",
