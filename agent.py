@@ -515,12 +515,28 @@ def publish_next(state: dict) -> int:
         return 0
     if len(posted_today(state)) >= CONFIG["max_posts_per_day"]:
         log("Daily post limit reached; approved drafts wait (or expire).")
+        for d in approved:
+            if not d.get("queued_notified"):
+                d["queued_notified"] = True
+                notify(f"🕒 Queued: \"{d['headline']}\"\nToday's limit of {CONFIG['max_posts_per_day']} posts is "
+                       f"reached. It will post tomorrow if it hasn't expired by then.")
         return 0
     posted = [d for d in state["drafts"] if d["status"] == "posted"]
-    if posted and now_utc() - datetime.fromisoformat(posted[-1]["posted_at"]) < timedelta(hours=CONFIG["min_gap_hours"]):
-        log("Last post was too recent; next approved draft waits.")
-        return 0
+    if posted:
+        next_ok = datetime.fromisoformat(posted[-1]["posted_at"]) + timedelta(hours=CONFIG["min_gap_hours"])
+        if now_utc() < next_ok:
+            log("Last post was too recent; next approved draft waits.")
+            for n, d in enumerate(approved):
+                if not d.get("queued_notified"):
+                    d["queued_notified"] = True
+                    eta = (next_ok + timedelta(hours=CONFIG["min_gap_hours"] * n)).astimezone(TZ)
+                    notify(f"🕒 Queued: \"{d['headline']}\"\nPosts are spaced {CONFIG['min_gap_hours']} h apart, "
+                           f"so this goes out around {eta:%H:%M} (or a little later).")
+            return 0
     d = approved[0]
+    notify(f"⏳ Posting to Instagram now: \"{d['headline']}\" "
+           f"({'photo' if d.get('use_photo') else 'card'} version)…")
+    close_buttons(d, "⏳ Posting…")
     try:
         if d.get("use_photo"):
             permalink = publish(host_image(ROOT / d["photo_card"]), d["caption_photo"])
