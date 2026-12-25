@@ -3,7 +3,7 @@ name: Instagram news agent
 on:
   schedule:
     - cron: "17 */3 * * *"    # draft: every 3 hours (UTC), sends a draft to Telegram
-    - cron: "*/10 * * * *"    # check: reads Approve/Reject taps and posts approved drafts
+    - cron: "*/10 * * * *"    # check: listens ~7 min for Approve/Reject taps and posts approved drafts
   workflow_dispatch:
     inputs:
       mode:
@@ -41,6 +41,7 @@ jobs:
 
       - name: Run agent
         env:
+          LISTEN_SECONDS: ${{ env.MODE == 'check' && '420' || '0' }}   # check runs react to taps within seconds for 7 min
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # your Claude subscription (claude setup-token)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}               # optional alternative; leave unset
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

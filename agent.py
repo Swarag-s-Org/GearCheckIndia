@@ -462,11 +462,13 @@ def run_draft(state: dict) -> int:
 
 
 # ---------------------------------------------------------------- check mode
-def process_taps(state: dict) -> None:
+def process_taps(state: dict, wait: int = 0) -> bool:
+    """Handles button taps. wait > 0 long-polls Telegram that many seconds. Returns True if any tap was handled."""
     owner = str(os.environ["TELEGRAM_CHAT_ID"])
-    updates = tg("getUpdates", offset=state["tg_offset"], timeout=0,
+    updates = tg("getUpdates", offset=state["tg_offset"], timeout=wait,
                  allowed_updates=["callback_query"])
     drafts = {d["id"]: d for d in state["drafts"]}
+    handled = False
     for u in updates:
         state["tg_offset"] = u["update_id"] + 1
         cq = u.get("callback_query")
@@ -475,11 +477,15 @@ def process_taps(state: dict) -> None:
         if str(cq["from"]["id"]) != owner:  # only you can approve
             log(f"Ignoring tap from unknown Telegram user {cq['from']['id']}")
             continue
-        tg_quiet("answerCallbackQuery", callback_query_id=cq["id"])
         action, _, did = (cq.get("data") or "").partition(":")
         d = drafts.get(did)
         if not d or d["status"] != "pending":
+            tg_quiet("answerCallbackQuery", callback_query_id=cq["id"],
+                     text="This draft was already handled." if d else "")
             continue
+        handled = True
+        tg_quiet("answerCallbackQuery", callback_query_id=cq["id"],
+                 text="🗑 Rejected" if action == "r" else "👍 Got it – posting now (or as soon as limits allow)")
         if action == "a" or (action == "p" and d.get("photo_card")):
             d["status"], d["decided_at"] = "approved", now_utc().isoformat()
             d["use_photo"] = action == "p"
@@ -489,6 +495,7 @@ def process_taps(state: dict) -> None:
             d["status"], d["decided_at"] = "rejected", now_utc().isoformat()
             close_buttons(d, "🗑 Rejected")
             log(f"Rejected: {d['headline']}")
+    return handled
 
 
 def expire_stale(state: dict) -> None:
@@ -533,9 +540,17 @@ def publish_next(state: dict) -> int:
 
 
 def run_check(state: dict) -> int:
-    process_taps(state)
-    expire_stale(state)
-    return publish_next(state)
+    """Listens for taps for LISTEN_SECONDS (default 0 = one quick pass), publishing as they arrive."""
+    deadline = time.monotonic() + int(os.environ.get("LISTEN_SECONDS", "0"))
+    rc = 0
+    while True:
+        remaining = int(deadline - time.monotonic())
+        process_taps(state, wait=max(0, min(50, remaining)))
+        expire_stale(state)
+        rc = publish_next(state) or rc
+        save_state(state)
+        if time.monotonic() >= deadline:
+            return rc
 
 
 def telegram_setup() -> int:
