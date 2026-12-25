@@ -841,6 +841,19 @@ def main() -> int:
             return run_check(state)
         print(f"unknown mode {mode!r}; use draft | check | telegram-setup")
         return 2
+    except Exception as e:
+        if DRY_RUN:
+            raise
+        err = f"{type(e).__name__}: {e}"[:500]
+        log(f"Run failed: {err}")
+        prev = state.get("last_error") or {}
+        # tell you on Telegram, but not every 10 minutes for the same problem
+        if prev.get("error") != err or now_utc() - datetime.fromisoformat(prev["at"]) > timedelta(hours=1):
+            notify(f"⚠️ The {mode} run hit an error:\n{err[:350]}")
+            prev = {"at": now_utc().isoformat()}
+        state["last_error"] = {"at": prev.get("at", now_utc().isoformat()), "mode": mode, "error": err,
+                               "last_seen": now_utc().isoformat()}
+        return 1
     finally:
         if not DRY_RUN:
             save_state(state)
