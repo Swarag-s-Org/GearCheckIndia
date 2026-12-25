@@ -138,7 +138,7 @@ def fetch_candidates(state: dict) -> list[dict]:
             if published < cutoff or not title or sid in seen or title.lower() in seen:
                 continue
             out.append({
-                "id": sid, "category": feed["category"], "source": feed["source"],
+                "id": sid, "section": feed["section"], "source": feed["source"],
                 "title": title, "summary": clean(e.get("summary", ""), 600), "link": link,
                 "hours_ago": round((now_utc() - published).total_seconds() / 3600, 1),
             })
@@ -150,18 +150,22 @@ def fetch_candidates(state: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------- Claude
-SYSTEM = """You are the editor of an Instagram news page that posts neutral, factual news cards.
+CATEGORY_KEYS = list(CONFIG["categories"])
+
+SYSTEM = f"""You are the editor of an Instagram news page that posts neutral, factual news cards.
+The page: {CONFIG.get("page_description", CONFIG["brand_name"])}.
 From the candidate stories, choose at most ONE to draft now, then write the card text and caption.
 A human editor reviews every draft before it is posted.
 
 Rules:
-- Use ONLY facts stated in the candidate's title and summary. Never add numbers, names, quotes or context that are not there. If the summary is too thin to write an accurate card, pick another story or skip.
-- Neutral, plain-language tone. No opinions, no clickbait, no emojis in the headline. Attribute claims ("police said", "according to the report") the way the source does.
-- Prefer significant, broadly interesting stories. Prefer categories with fewer drafts today, so the page stays balanced across tech, India, world and business.
-- Do NOT pick: a story that duplicates or closely follows one already drafted (see recent drafts), live blogs, opinion/analysis pieces, sponsored or promotional items, quizzes, horoscopes, celebrity gossip, unverified rumours, or stories centred on graphic violence, suicide or the identity of minors or victims.
+- Use ONLY facts stated in the candidate's title and summary. Never add numbers, prices, specs, names, quotes or dates that are not there. If the summary is too thin to write an accurate card, pick another story or skip.
+- Neutral, plain-language tone. No opinions, no clickbait, no emojis in the headline. Attribute claims ("the company said", "according to the report") the way the source does. Clearly label spy shots, leaks and rumoured launches as unconfirmed.
+- Prefer stories Indian tech and auto fans care about: India launches and prices, bookings and deliveries, sales figures, recalls, EV policy and charging, and major global tech or auto news. Prefer categories ({", ".join(CATEGORY_KEYS)}) with fewer drafts today, so the page stays balanced.
+- Do NOT pick: a story that duplicates or closely follows one already drafted (see recent drafts), live blogs, opinion pieces, reviews or comparisons, deals/discount/coupon posts, sponsored or promotional items, buying guides, quizzes, or stories centred on fatal crashes or graphic injuries.
 - If nothing is suitable, set post=false and explain in reason.
 
 Output fields:
+- category: one of {", ".join(CATEGORY_KEYS)}. tech = gadgets, phones, AI, software, internet; cars = cars and SUVs (incl. hybrids); bikes = motorcycles and scooters (incl. electric two-wheelers only if the story is mainly about the bike itself); ev = electric cars, EV policy, batteries and charging.
 - headline: max 90 characters, sentence case, accurate.
 - summary: 2-3 short sentences, max 260 characters, for the card image.
 - caption: 2-4 sentences for the Instagram caption expanding slightly on the summary (still only source facts), max 600 characters. Do not include hashtags or the source line in it.
@@ -173,13 +177,14 @@ SCHEMA = {
     "properties": {
         "post": {"type": "boolean"},
         "candidate_index": {"type": "integer"},
+        "category": {"type": "string", "enum": CATEGORY_KEYS},
         "headline": {"type": "string"},
         "summary": {"type": "string"},
         "caption": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}},
         "reason": {"type": "string"},
     },
-    "required": ["post", "candidate_index", "headline", "summary", "caption", "hashtags", "reason"],
+    "required": ["post", "candidate_index", "category", "headline", "summary", "caption", "hashtags", "reason"],
     "additionalProperties": False,
 }
 
@@ -190,14 +195,15 @@ def choose_story(candidates: list[dict], state: dict) -> dict | None:
     counts = {c: sum(d["category"] == c for d in todays) for c in CONFIG["categories"]}
     recent = [d["title"] for d in state["drafts"]
               if datetime.fromisoformat(d["created_at"]) > now_utc() - timedelta(hours=48)]
-    listing = [{"index": i, **{k: c[k] for k in ("category", "source", "title", "summary", "hours_ago")}}
+    listing = [{"index": i, **{k: c[k] for k in ("section", "source", "title", "summary", "hours_ago")}}
                for i, c in enumerate(candidates)]
 
     if NO_AI:  # layout testing only - no editorial judgement
         c = candidates[0]
         return {"post": True, "candidate_index": 0, "headline": c["title"][:90],
+                "category": "tech" if c["section"] == "tech" else "cars",
                 "summary": c["summary"][:260] or c["title"], "caption": c["summary"][:600],
-                "hashtags": ["news", c["category"]], "reason": "NO_AI test mode"}
+                "hashtags": ["news", c["section"]], "reason": "NO_AI test mode"}
 
     import anthropic
     client = anthropic.Anthropic()
@@ -237,7 +243,8 @@ def validate(choice: dict | None, candidates: list[dict]) -> dict | None:
         log(f"Nothing to draft: {choice.get('reason') if choice else 'no decision'}")
         return None
     i = choice["candidate_index"]
-    if not (0 <= i < len(candidates)) or not choice["headline"].strip() or not choice["summary"].strip():
+    if (not (0 <= i < len(candidates)) or choice.get("category") not in CONFIG["categories"]
+            or not choice["headline"].strip() or not choice["summary"].strip()):
         log(f"Invalid choice from model, skipping: {choice}")
         return None
     choice["hashtags"] = ["#" + t for t in (re.sub(r"[^\w]", "", t) for t in choice["hashtags"][:8]) if t]
@@ -321,6 +328,7 @@ def run_draft(state: dict) -> int:
     if not choice:
         return 0
     story = candidates[choice["candidate_index"]]
+    story["category"] = choice["category"]
     cat = CONFIG["categories"][story["category"]]
     log(f"Drafting [{story['category']}] {story['source']}: {story['title']}")
 

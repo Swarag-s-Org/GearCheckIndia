@@ -3,7 +3,8 @@
 Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
-**Draft run (every 3 h):** reads RSS feeds (tech, India, world, business) → Claude picks one story and
+**Draft run (every 3 h):** reads tech and auto RSS feeds → Claude picks one story, tags it
+TECH / CARS / BIKES / EV, and
 writes the card text + caption using only facts from the feed → renders a 1080×1350 card (no
 publisher photos) → sends it to your Telegram with **✅ Approve / ❌ Reject** buttons.
 
