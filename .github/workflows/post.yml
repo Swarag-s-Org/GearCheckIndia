@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "draft = make a draft now, check = process approvals now"
+        description: "check = handle your Telegram taps now (listens 7 min) · draft = make a new draft (also handles pending taps)"
         type: choice
-        options: [draft, check]
-        default: draft
+        options: [check, draft]
+        default: check
 
 permissions:
   contents: write   # commits state/state.json and cards/

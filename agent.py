@@ -580,7 +580,11 @@ def main() -> int:
     state = load_state()
     try:
         if mode == "draft":
-            return run_draft(state)
+            # handle any pending taps first, so approvals never wait on the check schedule
+            process_taps(state)
+            expire_stale(state)
+            rc = publish_next(state)
+            return run_draft(state) or rc
         if mode == "check":
             return run_check(state)
         print(f"unknown mode {mode!r}; use draft | check | telegram-setup")
