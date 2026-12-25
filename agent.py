@@ -461,7 +461,7 @@ def host_image(path: Path) -> str:
         return r.json()["secure_url"]
 
     # Default: serve from this (public) repo. Images made in this run are pushed first.
-    repo, branch = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME", "main")
+    repo = os.environ.get("GITHUB_REPOSITORY")
     if not repo:
         raise RuntimeError("No image host: set CLOUDINARY_* or run inside GitHub Actions (public repo).")
     rel = path.relative_to(ROOT).as_posix()
@@ -471,7 +471,9 @@ def host_image(path: Path) -> str:
         git("commit", "-q", "-m", f"image: {path.name}")
         git("pull", "-q", "--rebase", "--autostash")
         git("push", "-q")
-    url = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}"
+    # address the image by the exact commit that holds it (the run's own branch name, e.g. "trigger", may not have it)
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    url = f"https://raw.githubusercontent.com/{repo}/{sha or 'main'}/{rel}"
     for _ in range(18):
         if requests.head(url, timeout=10).status_code == 200:
             return url

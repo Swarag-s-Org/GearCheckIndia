@@ -171,7 +171,7 @@
     },
     {
       "id": "02ee7f57809c",
-      "status": "failed",
+      "status": "approved",
       "created_at": "2026-12-25T16:23:30.169401+00:00",
       "slides": [
         {
@@ -217,7 +217,7 @@
       "headline": "A 250cc Royal Enfield? Plus Toyota-Nissan",
       "tg_message_id": 49,
       "decided_at": "2026-12-25T16:23:40.296662+00:00",
-      "error": "Image not reachable at https://raw.githubusercontent.com/Swarag-s-Org/GearCheckIndia/trigger/cards/20261225-2153-02ee7f57809c-cover-final.jpg (is the repo public?)"
+      "retry_of_error": "Image not reachable at https://raw.githubusercontent.com/Swarag-s-Org/GearCheckIndia/trigger/cards/20261225-2153-02ee7f57809c-cover-final.jpg (is the repo public?)"
     }
   ],
   "tg_offset": 274461389
