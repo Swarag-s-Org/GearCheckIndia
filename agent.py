@@ -52,7 +52,11 @@ MAX_STORIES = int(CONFIG.get("max_stories_per_post", 4))
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.now(TZ):%H:%M:%S}] {msg}", flush=True)
+    line = f"[{datetime.now(TZ):%H:%M:%S}] {msg}"
+    try:
+        print(line, flush=True)
+    except UnicodeEncodeError:  # consoles that can't show emoji (e.g. Windows cp1252) must not crash a run
+        print(line.encode("ascii", "replace").decode(), flush=True)
 
 
 def now_utc() -> datetime:
@@ -271,8 +275,9 @@ A human editor reviews every draft before it is posted.
 
 Choosing:
 - Pick only stories that are genuinely worth posting; never pad the carousel. One strong story is better than four weak ones. Order them most important first.
-- Prefer stories Indian tech and auto fans care about: India launches and prices, bookings and deliveries, sales figures, recalls, EV policy and charging, and major global tech or auto news. Prefer categories ({", ".join(CATEGORY_KEYS)}) with fewer drafts today, so the page stays balanced.
-- Each story must be a different event. Do NOT pick: anything that duplicates or closely follows a recently drafted headline, live blogs, opinion pieces, reviews or comparisons, deals/discount/coupon posts, sponsored or promotional items, buying guides, quizzes, or stories centred on fatal crashes or graphic injuries.
+- Prefer stories Indian gadget, tech and auto fans care about. Gadgets/tech: phone, laptop, tablet, wearable and gadget launches with India prices or dates, confirmed specs, major software updates, big India tech and telecom policy, and major global tech news. Auto: India launches and prices, bookings and deliveries, sales figures, recalls, EV policy and charging, and major global auto news.
+- Keep the page balanced between gadgets/tech and auto: when suitable stories exist on both sides, include at least one of each, and favour the categories ({", ".join(CATEGORY_KEYS)}) with fewer stories today.
+- Each story must be a different event. Do NOT pick: anything that duplicates or closely follows a recently drafted headline, live blogs, opinion pieces, reviews or comparisons, explainers, how-tos and tips, game guides or codes, deals/discount/coupon posts, price-drop sales pitches, sponsored or promotional items, buying guides, quizzes, or stories centred on fatal crashes or graphic injuries.
 - If nothing is suitable, set post=false, stories=[], and explain in reason.
 
 Accuracy:
