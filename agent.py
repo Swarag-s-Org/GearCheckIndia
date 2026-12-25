@@ -102,12 +102,21 @@ def all_slides(state: dict):
 # ---------------------------------------------------------------- Telegram
 def tg(method: str, files=None, **params):
     params = {k: json.dumps(v) if isinstance(v, (dict, list)) else v for k, v in params.items()}
-    r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}",
-                      data=params, files=files, timeout=60)
-    body = r.json()
-    if not body.get("ok"):
+    for attempt in range(4):
+        if files:
+            for f in files.values():  # rewind uploads when retrying
+                f.seek(0)
+        r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}",
+                          data=params, files=files, timeout=90)
+        body = r.json()
+        if body.get("ok"):
+            return body["result"]
+        retry = (body.get("parameters") or {}).get("retry_after")
+        if body.get("error_code") == 429 and retry and attempt < 3:  # Telegram flood control: wait and retry
+            log(f"Telegram asked to slow down; waiting {retry}s")
+            time.sleep(int(retry) + 1)
+            continue
         raise RuntimeError(f"Telegram {method} failed: {body.get('description')}")
-    return body["result"]
 
 
 def tg_quiet(method: str, **params) -> None:
@@ -607,6 +616,7 @@ def run_draft(state: dict) -> int:
     finally:
         for f in files.values():
             f.close()
+    time.sleep(2)  # an album counts as several messages for Telegram's rate limit
     text, markup = controls(d)
     d["tg_message_id"] = tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True,
                             reply_markup=markup)["message_id"]
