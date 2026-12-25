@@ -107,9 +107,16 @@ def tg(method: str, files=None, **params):
         if files:
             for f in files.values():  # rewind uploads when retrying
                 f.seek(0)
-        r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}",
-                          data=params, files=files, timeout=90)
-        body = r.json()
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}",
+                              data=params, files=files, timeout=90)
+            body = r.json()
+        except (requests.ConnectionError, requests.Timeout, ValueError) as e:  # network blip or non-JSON reply
+            if attempt < 3:
+                log(f"Telegram {method}: {type(e).__name__}; retrying")
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise
         if body.get("ok"):
             return body["result"]
         retry = (body.get("parameters") or {}).get("retry_after")
