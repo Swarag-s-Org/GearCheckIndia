@@ -720,8 +720,8 @@ def process_taps(state: dict, wait: int = 0) -> bool:
                 answer("All stories are dropped – tap Reject instead")
                 continue
             d["status"], d["decided_at"] = "approved", now_utc().isoformat()
-            answer("👍 Got it – posting now (or as soon as limits allow)")
-            close_buttons(d, "👍 Approved – queued")
+            answer("👍 Got it – posting now")
+            close_buttons(d, "👍 Approved – posting…")
             log(f"Approved: {d['headline']} ({len(kept(d))} stories)")
         elif action == "r":
             d["status"], d["decided_at"] = "rejected", now_utc().isoformat()
@@ -743,31 +743,14 @@ def expire_stale(state: dict) -> None:
 
 
 def publish_next(state: dict) -> int:
-    approved = [d for d in state["drafts"] if d["status"] == "approved"]
-    if not approved:
-        return 0
-    if len(posted_today(state)) >= CONFIG["max_posts_per_day"]:
-        log("Daily post limit reached; approved drafts wait (or expire).")
-        for d in approved:
-            if not d.get("queued_notified"):
-                d["queued_notified"] = True
-                notify(f"🕒 Queued: \"{d['headline']}\"\nToday's limit of {CONFIG['max_posts_per_day']} posts is "
-                       f"reached. It will post tomorrow if it hasn't expired by then.")
-        return 0
-    posted = [d for d in state["drafts"] if d["status"] == "posted"]
-    if posted:
-        next_ok = datetime.fromisoformat(posted[-1]["posted_at"]) + timedelta(hours=CONFIG["min_gap_hours"])
-        if now_utc() < next_ok:
-            log("Last post was too recent; next approved draft waits.")
-            for n, d in enumerate(approved):
-                if not d.get("queued_notified"):
-                    d["queued_notified"] = True
-                    eta = (next_ok + timedelta(hours=CONFIG["min_gap_hours"] * n)).astimezone(TZ)
-                    notify(f"🕒 Queued: \"{d['headline']}\"\nPosts are spaced {CONFIG['min_gap_hours']:g} h apart, "
-                           f"so this goes out around {eta:%H:%M} (or a little later).")
-            return 0
+    """Publishes every approved draft right away: tapping Post means post now (no queue, no spacing)."""
+    rc = 0
+    for d in [d for d in state["drafts"] if d["status"] == "approved"]:
+        rc = publish_one(d) or rc
+    return rc
 
-    d = approved[0]
+
+def publish_one(d: dict) -> int:
     k = kept(d)
     kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
     notify(f"⏳ Posting to Instagram now: \"{d['headline']}\" ({kind})…")

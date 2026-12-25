@@ -17,7 +17,7 @@ card for spy shots, watermarked or agency photos (copyright strikes can get an a
 
 **Check run (every 10 min):** stays connected to Telegram for ~7 minutes so taps respond in seconds,
 then publishes approved drafts through the official Instagram Graph API. The bot messages you
-⏳ when posting starts, ✅ with the link when it's live, or 🕒 if it's queued behind a limit.
+⏳ when posting starts and ✅ with the link when it's live. Tapping Post publishes right away: no queue.
 
 **Draft on demand:** send `/draft` to the bot. The next check run that's listening makes a draft
 straight away, even during quiet hours or when the hourly limits are reached. Commands from anyone
@@ -32,8 +32,7 @@ Limits (edit `config.json`):
 | `max_drafts_per_day` | 17 | drafts sent to you per day |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
-| `max_posts_per_day` | 8 | hard cap on Instagram posts (a carousel counts as one) |
-| `min_gap_hours` | 1 | approved drafts queue so posts are spaced out |
+| `max_posts_per_day` | 8 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
 
 ## One-time setup
 
