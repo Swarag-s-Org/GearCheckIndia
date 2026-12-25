@@ -3,7 +3,7 @@
 Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
-**Draft run (hourly, 7 AM–11 PM IST):** first handles any taps waiting on Telegram, then reads
+**Hourly draft (7 AM–11 PM IST, made by the first check run each hour):** reads
 tech and auto RSS feeds → Claude picks the 1–4 stories worth posting this hour and writes the slide
 text and a conversational caption, using only facts from the feeds → renders a card for each story,
 a version with the article's photo where one is available, and a cover slide → sends the draft to
@@ -15,8 +15,8 @@ One story kept → a normal post; 2–4 kept → a carousel (cover + one slide p
 Photo slides use other people's photos: prefer them for official manufacturer images, and use the
 card for spy shots, watermarked or agency photos (copyright strikes can get an account disabled).
 
-**Check run (every 10 min):** stays connected to Telegram for ~7 minutes so taps respond in seconds,
-then publishes approved drafts through the official Instagram Graph API. The bot messages you
+**Check run (every 10 min):** makes the hourly draft when one is due, and stays connected to Telegram
+for ~7 minutes so taps respond in seconds; approved drafts are published through the official Instagram Graph API. The bot messages you
 ⏳ when posting starts and ✅ with the link when it's live. Tapping Post publishes right away: no queue.
 
 **Draft on demand:** send `/draft` to the bot. The next check run that's listening makes a draft
@@ -80,7 +80,18 @@ Alternatively, set an `ANTHROPIC_API_KEY` secret instead to use pay-per-use API 
 4. **Actions → Instagram news agent → Run workflow → mode: draft.** A draft should arrive on Telegram.
    Tap Approve, then run it again with **mode: check** (or wait up to ~10 min). From then on it runs by itself.
 
-GitHub's scheduled runs can start a few minutes late, so a post may take 10–20 minutes after you approve it.
+### 6. Keep it running (cron-job.org)
+GitHub's own schedule (`schedule:` in the workflow) never started for this repo, so a free outside timer
+starts the check run every 10 minutes instead:
+1. GitHub → Settings → Developer settings → Fine-grained tokens → **Generate new token**: resource owner
+   = the repo's owner, **only this repository**, permission **Actions: Read and write**. Copy the token.
+2. cron-job.org → **Create cronjob**: URL
+   `https://api.github.com/repos/Swarag-s-Org/GearCheckIndia/actions/workflows/post.yml/dispatches`,
+   every 10 minutes. Advanced: method **POST**; headers `Authorization: Bearer <token>`,
+   `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`; body
+   `{"ref":"main","inputs":{"mode":"check"}}`. A test run should answer **204**.
+3. Turn on cron-job.org's failure emails: an expired token shows up there as 401. Renew the token before
+   it expires and paste the new one into the job's Authorization header.
 
 ## Local testing
 ```powershell

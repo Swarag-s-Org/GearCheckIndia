@@ -2,8 +2,7 @@ name: Instagram news agent
 
 on:
   schedule:
-    - cron: "17 * * * *"      # draft: hourly (quiet 11pm-7am IST is handled in code)
-    - cron: "*/10 * * * *"    # check: listens ~7 min for Approve/Reject taps and posts approved drafts
+    - cron: "*/10 * * * *"    # check: listens ~7 min for taps, posts approved drafts, makes the hourly draft when due
   push:
     branches: [trigger]       # backup trigger: pushing to this branch starts a run (used while GitHub's schedule lags)
   workflow_dispatch:
@@ -26,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25   # a /draft sent from Telegram can run inside a check run
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[draft]') && 'draft' || 'check')) || (github.event.schedule == '17 * * * *' && 'draft' || 'check') }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event_name == 'push' && contains(github.event.head_commit.message, '[draft]') && 'draft' || 'check') }}
     steps:
       - uses: actions/checkout@v4
         with:

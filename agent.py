@@ -774,13 +774,23 @@ def publish_one(d: dict) -> int:
     return 0
 
 
+def hourly_draft_due(state: dict) -> bool:
+    """Due when it isn't quiet hours and no draft (or hourly attempt) happened in the last 55 minutes."""
+    if in_quiet_hours():
+        return False
+    times = [d["created_at"] for d in state["drafts"]] + [state.get("last_auto_draft_at") or ""]
+    latest = max((datetime.fromisoformat(t) for t in times if t), default=None)
+    return latest is None or now_utc() - latest >= timedelta(minutes=55)
+
+
 def run_check(state: dict) -> int:
-    """Listens for taps for LISTEN_SECONDS (default 0 = one quick pass), publishing as they arrive."""
+    """Listens for taps for LISTEN_SECONDS (default 0 = one quick pass), publishing as they arrive.
+    Also makes the hourly draft when one is due, so a single 10-minute timer drives everything."""
     deadline = time.monotonic() + int(os.environ.get("LISTEN_SECONDS", "0"))
-    rc = 0
+    rc, first = 0, True
     while True:
         remaining = int(deadline - time.monotonic())
-        process_taps(state, wait=max(0, min(50, remaining)))
+        process_taps(state, wait=0 if first else max(0, min(50, remaining)))
         expire_stale(state)
         rc = publish_next(state) or rc
         if state.get("draft_requested"):
@@ -790,6 +800,17 @@ def run_check(state: dict) -> int:
                 rc = run_draft(state, manual=True) or rc
             finally:
                 state.pop("draft_requested", None)
+        elif first and os.environ.get("AUTO_DRAFT", "1") == "1" and hourly_draft_due(state):
+            state["last_auto_draft_at"] = now_utc().isoformat()  # one attempt per hour, even if nothing is new
+            save_state(state)
+            ensure_claude_cli()
+            try:
+                rc = run_draft(state) or rc
+            except Exception as e:
+                log(f"Hourly draft failed: {e}")
+                notify(f"⚠️ The hourly draft failed: {str(e)[:300]}")
+                rc = 1
+        first = False
         save_state(state)
         if time.monotonic() >= deadline:
             return rc
