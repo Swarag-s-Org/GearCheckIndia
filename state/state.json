@@ -385,7 +385,7 @@
     },
     {
       "id": "ddf45de3d7aa",
-      "status": "pending",
+      "status": "posted",
       "created_at": "2026-12-25T18:18:23.643308+00:00",
       "slides": [
         {
@@ -428,10 +428,13 @@
         "#Smartphones"
       ],
       "headline": "YouTube's AI crackdown & a OnePlus leak",
-      "tg_message_id": 107
+      "tg_message_id": 107,
+      "decided_at": "2026-12-25T18:21:00.310754+00:00",
+      "posted_at": "2026-12-25T18:21:36.789345+00:00",
+      "permalink": "https://www.instagram.com/p/DhYaM7cngxB/"
     }
   ],
-  "tg_offset": 274461402,
+  "tg_offset": 274461403,
   "last_error": {
     "at": "2026-12-25T16:38:44.892713+00:00",
     "mode": "check",
