@@ -3,7 +3,10 @@
   "brand_handle": "@yourhandle",
   "timezone": "Asia/Kolkata",
   "max_posts_per_day": 4,
-  "min_gap_hours": 4.5,
+  "min_gap_hours": 1.5,
+  "max_drafts_per_day": 8,
+  "max_open_drafts": 4,
+  "draft_expiry_hours": 12,
   "lookback_hours": 8,
   "max_items_per_feed": 6,
   "categories": {

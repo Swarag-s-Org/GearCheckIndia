@@ -1,19 +1,23 @@
-"""Instagram news agent.
+"""Instagram news agent with Telegram review.
 
-Each run: fetch RSS feeds -> Claude picks one story and writes the card text + caption
--> render an original news card -> host the image publicly -> publish via the
-Instagram Graph API -> record it in state/state.json.
+  python agent.py draft   fetch RSS feeds -> Claude picks one story and writes the card text +
+                          caption -> render an original news card -> send it to you on Telegram
+                          with Approve / Reject buttons.
+  python agent.py check   read your Telegram button taps -> expire stale drafts -> publish the
+                          oldest approved draft via the Instagram Graph API (within daily caps).
+  python agent.py telegram-setup   print the chat id of whoever messaged your bot.
 
-Env vars (see README): ANTHROPIC_API_KEY, IG_USER_ID, IG_ACCESS_TOKEN,
-optional CLOUDINARY_CLOUD_NAME/_API_KEY/_API_SECRET, CLAUDE_MODEL, GRAPH_API_VERSION,
-DRY_RUN=1 (render + print, never post), NO_AI=1 (skip Claude; for local layout tests).
+Nothing is posted to Instagram without your Approve tap.
+
+Env vars (see README): ANTHROPIC_API_KEY, IG_USER_ID, IG_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN,
+TELEGRAM_CHAT_ID, optional CLOUDINARY_CLOUD_NAME/_API_KEY/_API_SECRET, CLAUDE_MODEL,
+GRAPH_API_VERSION, DRY_RUN=1 (draft: render + print only), NO_AI=1 (skip Claude; layout tests).
 """
 import hashlib
 import html
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -35,34 +39,75 @@ NO_AI = os.environ.get("NO_AI") == "1"
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 GRAPH = f"https://graph.facebook.com/{os.environ.get('GRAPH_API_VERSION', 'v23.0')}"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; news-card-bot/1.0)"}
+OPEN = ("pending", "approved")
 
 
 def log(msg: str) -> None:
     print(f"[{datetime.now(TZ):%H:%M:%S}] {msg}", flush=True)
 
 
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def local_date(iso: str):
+    return datetime.fromisoformat(iso).astimezone(TZ).date()
+
+
 # ---------------------------------------------------------------- state
 def load_state() -> dict:
+    state = {"drafts": [], "tg_offset": 0}
     if STATE_PATH.exists():
-        return json.loads(STATE_PATH.read_text(encoding="utf-8"))
-    return {"posted": []}
+        state.update(json.loads(STATE_PATH.read_text(encoding="utf-8")))
+    return state
 
 
 def save_state(state: dict) -> None:
-    state["posted"] = state["posted"][-500:]
+    state["drafts"] = state["drafts"][-500:]
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def posted_at(p: dict) -> datetime:
-    return datetime.fromisoformat(p["posted_at"])
+def posted_today(state: dict) -> list[dict]:
+    today = datetime.now(TZ).date()
+    return [d for d in state["drafts"] if d["status"] == "posted" and local_date(d["posted_at"]) == today]
+
+
+# ---------------------------------------------------------------- Telegram
+def tg(method: str, files=None, **params):
+    params = {k: json.dumps(v) if isinstance(v, (dict, list)) else v for k, v in params.items()}
+    r = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}",
+                      data=params, files=files, timeout=60)
+    body = r.json()
+    if not body.get("ok"):
+        raise RuntimeError(f"Telegram {method} failed: {body.get('description')}")
+    return body["result"]
+
+
+def tg_quiet(method: str, **params) -> None:
+    """Best-effort Telegram call (e.g. editing an old message); failures are only logged."""
+    try:
+        tg(method, **params)
+    except Exception as e:
+        log(str(e))
+
+
+def notify(text: str) -> None:
+    tg_quiet("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=text,
+             disable_web_page_preview=True)
+
+
+def close_buttons(d: dict, note: str) -> None:
+    if d.get("tg_message_id"):
+        tg_quiet("editMessageReplyMarkup", chat_id=os.environ["TELEGRAM_CHAT_ID"],
+                 message_id=d["tg_message_id"], reply_markup={"inline_keyboard": [[
+                     {"text": note, "callback_data": "noop"}]]})
 
 
 # ---------------------------------------------------------------- feeds
 def clean(text: str, limit: int) -> str:
     text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
-    text = re.sub(r"\s+", " ", text).strip()
-    return text[:limit]
+    return re.sub(r"\s+", " ", text).strip()[:limit]
 
 
 def story_id(link: str, title: str) -> str:
@@ -70,8 +115,8 @@ def story_id(link: str, title: str) -> str:
 
 
 def fetch_candidates(state: dict) -> list[dict]:
-    seen = {p["id"] for p in state["posted"]} | {p.get("title", "").lower() for p in state["posted"]}
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=CONFIG["lookback_hours"])
+    seen = {d["id"] for d in state["drafts"]} | {d["title"].lower() for d in state["drafts"]}
+    cutoff = now_utc() - timedelta(hours=CONFIG["lookback_hours"])
     out = []
     for feed in CONFIG["feeds"]:
         try:
@@ -94,8 +139,8 @@ def fetch_candidates(state: dict) -> list[dict]:
                 continue
             out.append({
                 "id": sid, "category": feed["category"], "source": feed["source"],
-                "title": title, "summary": clean(e.get("summary", ""), 600),
-                "link": link, "hours_ago": round((datetime.now(timezone.utc) - published).total_seconds() / 3600, 1),
+                "title": title, "summary": clean(e.get("summary", ""), 600), "link": link,
+                "hours_ago": round((now_utc() - published).total_seconds() / 3600, 1),
             })
             count += 1
             if count >= CONFIG["max_items_per_feed"]:
@@ -106,13 +151,14 @@ def fetch_candidates(state: dict) -> list[dict]:
 
 # ---------------------------------------------------------------- Claude
 SYSTEM = """You are the editor of an Instagram news page that posts neutral, factual news cards.
-From the candidate stories, choose at most ONE to post now, then write the card text and caption.
+From the candidate stories, choose at most ONE to draft now, then write the card text and caption.
+A human editor reviews every draft before it is posted.
 
 Rules:
 - Use ONLY facts stated in the candidate's title and summary. Never add numbers, names, quotes or context that are not there. If the summary is too thin to write an accurate card, pick another story or skip.
 - Neutral, plain-language tone. No opinions, no clickbait, no emojis in the headline. Attribute claims ("police said", "according to the report") the way the source does.
-- Prefer significant, broadly interesting stories. Prefer categories that have had fewer posts today, so the page stays balanced across tech, India, world and business.
-- Do NOT pick: a story that duplicates or closely follows one already posted (see recent posts), live blogs, opinion/analysis pieces, sponsored or promotional items, quizzes, horoscopes, celebrity gossip, unverified rumours, or stories centred on graphic violence, suicide or the identity of minors or victims.
+- Prefer significant, broadly interesting stories. Prefer categories with fewer drafts today, so the page stays balanced across tech, India, world and business.
+- Do NOT pick: a story that duplicates or closely follows one already drafted (see recent drafts), live blogs, opinion/analysis pieces, sponsored or promotional items, quizzes, horoscopes, celebrity gossip, unverified rumours, or stories centred on graphic violence, suicide or the identity of minors or victims.
 - If nothing is suitable, set post=false and explain in reason.
 
 Output fields:
@@ -140,10 +186,10 @@ SCHEMA = {
 
 def choose_story(candidates: list[dict], state: dict) -> dict | None:
     today = datetime.now(TZ).date()
-    todays = [p for p in state["posted"] if posted_at(p).astimezone(TZ).date() == today]
-    counts = {c: sum(p["category"] == c for p in todays) for c in CONFIG["categories"]}
-    recent = [p["title"] for p in state["posted"]
-              if posted_at(p) > datetime.now(timezone.utc) - timedelta(hours=48)]
+    todays = [d for d in state["drafts"] if local_date(d["created_at"]) == today]
+    counts = {c: sum(d["category"] == c for d in todays) for c in CONFIG["categories"]}
+    recent = [d["title"] for d in state["drafts"]
+              if datetime.fromisoformat(d["created_at"]) > now_utc() - timedelta(hours=48)]
     listing = [{"index": i, **{k: c[k] for k in ("category", "source", "title", "summary", "hours_ago")}}
                for i, c in enumerate(candidates)]
 
@@ -155,8 +201,8 @@ def choose_story(candidates: list[dict], state: dict) -> dict | None:
 
     import anthropic
     client = anthropic.Anthropic()
-    user = (f"Posts today by category: {json.dumps(counts)}\n"
-            f"Recently posted headlines (avoid duplicates): {json.dumps(recent, ensure_ascii=False)}\n\n"
+    user = (f"Drafts today by category: {json.dumps(counts)}\n"
+            f"Recently drafted headlines (avoid duplicates): {json.dumps(recent, ensure_ascii=False)}\n\n"
             f"Candidates:\n{json.dumps(listing, ensure_ascii=False, indent=1)}")
     kwargs = dict(
         model=MODEL,
@@ -183,24 +229,18 @@ def choose_story(candidates: list[dict], state: dict) -> dict | None:
     if resp.stop_reason in ("refusal", "max_tokens"):
         log(f"Claude stopped with {resp.stop_reason}; skipping this run")
         return None
-    text = next(b.text for b in resp.content if b.type == "text")
-    return json.loads(text)
+    return json.loads(next(b.text for b in resp.content if b.type == "text"))
 
 
-def validate(choice: dict, candidates: list[dict]) -> dict | None:
+def validate(choice: dict | None, candidates: list[dict]) -> dict | None:
     if not choice or not choice.get("post"):
-        log(f"Nothing to post: {choice.get('reason') if choice else 'no decision'}")
+        log(f"Nothing to draft: {choice.get('reason') if choice else 'no decision'}")
         return None
     i = choice["candidate_index"]
     if not (0 <= i < len(candidates)) or not choice["headline"].strip() or not choice["summary"].strip():
         log(f"Invalid choice from model, skipping: {choice}")
         return None
-    tags = []
-    for t in choice["hashtags"][:8]:
-        t = re.sub(r"[^\w]", "", t)
-        if t:
-            tags.append("#" + t)
-    choice["hashtags"] = tags
+    choice["hashtags"] = ["#" + t for t in (re.sub(r"[^\w]", "", t) for t in choice["hashtags"][:8]) if t]
     choice["headline"] = choice["headline"].strip()[:120]
     choice["summary"] = choice["summary"].strip()[:400]
     return choice
@@ -221,16 +261,12 @@ def host_image(path: Path) -> str:
         r.raise_for_status()
         return r.json()["secure_url"]
 
-    # Default: commit the card to this (public) GitHub repo and use its raw URL.
+    # Default: the card was committed to this (public) repo by the draft run; use its raw URL.
     repo, branch = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF_NAME", "main")
     if not repo:
         raise RuntimeError("No image host: set CLOUDINARY_* or run inside GitHub Actions (public repo).")
-    rel = path.relative_to(ROOT).as_posix()
-    subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
-    subprocess.run(["git", "commit", "-m", f"card: {path.name}"], cwd=ROOT, check=True)
-    subprocess.run(["git", "push"], cwd=ROOT, check=True)
-    url = f"https://raw.githubusercontent.com/{repo}/{branch}/{rel}"
-    for _ in range(12):  # wait for the raw CDN to serve it
+    url = f"https://raw.githubusercontent.com/{repo}/{branch}/{path.relative_to(ROOT).as_posix()}"
+    for _ in range(12):
         if requests.head(url, timeout=10).status_code == 200:
             return url
         time.sleep(5)
@@ -263,18 +299,18 @@ def publish(image_url: str, caption: str) -> str:
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
 
 
-# ---------------------------------------------------------------- main
-def main() -> int:
-    state = load_state()
-    now = datetime.now(timezone.utc)
+# ---------------------------------------------------------------- draft mode
+def run_draft(state: dict) -> int:
     today = datetime.now(TZ).date()
-    todays = [p for p in state["posted"] if posted_at(p).astimezone(TZ).date() == today]
     if not DRY_RUN:
-        if len(todays) >= CONFIG["max_posts_per_day"]:
-            log(f"Daily cap reached ({len(todays)}); nothing to do.")
+        if len([d for d in state["drafts"] if local_date(d["created_at"]) == today]) >= CONFIG["max_drafts_per_day"]:
+            log("Daily draft limit reached.")
             return 0
-        if state["posted"] and now - posted_at(state["posted"][-1]) < timedelta(hours=CONFIG["min_gap_hours"]):
-            log("Last post was too recent; waiting for the next run.")
+        if len([d for d in state["drafts"] if d["status"] in OPEN]) >= CONFIG["max_open_drafts"]:
+            log("Enough drafts are waiting for review; not adding more.")
+            return 0
+        if len(posted_today(state)) >= CONFIG["max_posts_per_day"]:
+            log("Daily post limit already reached; no new drafts today.")
             return 0
 
     candidates = fetch_candidates(state)
@@ -286,7 +322,7 @@ def main() -> int:
         return 0
     story = candidates[choice["candidate_index"]]
     cat = CONFIG["categories"][story["category"]]
-    log(f"Chosen [{story['category']}] {story['source']}: {story['title']}")
+    log(f"Drafting [{story['category']}] {story['source']}: {story['title']}")
 
     card = render_card(
         CARDS_DIR / f"{datetime.now(TZ):%Y%m%d-%H%M}-{story['id'][:8]}.jpg",
@@ -300,14 +336,124 @@ def main() -> int:
         log(f"DRY RUN - card saved to {card}\n----- caption -----\n{caption}\n-------------------")
         return 0
 
-    url = host_image(card)
-    permalink = publish(url, caption)
-    log(f"Published: {permalink}")
-    state["posted"].append({"id": story["id"], "title": story["title"], "category": story["category"],
-                            "source": story["source"], "link": story["link"],
-                            "permalink": permalink, "posted_at": now.isoformat()})
-    save_state(state)
+    expires = datetime.now(TZ) + timedelta(hours=CONFIG["draft_expiry_hours"])
+    header = f"📝 Draft · {cat['label']} · {story['source']} · expires {expires:%d %b %H:%M}\n\n"
+    preview = header + caption
+    if len(preview) > 1024:  # Telegram photo caption limit; Instagram gets the full caption
+        preview = preview[:1020] + "…"
+    with card.open("rb") as f:
+        msg = tg("sendPhoto", files={"photo": f}, chat_id=os.environ["TELEGRAM_CHAT_ID"],
+                 caption=preview, reply_markup={"inline_keyboard": [[
+                     {"text": "✅ Approve", "callback_data": f"a:{story['id']}"},
+                     {"text": "❌ Reject", "callback_data": f"r:{story['id']}"}]]})
+    state["drafts"].append({
+        "id": story["id"], "title": story["title"], "category": story["category"],
+        "source": story["source"], "link": story["link"], "headline": choice["headline"],
+        "caption": caption, "card": card.relative_to(ROOT).as_posix(), "status": "pending",
+        "created_at": now_utc().isoformat(), "tg_message_id": msg["message_id"],
+    })
+    log("Draft sent to Telegram for review.")
     return 0
+
+
+# ---------------------------------------------------------------- check mode
+def process_taps(state: dict) -> None:
+    owner = str(os.environ["TELEGRAM_CHAT_ID"])
+    updates = tg("getUpdates", offset=state["tg_offset"], timeout=0,
+                 allowed_updates=["callback_query"])
+    drafts = {d["id"]: d for d in state["drafts"]}
+    for u in updates:
+        state["tg_offset"] = u["update_id"] + 1
+        cq = u.get("callback_query")
+        if not cq:
+            continue
+        if str(cq["from"]["id"]) != owner:  # only you can approve
+            log(f"Ignoring tap from unknown Telegram user {cq['from']['id']}")
+            continue
+        tg_quiet("answerCallbackQuery", callback_query_id=cq["id"])
+        action, _, did = (cq.get("data") or "").partition(":")
+        d = drafts.get(did)
+        if not d or d["status"] != "pending":
+            continue
+        if action == "a":
+            d["status"], d["decided_at"] = "approved", now_utc().isoformat()
+            close_buttons(d, "👍 Approved – queued to post")
+            log(f"Approved: {d['headline']}")
+        elif action == "r":
+            d["status"], d["decided_at"] = "rejected", now_utc().isoformat()
+            close_buttons(d, "🗑 Rejected")
+            log(f"Rejected: {d['headline']}")
+
+
+def expire_stale(state: dict) -> None:
+    limit = now_utc() - timedelta(hours=CONFIG["draft_expiry_hours"])
+    for d in state["drafts"]:
+        if d["status"] in OPEN and datetime.fromisoformat(d["created_at"]) < limit:
+            was_approved = d["status"] == "approved"
+            d["status"] = "expired"
+            close_buttons(d, "⌛ Expired")
+            if was_approved:
+                notify(f"⌛ Approved draft expired before it could post (daily limit): {d['headline']}")
+
+
+def publish_next(state: dict) -> int:
+    approved = [d for d in state["drafts"] if d["status"] == "approved"]
+    if not approved:
+        return 0
+    if len(posted_today(state)) >= CONFIG["max_posts_per_day"]:
+        log("Daily post limit reached; approved drafts wait (or expire).")
+        return 0
+    posted = [d for d in state["drafts"] if d["status"] == "posted"]
+    if posted and now_utc() - datetime.fromisoformat(posted[-1]["posted_at"]) < timedelta(hours=CONFIG["min_gap_hours"]):
+        log("Last post was too recent; next approved draft waits.")
+        return 0
+    d = approved[0]
+    try:
+        permalink = publish(host_image(ROOT / d["card"]), d["caption"])
+    except Exception as e:
+        d["status"], d["error"] = "failed", str(e)
+        close_buttons(d, "⚠️ Failed to post")
+        notify(f"⚠️ Could not post \"{d['headline']}\":\n{e}")
+        log(f"Publish failed: {e}")
+        return 1
+    d["status"], d["posted_at"], d["permalink"] = "posted", now_utc().isoformat(), permalink
+    close_buttons(d, "✅ Posted")
+    notify(f"✅ Posted: {d['headline']}\n{permalink}")
+    log(f"Published: {permalink}")
+    return 0
+
+
+def run_check(state: dict) -> int:
+    process_taps(state)
+    expire_stale(state)
+    return publish_next(state)
+
+
+def telegram_setup() -> int:
+    for u in tg("getUpdates", timeout=0):
+        m = u.get("message") or {}
+        if m.get("chat"):
+            print(f"chat id {m['chat']['id']}  (from {m['chat'].get('first_name', '')} "
+                  f"@{m['chat'].get('username', '')}): {m.get('text', '')!r}")
+    print("Use your own chat id as TELEGRAM_CHAT_ID. Nothing listed? Send /start to your bot first.")
+    return 0
+
+
+def main() -> int:
+    mode = sys.argv[1] if len(sys.argv) > 1 else "draft"
+    if mode == "telegram-setup":
+        return telegram_setup()
+    state = load_state()
+    try:
+        if mode == "draft":
+            return run_draft(state)
+        if mode == "check":
+            return run_check(state)
+        print(f"unknown mode {mode!r}; use draft | check | telegram-setup")
+        return 2
+    finally:
+        if not DRY_RUN:
+            save_state(state)
 
 
 if __name__ == "__main__":
