@@ -332,9 +332,59 @@
       "decided_at": "2026-12-25T17:44:43.925353+00:00",
       "posted_at": "2026-12-25T17:45:02.249557+00:00",
       "permalink": "https://www.instagram.com/p/DhYWA0_mNsn/"
+    },
+    {
+      "id": "dfdb4b40df0a",
+      "status": "posted",
+      "created_at": "2026-12-25T17:59:45.512629+00:00",
+      "slides": [
+        {
+          "id": "4e992916d9dec265",
+          "title": "Bank of India suspends online transfers, QR payments after cyberattack attempt: Full story in 5 points",
+          "category": "tech",
+          "source": "India Today Tech",
+          "link": "https://www.indiatoday.in/technology/news/story/bank-of-india-suspends-online-transfers-qr-payments-after-cyberattack-attempt-full-story-in-5-points-3068739-2026-12-25?utm_source=rss",
+          "headline": "Bank of India suspends online transfers, QR payments after cyberattack attempt",
+          "summary": "Bank of India has suspended online transfers and QR payments following a cyberattack attempt, according to India Today Tech.",
+          "blurb": "Bank of India customers, take note: online transfers and QR payments have been suspended after a cyberattack attempt, as per India Today Tech. Keep a backup way to pay handy.",
+          "card": "cards/20261225-2329-dfdb4b40df0a-1.jpg",
+          "photo_card": "cards/20261225-2329-dfdb4b40df0a-1-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "4afd050e7fde3eec",
+          "title": "Govt proposes interoperability, portability in messaging apps, verification of online accounts",
+          "category": "tech",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-11798214282039.html",
+          "headline": "Govt proposes interoperability and portability in messaging apps",
+          "summary": "The government has proposed interoperability and portability in messaging apps, along with verification of online accounts, Mint reports. These are proposals at this stage.",
+          "blurb": "The government is proposing interoperability and portability for messaging apps, plus verification of online accounts. It's only a proposal for now, but it could matter to anyone who chats online.",
+          "card": "cards/20261225-2329-dfdb4b40df0a-2.jpg",
+          "photo_card": "cards/20261225-2329-dfdb4b40df0a-2-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Bank cyber scare & chat app proposals",
+      "hook": "Your payments and your chats are both in the news today 📱",
+      "question": "Would you like to move between messaging apps as easily as the proposal suggests?",
+      "hashtags": [
+        "#GearCheckIndia",
+        "#TechNews",
+        "#BankOfIndia",
+        "#CyberSecurity",
+        "#DigitalPayments",
+        "#MessagingApps",
+        "#TechPolicy"
+      ],
+      "headline": "Bank cyber scare & chat app proposals",
+      "tg_message_id": 98,
+      "decided_at": "2026-12-25T18:00:34.056941+00:00",
+      "posted_at": "2026-12-25T18:01:27.157128+00:00",
+      "permalink": "https://www.instagram.com/p/DhYX4ucI5Zo/"
     }
   ],
-  "tg_offset": 274461399,
+  "tg_offset": 274461401,
   "last_error": {
     "at": "2026-12-25T16:38:44.892713+00:00",
     "mode": "check",
