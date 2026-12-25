@@ -3,7 +3,7 @@
 Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
-**Hourly draft (7 AM–11 PM IST, made by the first check run each hour):** reads
+**Hourly draft (7 AM–midnight IST, made by the first check run each hour):** reads
 tech and auto RSS feeds → Claude picks the 1–4 stories worth posting this hour and writes the slide
 text and a conversational caption, using only facts from the feeds → renders a card for each story,
 a version with the article's photo where one is available, and a cover slide → sends the draft to
@@ -27,9 +27,9 @@ Limits (edit `config.json`):
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `quiet_hours` | [23, 7] | no new drafts between 11 PM and 7 AM (taps are still handled) |
+| `quiet_hours` | [0, 7] | no new drafts between midnight and 7 AM IST (taps and `/draft` still work) |
 | `max_stories_per_post` | 4 | stories per carousel |
-| `max_drafts_per_day` | 17 | drafts sent to you per day |
+| `max_drafts_per_day` | 20 | drafts sent to you per day (17 hourly slots plus room for `/draft`) |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
 | `max_posts_per_day` | 8 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |

@@ -4,11 +4,11 @@
   "page_description": "GearCheck India - gadget, tech & auto news for Indian readers: phone, laptop and gadget launches and prices, car, bike and EV launches, prices, policy, and major global tech news",
   "timezone": "Asia/Kolkata",
   "quiet_hours": [
-    23,
+    0,
     7
   ],
   "max_posts_per_day": 8,
-  "max_drafts_per_day": 17,
+  "max_drafts_per_day": 20,
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
   "lookback_hours": 12,

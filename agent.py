@@ -536,7 +536,7 @@ def publish(image_urls: list[str], caption: str) -> str:
 
 # ---------------------------------------------------------------- draft mode
 def in_quiet_hours() -> bool:
-    start, end = CONFIG.get("quiet_hours", [23, 7])
+    start, end = CONFIG.get("quiet_hours", [0, 7])
     h = datetime.now(TZ).hour
     return (start <= h or h < end) if start > end else (start <= h < end)
 
@@ -690,7 +690,7 @@ def process_taps(state: dict, wait: int = 0) -> bool:
                 handled = True
             else:
                 notify("Commands:\n/draft – make a new draft now\n\n"
-                       "Drafts also arrive hourly (7 AM–11 PM). Use the buttons under a draft to post or reject it.")
+                       "Drafts also arrive hourly (7 AM–midnight). Use the buttons under a draft to post or reject it.")
             continue
         cq = u.get("callback_query")
         if not cq:
