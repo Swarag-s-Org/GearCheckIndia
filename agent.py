@@ -9,7 +9,8 @@
 
 Nothing is posted to Instagram without your Approve tap.
 
-Env vars (see README): ANTHROPIC_API_KEY, IG_USER_ID, IG_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN,
+Env vars (see README): CLAUDE_CODE_OAUTH_TOKEN (your Claude subscription, from `claude setup-token`;
+or ANTHROPIC_API_KEY instead), CLAUDE_BIN (path to the claude CLI if not on PATH), IG_USER_ID, IG_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN,
 TELEGRAM_CHAT_ID, optional CLOUDINARY_CLOUD_NAME/_API_KEY/_API_SECRET, CLAUDE_MODEL,
 GRAPH_API_VERSION, DRY_RUN=1 (draft: render + print only), NO_AI=1 (skip Claude; layout tests).
 """
@@ -18,6 +19,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -205,11 +207,42 @@ def choose_story(candidates: list[dict], state: dict) -> dict | None:
                 "summary": c["summary"][:260] or c["title"], "caption": c["summary"][:600],
                 "hashtags": ["news", c["section"]], "reason": "NO_AI test mode"}
 
-    import anthropic
-    client = anthropic.Anthropic()
     user = (f"Drafts today by category: {json.dumps(counts)}\n"
             f"Recently drafted headlines (avoid duplicates): {json.dumps(recent, ensure_ascii=False)}\n\n"
             f"Candidates:\n{json.dumps(listing, ensure_ascii=False, indent=1)}")
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return ask_claude_api(user)
+    return ask_claude_code(user)
+
+
+def ask_claude_code(user: str) -> dict | None:
+    """Uses your Claude subscription via the Claude Code CLI (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`)."""
+    cmd = [os.environ.get("CLAUDE_BIN", "claude"), "-p", "--output-format", "json",
+           "--json-schema", json.dumps(SCHEMA), "--system-prompt", SYSTEM,
+           "--tools", "", "--max-turns", "3"]
+    if os.environ.get("CLAUDE_MODEL"):
+        cmd += ["--model", os.environ["CLAUDE_MODEL"]]
+    try:
+        p = subprocess.run(cmd, input=user, capture_output=True, text=True, encoding="utf-8", timeout=600)
+        out = json.loads(p.stdout) if p.stdout.strip().startswith("{") else {}
+    except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+        out, p = {}, None
+        log(f"Claude Code did not run: {e}")
+    if out.get("is_error") is False and isinstance(out.get("structured_output"), dict):
+        return out["structured_output"]
+    detail = out.get("result") or (p.stderr.strip()[:500] if p else "") or "no output"
+    log(f"Claude Code failed: {detail}")
+    if not DRY_RUN and os.environ.get("TELEGRAM_BOT_TOKEN"):
+        notify(f"⚠️ Draft run could not use Claude: {detail[:300]}\n"
+               "If this mentions login/auth, run `claude setup-token` again and update the "
+               "CLAUDE_CODE_OAUTH_TOKEN secret on GitHub.")
+    return None
+
+
+def ask_claude_api(user: str) -> dict | None:
+    """Alternative: Anthropic API key (ANTHROPIC_API_KEY), billed per use."""
+    import anthropic
+    client = anthropic.Anthropic()
     kwargs = dict(
         model=MODEL,
         max_tokens=16000,

@@ -39,8 +39,15 @@ Follow the walkthrough: Meta Business Suite system user → token with `instagra
    ```
    Your `chat id` number is `TELEGRAM_CHAT_ID`. Only taps from this id can approve posts.
 
-### 3. Claude API key
-Create a key at <https://console.anthropic.com> → API keys.
+### 3. Claude (uses your Claude Pro/Max subscription, no API key)
+Run once on your PC; it opens a browser to log in and prints a long-lived token (starts `sk-ant-oat`):
+```powershell
+& "$env:USERPROFILE\.vscode\extensions\anthropic.claude-code-2.1.354-win32-x64\resources\native-binary\claude.exe" setup-token
+```
+(or just `claude setup-token` if Claude Code is on your PATH). Save it as the GitHub secret
+`CLAUDE_CODE_OAUTH_TOKEN`. Drafts count toward your plan's usage limits (about 8 short requests a day).
+The token lasts about a year; if it stops working the bot tells you on Telegram and you rerun `setup-token`.
+Alternatively, set an `ANTHROPIC_API_KEY` secret instead to use pay-per-use API billing.
 
 ### 4. Image hosting (pick one)
 - **Public GitHub repo (default):** cards are committed to `cards/` and served from
@@ -54,7 +61,7 @@ Create a key at <https://console.anthropic.com> → API keys.
 ### 5. GitHub
 1. Create a repo and push this folder.
 2. **Settings → Secrets and variables → Actions**, add:
-   `ANTHROPIC_API_KEY`, `IG_USER_ID`, `IG_ACCESS_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+   `CLAUDE_CODE_OAUTH_TOKEN`, `IG_USER_ID`, `IG_ACCESS_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
    (optional `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`).
 3. Set `brand_handle` in `config.json`.
 4. **Actions → Instagram news agent → Run workflow → mode: draft.** A draft should arrive on Telegram.
@@ -72,5 +79,5 @@ python agent.py draft              # card goes to cards/, caption printed, nothi
 ## Tuning
 - Feeds, categories, colours, limits: `config.json`.
 - Editorial rules (what to skip, tone, lengths): `SYSTEM` prompt in `agent.py`.
-- Model: `CLAUDE_MODEL` env var (default `claude-opus-5-5`, ~$0.05–0.08 per draft; `claude-haiku-5-5` is ~20× cheaper).
+- Model: `CLAUDE_MODEL` env var (default: your Claude Code default model; with an API key, `claude-opus-5-5`).
 - Pause everything: **Actions → the workflow → ⋯ → Disable workflow**.
