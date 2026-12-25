@@ -1,0 +1,61 @@
+name: Post news to Instagram
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours (UTC); config.json caps posts/day and spacing
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render and print only, do not post"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # to commit state/state.json (and cards/ when hosting on GitHub)
+
+concurrency:
+  group: insta-news
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Configure git
+        run: |
+          git config user.name "insta-news-bot"
+          git config user.email "insta-news-bot@users.noreply.github.com"
+
+      - name: Run agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+        run: python agent.py
+
+      - name: Upload card (for review)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: cards/
+          if-no-files-found: ignore
+
+      - name: Save state
+        run: |
+          git add state/
+          git diff --cached --quiet || (git commit -m "state: record post" && git push)

@@ -1,0 +1,29 @@
+{
+  "brand_name": "Daily Brief",
+  "brand_handle": "@yourhandle",
+  "timezone": "Asia/Kolkata",
+  "max_posts_per_day": 4,
+  "min_gap_hours": 4.5,
+  "lookback_hours": 8,
+  "max_items_per_feed": 6,
+  "categories": {
+    "tech":     { "label": "TECH & AI",  "color": "#38bdf8" },
+    "india":    { "label": "INDIA",      "color": "#fb923c" },
+    "world":    { "label": "WORLD",      "color": "#a78bfa" },
+    "business": { "label": "BUSINESS",   "color": "#34d399" }
+  },
+  "feeds": [
+    { "category": "tech",     "source": "The Verge",        "url": "https://www.theverge.com/rss/index.xml" },
+    { "category": "tech",     "source": "TechCrunch",       "url": "https://techcrunch.com/feed/" },
+    { "category": "tech",     "source": "Ars Technica",     "url": "https://feeds.arstechnica.com/arstechnica/index" },
+    { "category": "india",    "source": "The Hindu",        "url": "https://www.thehindu.com/news/national/feeder/default.rss" },
+    { "category": "india",    "source": "The Indian Express", "url": "https://indianexpress.com/section/india/feed/" },
+    { "category": "india",    "source": "NDTV",             "url": "https://feeds.feedburner.com/ndtvnews-india-news" },
+    { "category": "world",    "source": "BBC News",         "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "category": "world",    "source": "Al Jazeera",       "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "category": "world",    "source": "NPR",              "url": "https://feeds.npr.org/1004/rss.xml" },
+    { "category": "business", "source": "The Economic Times", "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms" },
+    { "category": "business", "source": "CNBC",             "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html" },
+    { "category": "business", "source": "Mint",             "url": "https://www.livemint.com/rss/markets" }
+  ]
+}
