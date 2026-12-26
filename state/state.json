@@ -728,7 +728,7 @@
     },
     {
       "id": "0432adcf5c27",
-      "status": "pending",
+      "status": "expired",
       "created_at": "2026-12-26T06:02:19.148342+00:00",
       "slides": [
         {
@@ -1162,7 +1162,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T16:31:36.461243+00:00",
+  "last_auto_draft_at": "2026-12-26T18:01:33.446664+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
