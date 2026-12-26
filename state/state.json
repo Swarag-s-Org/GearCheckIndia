@@ -1088,21 +1088,86 @@
       "decided_at": "2026-12-26T12:02:43.221238+00:00",
       "posted_at": "2026-12-26T12:03:31.199145+00:00",
       "permalink": "https://www.instagram.com/p/DhaTuzsDwpo/"
+    },
+    {
+      "id": "c6d81be627e0",
+      "status": "posted",
+      "created_at": "2026-12-26T13:32:22.010160+00:00",
+      "slides": [
+        {
+          "id": "d93d5447e8379895",
+          "title": "More Vande Bharat Sleeper trains coming: Vaishnaw",
+          "category": "india",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/industry/transportation/railways/ashwini-vaishnaw-says-vande-bharat-sleeper-trains-will-be-made-in-large-numbers-as-middle-class-families-give-the-very-successful-train-a-thumbs-up/articleshow/137061393.cms",
+          "headline": "More Vande Bharat Sleeper trains are coming, says Vaishnaw",
+          "summary": "Vaishnaw has said more Vande Bharat Sleeper trains are on the way, according to Economic Times.",
+          "blurb": "Good news if you love overnight train journeys: Vaishnaw says more Vande Bharat Sleeper trains are coming. 🚆",
+          "card": "cards/20261226-1902-c6d81be627e0-1.jpg",
+          "photo_card": "cards/20261226-1902-c6d81be627e0-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "56e28f86a3b1b5e0",
+          "title": "Mandhana 77 Runs Away From World Record, Javed Akhtar Sends Special Message",
+          "category": "sports",
+          "source": "NDTV Trending",
+          "link": "https://sports.ndtv.com/cricket/why-javed-akhtar-wants-smriti-mandhana-to-score-at-least-78-runs-against-south-africa-12513912",
+          "headline": "Smriti Mandhana is 77 runs away from a world record",
+          "summary": "Mandhana leads India into a three-match women's T20I series against South Africa starting Saturday. It is the team's last bilateral series of the year.",
+          "blurb": "Smriti Mandhana needs just 77 runs for a world record, and India's T20I series against South Africa is the next big chance to watch for it. 🏏",
+          "card": "cards/20261226-1902-c6d81be627e0-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "fdcd5f70b1838e14",
+          "title": "Vivo V80 FE price, specifications: From 7,000mAh battery to ZEISS cameras, all specs you should know",
+          "category": "tech",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/vivo-v80-fe-price-specifications-from-7-000mah-battery-to-zeiss-cameras-all-specs-you-should-know-11798290047916.html",
+          "headline": "Vivo V80 FE launched in India, prices start at ₹52,999",
+          "summary": "The phone has a 7,000mAh battery, 90W fast charging and three 50MP ZEISS cameras, with four generations of Android upgrades.",
+          "blurb": "Vivo's new V80 FE is here from ₹52,999, with a big 7,000mAh battery and ZEISS cameras.",
+          "card": "cards/20261226-1902-c6d81be627e0-3.jpg",
+          "photo_card": "cards/20261226-1902-c6d81be627e0-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Sleeper trains, Mandhana & a new Vivo",
+      "hook": "Trains, cricket and a new phone: your quick catch-up 👇",
+      "question": "Which route should get a Vande Bharat Sleeper next?",
+      "hashtags": [
+        "#VandeBharat",
+        "#IndianRailways",
+        "#SmritiMandhana",
+        "#WomensCricket",
+        "#INDvSA",
+        "#VivoV80FE",
+        "#IndiaNews"
+      ],
+      "headline": "Sleeper trains, Mandhana & a new Vivo",
+      "as_reel": false,
+      "auto_post_at": "2026-12-26T14:02:22.010160+00:00",
+      "tg_message_id": 222,
+      "decided_at": "2026-12-26T13:33:22.971857+00:00",
+      "posted_at": "2026-12-26T13:34:17.543793+00:00",
+      "permalink": "https://www.instagram.com/p/DhaeG_CD95W/"
     }
   ],
-  "tg_offset": 274461413,
+  "tg_offset": 274461414,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T12:01:35.952815+00:00",
+  "last_auto_draft_at": "2026-12-26T13:31:40.528628+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 4
+  "auto_format_index": 5
 }
