@@ -570,14 +570,97 @@
       "decided_at": "2026-12-26T03:32:03.798378+00:00",
       "posted_at": "2026-12-26T03:32:44.539641+00:00",
       "permalink": "https://www.instagram.com/p/DhZZRfYGi-t/"
+    },
+    {
+      "id": "29d9785942cb",
+      "status": "posted",
+      "created_at": "2026-12-26T04:31:54.690273+00:00",
+      "slides": [
+        {
+          "id": "df7767e7f22339f4",
+          "title": "All flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury",
+          "category": "india",
+          "source": "India Today",
+          "link": "https://www.indiatoday.in/india/story/mata-vaishno-devi-yatra-suspended-in-jammu-and-kashmir-due-to-heavy-rain-in-katra-3068976-2026-12-26?utm_source=rss",
+          "headline": "J&K weather: flights cancelled, Vaishno Devi yatra halted",
+          "summary": "All flights have been cancelled and the Vaishno Devi yatra halted as harsh weather hits J&K. India Today reports 7 deaths in 24 hours amid heavy snowfall, including a child and tourists.",
+          "blurb": "J&K is taking a heavy hit from the weather, with flights cancelled and the Vaishno Devi yatra halted. If you or your family have travel plans there, check for updates before heading out.",
+          "card": "cards/20261226-1001-29d9785942cb-1.jpg",
+          "photo_card": "cards/20261226-1001-29d9785942cb-1-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "66747fb5a8b40790",
+          "title": "King worldwide box office collection day 2: Christmas cheer eludes Shah Rukh Khan film, yet it outpaces Dhurandhar, Drishyam 3 with ₹188 crore haul",
+          "category": "entertainment",
+          "source": "HT Entertainment",
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/king-worldwide-box-office-collection-day-2-188-crore-christmas-cheer-eludes-shah-rukh-khan-suhana-khan-film-still-outpaces-dhurandhar-drishyam-3-101798254252397.html",
+          "headline": "Shah Rukh Khan's King hits ₹188 crore worldwide by day 2: report",
+          "summary": "According to HT, King's worldwide haul stands at ₹188 crore by day 2, ahead of Dhurandhar and Drishyam 3. Christmas Day brought neither a dip nor a jump after a strong opening.",
+          "blurb": "King is at ₹188 crore worldwide by day 2, HT reports. Christmas didn't give it an extra jump, but it held steady after a strong start.",
+          "card": "cards/20261226-1001-29d9785942cb-2.jpg",
+          "photo_card": "cards/20261226-1001-29d9785942cb-2-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "e663b0472579b15a",
+          "title": "Jamieson, Henry strike early before rain hits Boxing Day Test",
+          "category": "sports",
+          "source": "ESPNcricinfo",
+          "link": "https://www.cricinfo.com/ci/content/story/1568334.html?ex_cid=OTC-RSS",
+          "headline": "Boxing Day Test: Jamieson, Henry strike early before rain at MCG",
+          "summary": "New Zealand's Kyle Jamieson and Matt Henry struck on the opening morning at the MCG. Australia's Jake Weatherald and Jack Clayton fell cheaply before rain interrupted play.",
+          "blurb": "New Zealand made a lively start to the Boxing Day Test, removing two Australian batters early before rain stepped in.",
+          "card": "cards/20261226-1001-29d9785942cb-3.jpg",
+          "photo_card": "cards/20261226-1001-29d9785942cb-3-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "577a411afe769895",
+          "title": "2027 Kawasaki Ninja H2 India Launch Price Rs 40.80 L – 31 bhp Less",
+          "category": "bikes",
+          "source": "RushLane",
+          "link": "https://www.rushlane.com/2027-kawasaki-ninja-h2-india-launch-price-rs-40-80-l-31-bhp-less-12563980.html",
+          "headline": "2027 Kawasaki Ninja H2 launched in India at Rs 40.80 lakh",
+          "summary": "The 2027 Ninja H2 gets 31 bhp less, according to RushLane. Only a limited number of units will be sold, with the initial booking window open from December 25 to January 3.",
+          "blurb": "The 2027 Ninja H2 is here at Rs 40.80 lakh, with 31 bhp less than before. Units are limited and the first booking window closes on January 3.",
+          "card": "cards/20261226-1001-29d9785942cb-4.jpg",
+          "photo_card": "cards/20261226-1001-29d9785942cb-4-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "J&K weather, King box office & Ninja H2",
+      "hook": "Snow chaos up north, big numbers at the box office and cricket at the MCG ❄️",
+      "question": "Have you watched King yet, or are you waiting? Tell us in the comments 🎬",
+      "hashtags": [
+        "#JammuAndKashmir",
+        "#VaishnoDevi",
+        "#King",
+        "#ShahRukhKhan",
+        "#BoxingDayTest",
+        "#NinjaH2",
+        "#IndiaNews"
+      ],
+      "headline": "J&K weather, King box office & Ninja H2",
+      "tg_message_id": 143,
+      "as_reel": false,
+      "decided_at": "2026-12-26T04:33:02.089424+00:00",
+      "posted_at": "2026-12-26T04:34:05.700192+00:00",
+      "permalink": "https://www.instagram.com/p/DhZgSrvJYzT/"
     }
   ],
-  "tg_offset": 274461406,
+  "tg_offset": 274461408,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T03:31:17.941534+00:00"
+  "last_auto_draft_at": "2026-12-26T03:31:17.941534+00:00",
+  "reel_selftest": {
+    "at": "2026-12-26T04:32:21.977334+00:00",
+    "draft": "29d9785942cb",
+    "container": "18187986697442229",
+    "ok": true
+  }
 }
