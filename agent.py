@@ -52,6 +52,8 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; news-card-bot/1.0)"}
 OPEN = ("pending", "approved")
 NUM = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
 MAX_STORIES = int(CONFIG.get("max_stories_per_post", 4))
+AUTO = CONFIG.get("autopilot", {})
+AUTOPILOT = bool(AUTO.get("enabled"))   # drafts post themselves after a veto window unless rejected
 
 
 def log(msg: str) -> None:
@@ -164,6 +166,11 @@ def controls(d: dict) -> tuple[str, dict]:
     k = kept(d)
     multi = len(d["slides"]) > 1
     lines = [f"📝 Draft · {len(d['slides'])} stor{'ies' if multi else 'y'} · expires {expires:%d %b %H:%M}", ""]
+    if d.get("auto_post_at") and d["status"] == "pending":
+        at = datetime.fromisoformat(d["auto_post_at"]).astimezone(TZ)
+        fmt = "a Reel" if d.get("as_reel") else ("a carousel" if len(k) > 1 else "a picture post")
+        lines = [f"🤖 Auto-posts at {at:%H:%M} as {fmt} unless you tap ❌ Reject.",
+                 "Change photo/card/drop below, or tap a Post button to post now.", ""] + lines
     if multi:
         for n, s in enumerate(d["slides"]):
             mark = {"photo": "🖼 photo", "card": "🗂 card", "drop": "🚫 dropped"}[s["choice"]]
@@ -660,12 +667,19 @@ def _run_draft(state: dict, manual: bool) -> int:
                        "summary": s["summary"], "blurb": s["blurb"],
                        "card": card.relative_to(ROOT).as_posix(),
                        "photo_card": photo_card.relative_to(ROOT).as_posix() if photo_card else None,
-                       "choice": "card"})
+                       "choice": "photo" if (photo_card and AUTOPILOT and AUTO.get("use_photos")) else "card"})
 
     d = {"id": did, "status": "pending", "created_at": created.isoformat(), "slides": slides,
          "cover_title": choice["cover_title"], "hook": choice["hook"].strip(),
          "question": choice["question"].strip(), "hashtags": choice["hashtags"],
          "headline": choice["cover_title"] if len(slides) > 1 else slides[0]["headline"]}
+    if AUTOPILOT:
+        formats = AUTO.get("formats") or ["carousel"]
+        fmt = formats[int(state.get("auto_format_index", 0)) % len(formats)]
+        if not DRY_RUN:
+            state["auto_format_index"] = int(state.get("auto_format_index", 0)) + 1
+        d["as_reel"] = fmt == "reel"
+        d["auto_post_at"] = (created + timedelta(minutes=int(AUTO.get("veto_minutes", 30)))).isoformat()
     cover = cover_for(d, slides, f"{stem}-{did}-cover.jpg") if len(slides) > 1 else None
 
     if DRY_RUN:
@@ -796,8 +810,17 @@ def expire_stale(state: dict) -> None:
 
 
 def publish_next(state: dict) -> int:
-    """Publishes every approved draft right away: tapping Post means post now (no queue, no spacing)."""
+    """Publishes every approved draft right away: tapping Post means post now (no queue, no spacing).
+    On autopilot, a pending draft whose veto window has passed counts as approved."""
     rc = 0
+    for d in state["drafts"]:
+        if d["status"] == "pending" and d.get("auto_post_at") and now_utc() >= datetime.fromisoformat(d["auto_post_at"]):
+            if not kept(d):
+                d["status"] = "rejected"
+                close_buttons(d, "🚫 Not posted – every story was dropped")
+                continue
+            d["status"], d["auto_posted"] = "approved", True
+            log(f"Veto window over; auto-posting {d['id']}")
     for d in [d for d in state["drafts"] if d["status"] == "approved"]:
         rc = publish_one(d) or rc
     return rc
@@ -808,7 +831,7 @@ def publish_one(d: dict) -> int:
     kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
     if d.get("as_reel"):
         kind = f"Reel, {len(k)} stor{'ies' if len(k) > 1 else 'y'}"
-    notify(f"⏳ Posting to Instagram now: \"{d['headline']}\" ({kind})…")
+    notify(f"⏳ {'Auto-posting' if d.get('auto_posted') else 'Posting'} to Instagram now: \"{d['headline']}\" ({kind})…")
     close_buttons(d, "⏳ Posting…")
     try:
         if d.get("as_reel"):
@@ -863,7 +886,8 @@ def hourly_draft_due(state: dict) -> bool:
         return False
     times = [d["created_at"] for d in state["drafts"]] + [state.get("last_auto_draft_at") or ""]
     latest = max((datetime.fromisoformat(t) for t in times if t), default=None)
-    return latest is None or now_utc() - latest >= timedelta(minutes=55)
+    every = int(AUTO.get("every_hours", 1)) if AUTOPILOT else 1
+    return latest is None or now_utc() - latest >= timedelta(minutes=60 * every - 5)
 
 
 def run_check(state: dict) -> int:

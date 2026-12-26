@@ -202,5 +202,15 @@
       "url": "https://insideevs.com/rss/news/all/"
     }
   ],
-  "max_stories_per_post": 4
+  "max_stories_per_post": 4,
+  "autopilot": {
+    "enabled": true,
+    "veto_minutes": 30,
+    "every_hours": 2,
+    "use_photos": true,
+    "formats": [
+      "reel",
+      "carousel"
+    ]
+  }
 }
