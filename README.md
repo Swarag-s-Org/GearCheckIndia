@@ -3,7 +3,7 @@
 Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
-**Autopilot (on by default, `autopilot` in config.json):** a draft is made every 2 hours
+**Autopilot (on by default, `autopilot` in config.json):** a draft is made every 1.5 hours
 (7 AM–midnight IST) and posts itself 30 minutes later unless you tap ❌ Reject on Telegram. It uses the
 source photo where one exists (card otherwise) and alternates Reel / carousel. You can still change
 photo/card/drop or tap a Post button to post at once. Set `"enabled": false` to go back to

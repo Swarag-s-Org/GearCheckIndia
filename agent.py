@@ -886,7 +886,7 @@ def hourly_draft_due(state: dict) -> bool:
         return False
     times = [d["created_at"] for d in state["drafts"]] + [state.get("last_auto_draft_at") or ""]
     latest = max((datetime.fromisoformat(t) for t in times if t), default=None)
-    every = int(AUTO.get("every_hours", 1)) if AUTOPILOT else 1
+    every = float(AUTO.get("every_hours", 1)) if AUTOPILOT else 1.0
     return latest is None or now_utc() - latest >= timedelta(minutes=60 * every - 5)
 
 
