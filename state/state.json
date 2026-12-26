@@ -432,6 +432,53 @@
       "decided_at": "2026-12-25T18:21:00.310754+00:00",
       "posted_at": "2026-12-25T18:21:36.789345+00:00",
       "permalink": "https://www.instagram.com/p/DhYaM7cngxB/"
+    },
+    {
+      "id": "5da86d8c4d94",
+      "status": "pending",
+      "created_at": "2026-12-26T01:31:34.713890+00:00",
+      "slides": [
+        {
+          "id": "66c3a206c0b11d76",
+          "title": "Honor Tablet X10 Note launches as a smartphone-tablet hybrid with 9,000mAh battery and 7.5-inch display",
+          "category": "tech",
+          "source": "Gizmochina",
+          "link": "https://www.gizmochina.com/2026/12/25/honor-tablet-x10-note-launches-as-a-smartphone-tablet-hybrid-with-9000mah-battery-and-7-5-inch-display/",
+          "headline": "Honor Tablet X10 Note launches with 7.5-inch display and 9,000mAh battery",
+          "summary": "The smartphone-tablet hybrid runs on Qualcomm's Snapdragon 4 Gen 4 and offers up to 8GB RAM and 512GB storage, with expandable memory support, according to Gizmochina.",
+          "blurb": "Part phone, part tablet: Honor's X10 Note pairs a 7.5-inch screen with a 9,000mAh battery. The report doesn't mention an India launch, but would you carry one? 📱",
+          "card": "cards/20261226-0701-5da86d8c4d94-1.jpg",
+          "photo_card": "cards/20261226-0701-5da86d8c4d94-1-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "117a13fe2a0d3e2f",
+          "title": "Galaxy S27 series leak hints at underwater video recording in Samsung’s Ocean Mode",
+          "category": "tech",
+          "source": "Gizmochina",
+          "link": "https://www.gizmochina.com/2026/12/25/galaxy-s27-series-leak-hints-at-underwater-video-recording-in-samsungs-ocean-mode/",
+          "headline": "Leak hints at underwater video recording for Galaxy S27 series",
+          "summary": "A leak suggests Samsung's Ocean Mode, so far limited to still photos, could gain a dedicated video recording engine. The feature is unconfirmed.",
+          "blurb": "A Galaxy S27 leak hints that Ocean Mode may move beyond stills to underwater video. It's unconfirmed, so keep your phone away from the pool for now.",
+          "card": "cards/20261226-0701-5da86d8c4d94-2.jpg",
+          "photo_card": "cards/20261226-0701-5da86d8c4d94-2-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Honor's new hybrid & a Galaxy S27 leak",
+      "hook": "A big-screen newcomer and a splashy Samsung leak 🌊",
+      "question": "Which would you want more: a 7.5-inch hybrid or underwater video on your phone?",
+      "hashtags": [
+        "#Honor",
+        "#HonorTabletX10Note",
+        "#GalaxyS27",
+        "#Samsung",
+        "#TechNews",
+        "#Smartphones",
+        "#GearCheckIndia"
+      ],
+      "headline": "Honor's new hybrid & a Galaxy S27 leak",
+      "tg_message_id": 115
     }
   ],
   "tg_offset": 274461403,
@@ -440,5 +487,6 @@
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
-  }
+  },
+  "last_auto_draft_at": "2026-12-26T01:31:13.439155+00:00"
 }
