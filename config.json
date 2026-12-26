@@ -1,7 +1,7 @@
 {
   "brand_name": "GearCheck India",
   "brand_handle": "@gearcheckindia",
-  "page_description": "GearCheck India - gadget, tech & auto news for Indian readers: phone, laptop and gadget launches and prices, car, bike and EV launches, prices, policy, and major global tech news",
+  "page_description": "GearCheck India - what India is talking about, in short: big national and world news, cricket and sports, films and entertainment, business and money, viral stories, gadgets and tech, cars, bikes and EVs",
   "timezone": "Asia/Kolkata",
   "quiet_hours": [
     0,
@@ -12,8 +12,32 @@
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
   "lookback_hours": 12,
-  "max_items_per_feed": 6,
+  "max_items_per_feed": 4,
   "categories": {
+    "india": {
+      "label": "INDIA",
+      "color": "#ef4444"
+    },
+    "world": {
+      "label": "WORLD",
+      "color": "#a78bfa"
+    },
+    "sports": {
+      "label": "SPORTS",
+      "color": "#84cc16"
+    },
+    "entertainment": {
+      "label": "ENTERTAINMENT",
+      "color": "#ec4899"
+    },
+    "business": {
+      "label": "BUSINESS",
+      "color": "#14b8a6"
+    },
+    "viral": {
+      "label": "VIRAL",
+      "color": "#e5e7eb"
+    },
     "tech": {
       "label": "TECH",
       "color": "#38bdf8"
@@ -32,6 +56,81 @@
     }
   },
   "feeds": [
+    {
+      "section": "india",
+      "source": "NDTV",
+      "url": "https://feeds.feedburner.com/ndtvnews-top-stories"
+    },
+    {
+      "section": "india",
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss"
+    },
+    {
+      "section": "india",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/home"
+    },
+    {
+      "section": "india",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms"
+    },
+    {
+      "section": "viral",
+      "source": "NDTV Trending",
+      "url": "https://feeds.feedburner.com/ndtvnews-trending-news"
+    },
+    {
+      "section": "viral",
+      "source": "HT Trending",
+      "url": "https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml"
+    },
+    {
+      "section": "sports",
+      "source": "NDTV Sports",
+      "url": "https://feeds.feedburner.com/ndtvsports-latest"
+    },
+    {
+      "section": "sports",
+      "source": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"
+    },
+    {
+      "section": "sports",
+      "source": "HT Cricket",
+      "url": "https://www.hindustantimes.com/feeds/rss/cricket/rssfeed.xml"
+    },
+    {
+      "section": "entertainment",
+      "source": "HT Entertainment",
+      "url": "https://www.hindustantimes.com/feeds/rss/entertainment/rssfeed.xml"
+    },
+    {
+      "section": "entertainment",
+      "source": "Bollywood Hungama",
+      "url": "https://www.bollywoodhungama.com/rss/news.xml"
+    },
+    {
+      "section": "entertainment",
+      "source": "Indian Express",
+      "url": "https://indianexpress.com/section/entertainment/feed/"
+    },
+    {
+      "section": "business",
+      "source": "Economic Times",
+      "url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms"
+    },
+    {
+      "section": "business",
+      "source": "Mint",
+      "url": "https://www.livemint.com/rss/news"
+    },
+    {
+      "section": "world",
+      "source": "BBC World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
     {
       "section": "tech",
       "source": "Gadgets 360",

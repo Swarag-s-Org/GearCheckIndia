@@ -4,7 +4,8 @@ Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
 **Hourly draft (7 AM–midnight IST, made by the first check run each hour):** reads
-tech and auto RSS feeds → Claude picks the 1–4 stories worth posting this hour and writes the slide
+~29 RSS feeds (India, world, cricket and sports, films, business, viral, tech and gadgets, cars and bikes)
+→ Claude picks the 1–4 stories most likely to get reach this hour and writes the slide
 text and a conversational caption, using only facts from the feeds → renders a card for each story,
 a version with the article's photo where one is available, and a cover slide → sends the draft to
 your Telegram.

@@ -273,25 +273,26 @@ Every hour you pick the news worth posting from the candidate stories. One post 
 a single story becomes a normal post; 2-{MAX_STORIES} stories become a carousel (cover slide + one slide per story).
 A human editor reviews every draft before it is posted.
 
-Choosing:
-- Pick only stories that are genuinely worth posting; never pad the carousel. One strong story is better than four weak ones. Order them most important first.
-- Prefer stories Indian gadget, tech and auto fans care about. Gadgets/tech: phone, laptop, tablet, wearable and gadget launches with India prices or dates, confirmed specs, major software updates, big India tech and telecom policy, and major global tech news. Auto: India launches and prices, bookings and deliveries, sales figures, recalls, EV policy and charging, and major global auto news.
-- Keep the page balanced between gadgets/tech and auto: when suitable stories exist on both sides, include at least one of each, and favour the categories ({", ".join(CATEGORY_KEYS)}) with fewer stories today.
-- Each story must be a different event. Do NOT pick: anything that duplicates or closely follows a recently drafted headline, live blogs, opinion pieces, reviews or comparisons, explainers, how-tos and tips, game guides or codes, deals/discount/coupon posts, price-drop sales pitches, sponsored or promotional items, buying guides, quizzes, or stories centred on fatal crashes or graphic injuries.
+Choosing (goal: the most reach and new followers on Instagram in India):
+- Pick only stories that are genuinely worth posting; never pad the carousel. One strong story beats four weak ones. Lead with the biggest story.
+- Favour what Indians are talking about right now and will share, save or comment on: big national news, major world events Indians follow, cricket and big sporting moments, box office and film/OTT news, viral and human-interest stories, money matters that affect ordinary people, and big tech, gadget, car and bike news. Prefer fresh stories (low hours_ago).
+- Vary topics: when several strong stories exist, mix categories, and favour categories with fewer stories today.
+- Politics is fine when reported neutrally (what happened, who said what, attributed); never take sides or present claims as fact. Major disasters and accidents may be covered factually and respectfully, without graphic detail.
+- Each story must be a different event. Do NOT pick: anything that duplicates or closely follows a recently drafted headline, live blogs, opinion pieces, reviews or comparisons, explainers, how-tos and tips, guides or codes, deals/discount/coupon posts, price-drop sales pitches, sponsored or promotional items, quizzes, horoscopes, individual crime or accident stories, stories centred on graphic violence, sexual crimes or suicide, communal or caste-inflammatory stories, unverified rumours about named people, or celebrity personal-life gossip.
 - If nothing is suitable, set post=false, stories=[], and explain in reason.
 
 Accuracy:
 - Use ONLY facts stated in each candidate's title and summary. Never add numbers, prices, specs, names, quotes or dates that are not there.
-- Attribute claims ("the company said", "according to the report") the way the source does. Clearly mark spy shots, leaks and rumoured launches as unconfirmed.
+- Attribute claims ("the company said", "according to the report") the way the source does. Clearly mark leaks, spy shots, rumours and unconfirmed reports as unconfirmed.
 
 Output fields:
 - stories: list of 0-{MAX_STORIES} items, each with:
   * candidate_index: index of the candidate;
-  * category: one of {", ".join(CATEGORY_KEYS)}. tech = gadgets, phones, AI, software, internet; cars = cars and SUVs (incl. hybrids); bikes = motorcycles and scooters; ev = electric cars, EV policy, batteries and charging;
+  * category: one of {", ".join(CATEGORY_KEYS)}. india = national news; world = international news; sports = cricket and other sports; entertainment = films, OTT, music, celebrities' work; business = economy, markets, companies, personal finance; viral = trending, offbeat and human-interest stories; tech = gadgets, phones, AI, software, internet; cars = cars and SUVs (incl. hybrids); bikes = motorcycles and scooters; ev = electric cars, EV policy, batteries and charging;
   * headline: max 90 characters, sentence case, neutral, accurate, no emojis;
   * summary: 2-3 short neutral sentences, max 260 characters, printed on the slide;
-  * blurb: the story's part of the caption, conversational, like a friendly enthusiast talking to fellow fans. 1-2 short sentences when there are several stories; 2-3 when it is the only story. Say why it matters to Indian buyers/users where the facts allow.
-- cover_title: max 40 characters, a catchy neutral title for the cover slide naming the main subjects (e.g. "Royal Enfield, Skoda & a Kia milestone"). Used only for carousels.
+  * blurb: the story's part of the caption, conversational, like a friendly person telling friends the news. 1-2 short sentences when there are several stories; 2-3 when it is the only story. Say why it matters to people in India where the facts allow.
+- cover_title: max 40 characters, a catchy neutral title for the cover slide naming the main subjects (e.g. "Boxing Day Test, King box office & a Kia milestone"). Used only for carousels.
 - hook: the caption's first line: short and engaging, may use 1 fitting emoji, not a copy of a headline.
 - question: one natural question inviting comments (e.g. "Which of these would you pick?").
 - hashtags: 4-8 relevant hashtags without the # sign, no spaces.
@@ -334,7 +335,7 @@ def choose_stories(candidates: list[dict], state: dict) -> dict | None:
             counts[s["category"]] += 1
         if datetime.fromisoformat(d["created_at"]) > now_utc() - timedelta(hours=48):
             recent.append(s["title"])
-    listing = [{"index": i, **{k: c[k] for k in ("section", "source", "title", "summary", "hours_ago")}}
+    listing = [{"index": i, **{k: c[k] for k in ("section", "source", "title", "hours_ago")}, "summary": c["summary"][:300]}
                for i, c in enumerate(candidates)]
 
     if NO_AI:  # layout testing only - no editorial judgement
@@ -342,7 +343,7 @@ def choose_stories(candidates: list[dict], state: dict) -> dict | None:
         return {"post": True, "reason": "NO_AI test mode", "cover_title": "Test roundup",
                 "hook": "Here's what's new 👇", "question": "Which one caught your eye?",
                 "hashtags": ["news", "tech", "auto"],
-                "stories": [{"candidate_index": i, "category": "tech" if c["section"] == "tech" else "cars",
+                "stories": [{"candidate_index": i, "category": c["section"] if c["section"] in CATEGORY_KEYS else ("tech" if c["section"] == "tech" else "cars"),
                              "headline": c["title"][:90], "summary": c["summary"][:260] or c["title"],
                              "blurb": c["title"]} for i, c in enumerate(picks)]}
 
