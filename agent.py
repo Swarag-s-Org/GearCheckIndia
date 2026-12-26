@@ -35,11 +35,14 @@ import requests
 from PIL import Image
 
 from card import render_card, render_cover, render_photo_card
+from reel import build_reel, pick_music
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 STATE_PATH = ROOT / "state" / "state.json"
 CARDS_DIR = ROOT / "cards"
+REELS_DIR = ROOT / "reels"   # rendered videos (not committed)
+MUSIC_DIR = ROOT / "music"   # your licensed tracks for Reels
 TZ = ZoneInfo(CONFIG["timezone"])
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 NO_AI = os.environ.get("NO_AI") == "1"
@@ -182,7 +185,8 @@ def controls(d: dict) -> tuple[str, dict]:
         rows.append(row)
     post_label = f"✅ Post carousel ({len(k) + 1} slides)" if len(k) > 1 else "✅ Post"
     rows.append([{"text": post_label, "callback_data": f"a:{d['id']}"},
-                 {"text": "❌ Reject", "callback_data": f"r:{d['id']}"}])
+                 {"text": "🎬 Post as Reel", "callback_data": f"v:{d['id']}"}])
+    rows.append([{"text": "❌ Reject", "callback_data": f"r:{d['id']}"}])
     return "\n".join(lines)[:4096], {"inline_keyboard": rows}
 
 
@@ -506,15 +510,15 @@ def graph(method: str, path: str, **params) -> dict:
     return body
 
 
-def wait_ready(container: str) -> None:
-    for _ in range(40):
+def wait_ready(container: str, tries: int = 40, every: int = 3) -> None:
+    for _ in range(tries):
         status = graph("GET", container, fields="status_code").get("status_code")
         if status == "FINISHED":
             return
         if status in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Media container {status}")
-        time.sleep(3)
-    raise RuntimeError("Media container not ready after 2 minutes")
+        time.sleep(every)
+    raise RuntimeError(f"Media container not ready after {tries * every // 60} minutes")
 
 
 def publish(image_urls: list[str], caption: str) -> str:
@@ -533,6 +537,39 @@ def publish(image_urls: list[str], caption: str) -> str:
     wait_ready(container)
     media_id = graph("POST", f"{ig}/media_publish", creation_id=container)["id"]
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
+
+
+def upload_reel(video: Path, caption: str) -> str:
+    """Creates a Reels container and uploads the video straight to Instagram. Returns the ready container id."""
+    ig = os.environ["IG_USER_ID"]
+    container = graph("POST", f"{ig}/media", media_type="REELS", upload_type="resumable",
+                      caption=caption, share_to_feed="true")["id"]
+    data = video.read_bytes()
+    version = GRAPH.rsplit("/", 1)[-1]
+    r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{version}/{container}", data=data, timeout=300,
+                      headers={"Authorization": f"OAuth {os.environ['IG_ACCESS_TOKEN']}",
+                               "offset": "0", "file_size": str(len(data))})
+    if not r.ok or not r.json().get("success"):
+        raise RuntimeError(f"Reel upload failed: HTTP {r.status_code} {r.text[:200]}")
+    wait_ready(container, tries=60, every=5)  # Instagram processes the video; allow up to 5 minutes
+    return container
+
+
+def publish_reel(video: Path, caption: str) -> str:
+    container = upload_reel(video, caption)
+    media_id = graph("POST", f"{os.environ['IG_USER_ID']}/media_publish", creation_id=container)["id"]
+    return graph("GET", media_id, fields="permalink").get("permalink", media_id)
+
+
+def reel_for(d: dict, name: str) -> Path:
+    """Reel of the draft as it stands: cover (2+ stories) + each kept story in its chosen version."""
+    k = kept(d)
+    images = [ROOT / (s["photo_card"] if s["choice"] == "photo" else s["card"]) for s in k]
+    if len(k) > 1:
+        stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
+        images.insert(0, cover_for(d, k, f"{stem}-cover-final.jpg"))
+    return build_reel(images, REELS_DIR / name, brand_name=CONFIG["brand_name"], handle=CONFIG["brand_handle"],
+                      music=pick_music(MUSIC_DIR))
 
 
 # ---------------------------------------------------------------- draft mode
@@ -659,6 +696,15 @@ def _run_draft(state: dict, manual: bool) -> int:
         for f in files.values():
             f.close()
     time.sleep(2)  # an album counts as several messages for Telegram's rate limit
+    try:  # Reel preview (optional: a failure here never blocks the draft)
+        video = reel_for(d, f"{stem}-{did}-preview.mp4")
+        music_note = "" if pick_music(MUSIC_DIR) else " (no music yet: add tracks to music/)"
+        with video.open("rb") as f:
+            tg("sendVideo", files={"video": f}, chat_id=chat, supports_streaming="true", width=1080, height=1920,
+               caption=f"🎬 Reel preview{music_note}. Posting as a Reel uses your photo/card/drop choices.")
+        time.sleep(1)
+    except Exception as e:
+        log(f"Reel preview failed: {e}")
     text, markup = controls(d)
     d["tg_message_id"] = tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=True,
                             reply_markup=markup)["message_id"]
@@ -719,15 +765,16 @@ def process_taps(state: dict, wait: int = 0) -> bool:
                 text, markup = controls(d)
                 tg_quiet("editMessageText", chat_id=owner, message_id=d["tg_message_id"], text=text,
                          disable_web_page_preview=True, reply_markup=markup)
-        elif action in ("a", "p"):  # post ("p" = legacy single-draft "post with photo")
+        elif action in ("a", "p", "v"):  # post; "v" = as a Reel; "p" = legacy single-draft "post with photo"
+            d["as_reel"] = action == "v"
             if action == "p" and d["slides"][0].get("photo_card"):
                 d["slides"][0]["choice"] = "photo"
             if not kept(d):
                 answer("All stories are dropped – tap Reject instead")
                 continue
             d["status"], d["decided_at"] = "approved", now_utc().isoformat()
-            answer("👍 Got it – posting now")
-            close_buttons(d, "👍 Approved – posting…")
+            answer("🎬 Got it – posting as a Reel now" if d["as_reel"] else "👍 Got it – posting now")
+            close_buttons(d, "🎬 Approved – posting Reel…" if d["as_reel"] else "👍 Approved – posting…")
             log(f"Approved: {d['headline']} ({len(kept(d))} stories)")
         elif action == "r":
             d["status"], d["decided_at"] = "rejected", now_utc().isoformat()
@@ -759,9 +806,19 @@ def publish_next(state: dict) -> int:
 def publish_one(d: dict) -> int:
     k = kept(d)
     kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
+    if d.get("as_reel"):
+        kind = f"Reel, {len(k)} stor{'ies' if len(k) > 1 else 'y'}"
     notify(f"⏳ Posting to Instagram now: \"{d['headline']}\" ({kind})…")
     close_buttons(d, "⏳ Posting…")
     try:
+        if d.get("as_reel"):
+            stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
+            permalink = publish_reel(reel_for(d, f"{stem}-reel.mp4"), build_caption(d))
+            d["status"], d["posted_at"], d["permalink"] = "posted", now_utc().isoformat(), permalink
+            close_buttons(d, "✅ Posted (Reel)")
+            notify(f"✅ Posted as a Reel: {d['headline']}\n{permalink}")
+            log(f"Published Reel: {permalink}")
+            return 0
         images = [ROOT / (s["photo_card"] if s["choice"] == "photo" else s["card"]) for s in k]
         if len(k) > 1:
             stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
@@ -778,6 +835,26 @@ def publish_one(d: dict) -> int:
     notify(f"✅ Posted: {d['headline']}\n{permalink}")
     log(f"Published: {permalink}")
     return 0
+
+
+def reel_selftest(state: dict) -> None:
+    """Once: builds a Reel from the newest draft and uploads it to Instagram WITHOUT publishing, to prove Reels work.
+    The unpublished upload simply expires on Instagram's side."""
+    d = next((x for x in reversed(state["drafts"])
+              if x["slides"] and all((ROOT / s["card"]).exists() for s in x["slides"])), None)
+    if not d:
+        return
+    state["reel_selftest"] = {"at": now_utc().isoformat(), "draft": d["id"]}
+    try:
+        video = reel_for(d, "selftest.mp4")
+        state["reel_selftest"]["container"] = upload_reel(video, "Upload test - not published")
+        state["reel_selftest"]["ok"] = True
+        notify("🎬 Reels are ready: a test Reel uploaded to Instagram fine (it was NOT posted). "
+               "Use 🎬 Post as Reel on any draft.")
+    except Exception as e:
+        state["reel_selftest"].update(ok=False, error=str(e)[:500])
+        notify(f"⚠️ Reel test upload failed (nothing was posted):\n{str(e)[:300]}")
+    log(f"Reel self-test: {state['reel_selftest']}")
 
 
 def hourly_draft_due(state: dict) -> bool:
@@ -816,6 +893,8 @@ def run_check(state: dict) -> int:
                 log(f"Hourly draft failed: {e}")
                 notify(f"⚠️ The hourly draft failed: {str(e)[:300]}")
                 rc = 1
+        if first and not state.get("reel_selftest") and os.environ.get("IG_ACCESS_TOKEN") and not DRY_RUN:
+            reel_selftest(state)
         first = False
         save_state(state)
         if time.monotonic() >= deadline:

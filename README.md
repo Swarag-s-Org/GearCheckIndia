@@ -16,6 +16,11 @@ One story kept → a normal post; 2–4 kept → a carousel (cover + one slide p
 Photo slides use other people's photos: prefer them for official manufacturer images, and use the
 card for spy shots, watermarked or agency photos (copyright strikes can get an account disabled).
 
+**Reels:** every draft also comes with a 🎬 Reel preview: a 9:16 video of the cover and each story
+(slow zoom, cross-fades, ~4 s per story). Tap **🎬 Post as Reel** instead of ✅ Post to publish it as a Reel;
+it uses your photo/card/drop choices. Music comes from tracks you put in `music/` (see `music/README.md`);
+without tracks, Reels are silent. Videos are uploaded straight to Instagram, nothing extra to host.
+
 **Check run (every 10 min):** makes the hourly draft when one is due, and stays connected to Telegram
 for ~7 minutes so taps respond in seconds; approved drafts are published through the official Instagram Graph API. The bot messages you
 ⏳ when posting starts and ✅ with the link when it's live. Tapping Post publishes right away: no queue.
