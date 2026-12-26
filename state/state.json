@@ -519,14 +519,65 @@
       "decided_at": "2026-12-26T03:21:01.534996+00:00",
       "posted_at": "2026-12-26T03:21:51.946998+00:00",
       "permalink": "https://www.instagram.com/p/DhZYCNqFQta/"
+    },
+    {
+      "id": "515d0f57946e",
+      "status": "posted",
+      "created_at": "2026-12-26T03:31:48.674398+00:00",
+      "slides": [
+        {
+          "id": "1cbd475d42af9f78",
+          "title": "Apple reportedly plans to launch its first smart glasses, camera-equipped AirPods in 2027",
+          "category": "tech",
+          "source": "Gizmochina",
+          "link": "https://www.gizmochina.com/2026/12/26/apple-expected-to-launch-18-new-products-in-2027-including-smart-glasses-camera-equipped-airpods-and-iphone-20-pro/",
+          "headline": "Apple reportedly plans first smart glasses and camera-equipped AirPods in 2027",
+          "summary": "According to a report, Apple's glasses would connect to the iPhone and include cameras, microphones and speakers, with Siri, calls, music and Visual Intelligence. The plans are not officially confirmed.",
+          "blurb": "Apple glasses in 2027? 👓 A report says they'd pair with your iPhone, with camera-equipped AirPods also planned. Nothing official yet, but iPhone users will want to watch this one.",
+          "card": "cards/20261226-0901-515d0f57946e-1.jpg",
+          "photo_card": "cards/20261226-0901-515d0f57946e-1-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "6760b81b784a7fd1",
+          "title": "Hyundai Ioniq P Interior Caught On Test Revealing New Details",
+          "category": "ev",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/hyundai-ioniq-p-interior-caught-testing-revealing-new-details/",
+          "headline": "Hyundai Ioniq P spy shots reveal new details of the electric SUV's interior",
+          "summary": "A prototype spotted testing in Delhi shows separate displays, pointing to a dashboard layout substantially different from the Creta Electric. Hyundai has not confirmed the design.",
+          "blurb": "Hyundai's smaller electric SUV was spied in Delhi, and its cabin looks set to move away from the Creta Electric's side-by-side screens. Still a test car, so details could change.",
+          "card": "cards/20261226-0901-515d0f57946e-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Apple glasses & Hyundai Ioniq P spied",
+      "hook": "New screens, and maybe new specs for your face 👀",
+      "question": "Which are you more curious about: Apple's glasses or Hyundai's new electric SUV?",
+      "hashtags": [
+        "#Apple",
+        "#SmartGlasses",
+        "#AirPods",
+        "#Hyundai",
+        "#IoniqP",
+        "#ElectricSUV",
+        "#TechNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Apple glasses & Hyundai Ioniq P spied",
+      "tg_message_id": 127,
+      "decided_at": "2026-12-26T03:32:03.798378+00:00",
+      "posted_at": "2026-12-26T03:32:44.539641+00:00",
+      "permalink": "https://www.instagram.com/p/DhZZRfYGi-t/"
     }
   ],
-  "tg_offset": 274461405,
+  "tg_offset": 274461406,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T02:28:22.328836+00:00"
+  "last_auto_draft_at": "2026-12-26T03:31:17.941534+00:00"
 }
