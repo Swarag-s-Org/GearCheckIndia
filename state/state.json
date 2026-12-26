@@ -1009,21 +1009,100 @@
       "decided_at": "2026-12-26T10:32:08.401290+00:00",
       "posted_at": "2026-12-26T10:32:46.080545+00:00",
       "permalink": "https://www.instagram.com/p/DhaJV2HjVf-/"
+    },
+    {
+      "id": "502af63f6173",
+      "status": "posted",
+      "created_at": "2026-12-26T12:02:03.936997+00:00",
+      "slides": [
+        {
+          "id": "f62f9f209dcabbda",
+          "title": "\"Death Warrant Doesn't Frighten Me\": Sheikh Hasina On Bangladesh Return",
+          "category": "world",
+          "source": "NDTV",
+          "link": "https://www.ndtv.com/world-news/sheikh-hasina-on-homecoming-death-warrant-doesnt-frighten-me-returning-to-stand-by-your-side-12514848#publisher=newsstand",
+          "headline": "Sheikh Hasina speaks on planned Bangladesh return despite death sentence",
+          "summary": "Sheikh Hasina said a \"death warrant doesn't frighten me\" while speaking about her return to Bangladesh. She has condemned the ICT death-sentence conviction as a \"kangaroo court\" verdict.",
+          "blurb": "Sheikh Hasina says a death warrant doesn't frighten her as she talks about returning to Bangladesh. She calls the verdict against her a \"kangaroo court\" ruling, and India will be watching what happens next door.",
+          "card": "cards/20261226-1732-502af63f6173-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "3681298f494da8aa",
+          "title": "Salman Khan’s Monster to clash with Akshay Kumar’s Samuk at the box office",
+          "category": "entertainment",
+          "source": "Bollywood Hungama",
+          "link": "https://www.bollywoodhungama.com/news/bollywood/salman-khans-monster-to-clash-with-akshay-kumars-samuk-at-the-box-office/",
+          "headline": "Salman Khan's Monster set to clash with Akshay Kumar's Samuk in May 2027",
+          "summary": "The two films are scheduled to release a day apart, according to Bollywood Hungama. Monster, directed by Vamshi Paidipally, is slated for May 27, 2027.",
+          "blurb": "Salman vs Akshay at the box office 🍿 Monster and Samuk are slated to arrive just a day apart in May 2027.",
+          "card": "cards/20261226-1732-502af63f6173-2.jpg",
+          "photo_card": "cards/20261226-1732-502af63f6173-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "f44a0a6316e8b3de",
+          "title": "TVS’ Norton Bikes To Officially Launch In India Next Month – 3 Models Incoming?",
+          "category": "bikes",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/tvs-norton-bikes-to-officially-launch-in-india-next-month-3-models-incoming/",
+          "headline": "TVS-owned Norton to officially enter India on January 26, 2027",
+          "summary": "Media invitations point to a Republic Day entry for Norton Motorcycles. GaadiWaadi reports the Atlas, Atlas GT and Manx R could be its first three bikes, though this is not confirmed.",
+          "blurb": "Norton is coming to India this Republic Day under TVS ownership. The first models could be the Atlas, Atlas GT and Manx R, but that's not confirmed yet.",
+          "card": "cards/20261226-1732-502af63f6173-3.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "f76fff1bcd4dc0a6",
+          "title": "MrBeast celebrates as Squid Game video hits 1 billion views: ‘I used to wonder if anyone would watch’",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/mrbeasts-squid-game-video-hits-1-billion-views-i-used-to-wonder-if-anyone-would-watch-101798273215281.html",
+          "headline": "MrBeast's Squid Game recreation crosses 1 billion views",
+          "summary": "The YouTube star is celebrating after his recreation of Netflix's Squid Game reached the milestone. He said he used to wonder if anyone would watch.",
+          "blurb": "MrBeast's real-life Squid Game has crossed 1 billion views. Not bad for a video he once wondered if anyone would watch!",
+          "card": "cards/20261226-1732-502af63f6173-4.jpg",
+          "photo_card": "cards/20261226-1732-502af63f6173-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Hasina, Salman vs Akshay & Norton",
+      "hook": "From Dhaka politics to a big box office face-off, here's your quick catch-up 👇",
+      "question": "Salman's Monster or Akshay's Samuk: which one would you watch first?",
+      "hashtags": [
+        "#SheikhHasina",
+        "#Bangladesh",
+        "#SalmanKhan",
+        "#AkshayKumar",
+        "#NortonMotorcycles",
+        "#MrBeast",
+        "#IndiaNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Hasina, Salman vs Akshay & Norton",
+      "as_reel": false,
+      "auto_post_at": "2026-12-26T12:32:03.936997+00:00",
+      "tg_message_id": 212,
+      "decided_at": "2026-12-26T12:02:43.221238+00:00",
+      "posted_at": "2026-12-26T12:03:31.199145+00:00",
+      "permalink": "https://www.instagram.com/p/DhaTuzsDwpo/"
     }
   ],
-  "tg_offset": 274461412,
+  "tg_offset": 274461413,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T10:31:24.448903+00:00",
+  "last_auto_draft_at": "2026-12-26T12:01:35.952815+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 3
+  "auto_format_index": 4
 }
