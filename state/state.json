@@ -436,9 +436,9 @@
   ],
   "tg_offset": 274461403,
   "last_error": {
-    "at": "2026-12-25T16:38:44.892713+00:00",
+    "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
-    "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "last_seen": "2026-12-25T16:38:44.892731+00:00"
+    "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
+    "last_seen": "2026-12-26T01:11:59.108119+00:00"
   }
 }
