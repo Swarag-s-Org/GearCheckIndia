@@ -798,6 +798,82 @@
       ],
       "headline": "Patil's blitz, J&K avalanche & more",
       "tg_message_id": 170
+    },
+    {
+      "id": "1e219188395d",
+      "status": "pending",
+      "created_at": "2026-12-26T07:31:58.639504+00:00",
+      "slides": [
+        {
+          "id": "c99d8c010753101d",
+          "title": "Meghalaya rat-hole coal mine blast: At least 8 people from Assam feared dead, several trapped | What we know so far",
+          "category": "india",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/meghalaya-rat-hole-coal-mine-blast-at-least-8-people-from-assam-feared-dead-several-trapped-what-we-know-so-far-11798262192807.html",
+          "headline": "Meghalaya coal mine blast: at least 8 workers from Assam feared dead",
+          "summary": "The blast hit an illegal rat-hole mine in East Jaintia Hills, with several feared trapped. Assam officials have reported casualties; Meghalaya Police say no bodies have been recovered and the toll is unverified.",
+          "blurb": "A blast at an illegal rat-hole coal mine in Meghalaya has left at least 8 workers from Assam feared dead. The toll is still unverified, with police saying no bodies have been recovered.",
+          "card": "cards/20261226-1301-1e219188395d-1.jpg",
+          "photo_card": "cards/20261226-1301-1e219188395d-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "81c7e98462d702d4",
+          "title": "Chandigarh Setback For AAP Ahead Of Punjab Polls, BJP And Congress Gain",
+          "category": "india",
+          "source": "NDTV Trending",
+          "link": "https://www.ndtv.com/india-news/chandigarh-municipal-corporation-election-chandigarh-setback-for-aap-ahead-of-punjab-polls-bjp-and-congress-gain-12514253",
+          "headline": "Chandigarh civic polls: setback for AAP as BJP and Congress gain",
+          "summary": "AAP, which emerged as the largest party with 14 wards in 2021, has suffered a setback in the Chandigarh Municipal Corporation elections. BJP and Congress have gained, ahead of the Punjab polls.",
+          "blurb": "Chandigarh's civic poll results are a setback for AAP, while BJP and Congress have gained. It's drawing attention because Punjab goes to polls next.",
+          "card": "cards/20261226-1301-1e219188395d-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "f56981a5a2425d39",
+          "title": "Al Jazeera network banned from operating in Pakistan",
+          "category": "world",
+          "source": "BBC World",
+          "link": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
+          "headline": "Al Jazeera network banned from operating in Pakistan",
+          "summary": "The broadcaster says the move, made in part because of its coverage of a militant attack, undermines press freedom.",
+          "blurb": "Pakistan has banned the Al Jazeera network from operating there. The broadcaster says this undermines press freedom.",
+          "card": "cards/20261226-1301-1e219188395d-3.jpg",
+          "photo_card": "cards/20261226-1301-1e219188395d-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "53c2b1218da939fd",
+          "title": "3rd T20I: Shreyas Iyer's Form In Focus As India Eye Series Sweep vs Sri Lanka",
+          "category": "sports",
+          "source": "NDTV Sports",
+          "link": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/3rd-t20i-shreyas-iyer-s-form-in-focus-as-india-eye-series-sweep-against-sri-lanka-12514201#publisher=newsstand",
+          "headline": "3rd T20I: India eye series sweep against Sri Lanka",
+          "summary": "India are looking to complete a series sweep over Sri Lanka in the third T20I, with Shreyas Iyer's form in focus.",
+          "blurb": "Cricket time 🏏 India are chasing a series sweep against Sri Lanka, and all eyes are on Shreyas Iyer's form.",
+          "card": "cards/20261226-1301-1e219188395d-4.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Mine blast, Chandigarh polls & T20I",
+      "hook": "Here's what India is catching up on right now 👇",
+      "question": "Can India complete the sweep against Sri Lanka? Tell us your prediction.",
+      "hashtags": [
+        "#IndiaNews",
+        "#Meghalaya",
+        "#Chandigarh",
+        "#INDvSL",
+        "#TeamIndia",
+        "#AlJazeera",
+        "#Cricket",
+        "#GearCheckIndia"
+      ],
+      "headline": "Mine blast, Chandigarh polls & T20I",
+      "as_reel": true,
+      "auto_post_at": "2026-12-26T08:01:58.639504+00:00",
+      "tg_message_id": 179
     }
   ],
   "tg_offset": 274461410,
@@ -807,11 +883,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T06:01:50.340284+00:00",
+  "last_auto_draft_at": "2026-12-26T07:31:29.375994+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
-  }
+  },
+  "auto_format_index": 1
 }
