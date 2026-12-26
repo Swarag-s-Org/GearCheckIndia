@@ -943,21 +943,87 @@
       "decided_at": "2026-12-26T08:59:22.563432+00:00",
       "posted_at": "2026-12-26T08:59:55.454577+00:00",
       "permalink": "https://www.instagram.com/p/DhZ-uLDDOvE/"
+    },
+    {
+      "id": "9d774a76fcf9",
+      "status": "posted",
+      "created_at": "2026-12-26T10:31:48.483765+00:00",
+      "slides": [
+        {
+          "id": "710647d3aa5a36af",
+          "title": "Goddess Durga scene removed from Shah Rukh Khan's King after row, director Siddharth Anand says 'didn't want to hurt sentiments'",
+          "category": "entertainment",
+          "source": "HT Entertainment",
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/goddess-durga-scene-removed-from-shah-rukh-khan-king-after-row-director-siddharth-anand-says-didnt-want-to-hurt-sentiments-101798278456503.html",
+          "headline": "Goddess Durga scene removed from Shah Rukh Khan's King after objections",
+          "summary": "The scene showed women dressed as Goddess Durga wielding trishuls. Director Siddharth Anand said it has been removed as they didn't want to hurt sentiments.",
+          "blurb": "Shah Rukh Khan's King has dropped its Goddess Durga scene after objections. Director Siddharth Anand said they didn't want to hurt sentiments.",
+          "card": "cards/20261226-1601-9d774a76fcf9-1.jpg",
+          "photo_card": "cards/20261226-1601-9d774a76fcf9-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "5867d62f37e9bb46",
+          "title": "RBI rules: Get Rs 100/day for delayed UPI refunds",
+          "category": "business",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/wealth/save/rbis-new-digital-payment-rules-get-rs-100-per-day-if-your-upi-imps-and-atm-transaction-refund-is-delayed/articleshow/137058368.cms",
+          "headline": "Delayed UPI refund? RBI rules provide Rs 100 a day, says report",
+          "summary": "According to an Economic Times report, RBI rules allow Rs 100 per day for delayed UPI refunds. Check the applicable timelines and conditions with your bank.",
+          "blurb": "Money stuck after a UPI payment? An Economic Times report says RBI rules provide Rs 100 a day for delayed refunds, so check the conditions with your bank 💸",
+          "card": "cards/20261226-1601-9d774a76fcf9-2.jpg",
+          "photo_card": "cards/20261226-1601-9d774a76fcf9-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "70f936b45868c2ee",
+          "title": "Telangana company gives fully paid 12-day leave to over 100 employees",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/telangana-company-gives-fully-paid-12-day-leave-to-over-100-employees-101798274481439.html",
+          "headline": "Telangana company gives over 100 employees 12 days of fully paid leave",
+          "summary": "ApplyWizz CEO and co-founder Shyam Sankeerth Chanda announced the 12-day holiday on Instagram.",
+          "blurb": "And some office goals: Telangana's ApplyWizz is giving over 100 employees a fully paid 12-day break, announced by its CEO on Instagram 🌴",
+          "card": "cards/20261226-1601-9d774a76fcf9-3.jpg",
+          "photo_card": "cards/20261226-1601-9d774a76fcf9-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "King's cut, UPI refunds & a 12-day break",
+      "hook": "A film scene dropped, a UPI money rule and an office holiday to envy 👀",
+      "question": "Would your office ever give you 12 days of paid leave like this?",
+      "hashtags": [
+        "#KingMovie",
+        "#ShahRukhKhan",
+        "#UPI",
+        "#RBI",
+        "#PaidLeave",
+        "#WorkCulture",
+        "#IndiaNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "King's cut, UPI refunds & a 12-day break",
+      "as_reel": false,
+      "auto_post_at": "2026-12-26T11:01:48.483765+00:00",
+      "tg_message_id": 201,
+      "decided_at": "2026-12-26T10:32:08.401290+00:00",
+      "posted_at": "2026-12-26T10:32:46.080545+00:00",
+      "permalink": "https://www.instagram.com/p/DhaJV2HjVf-/"
     }
   ],
-  "tg_offset": 274461411,
+  "tg_offset": 274461412,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T08:58:27.031558+00:00",
+  "last_auto_draft_at": "2026-12-26T10:31:24.448903+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 2
+  "auto_format_index": 3
 }
