@@ -44,7 +44,7 @@ Limits (edit `config.json`):
 | `max_drafts_per_day` | 20 | drafts sent to you per day (17 hourly slots plus room for `/draft`) |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
-| `max_posts_per_day` | 8 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
+| `max_posts_per_day` | 10 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
 
 ## One-time setup
 

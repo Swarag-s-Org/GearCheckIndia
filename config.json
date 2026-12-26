@@ -7,7 +7,7 @@
     0,
     7
   ],
-  "max_posts_per_day": 8,
+  "max_posts_per_day": 10,
   "max_drafts_per_day": 20,
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
