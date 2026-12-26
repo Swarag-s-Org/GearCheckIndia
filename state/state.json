@@ -725,6 +725,79 @@
       "decided_at": "2026-12-26T05:02:36.247571+00:00",
       "posted_at": "2026-12-26T05:03:31.707221+00:00",
       "permalink": "https://www.instagram.com/p/DhZjqwqDWrs/"
+    },
+    {
+      "id": "0432adcf5c27",
+      "status": "pending",
+      "created_at": "2026-12-26T06:02:19.148342+00:00",
+      "slides": [
+        {
+          "id": "801a360bc6f99cd4",
+          "title": "Shreyanka Patil smashes 5 sixes in an over, sets world record in match-winning blitz",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/shreyanka-patil-smashes-5-sixes-in-an-over-sets-world-record-in-match-winning-blitz-101798257854090.html",
+          "headline": "Shreyanka Patil hits 124 off 59 balls, takes record 31 runs in an over",
+          "summary": "Shreyanka Patil smashed 124 off 59 balls in a match-winning knock, HT reported. During the innings she hit five sixes in one over and took a record 31 runs off it.",
+          "blurb": "Shreyanka Patil went all out 🔥 124 off just 59 balls, including five sixes and a record 31 runs in a single over, as HT reports.",
+          "card": "cards/20261226-1132-0432adcf5c27-1.jpg",
+          "photo_card": "cards/20261226-1132-0432adcf5c27-1-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "f7266febe8624304",
+          "title": "At least three killed, seven-year-old girl missing after avalanche hits village in Jammu Kashmir’s Bandipora",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/several-killed-7-year-old-girl-missing-after-avalanche-hits-village-in-jammu-kashmirs-bandipora/article71858427.ece",
+          "headline": "Avalanche hits village in J&K's Bandipora, at least three killed",
+          "summary": "The avalanche struck Angayikot village in the Tulail area of Gurez last night, officials said. A seven-year-old girl is missing and eight houses were damaged.",
+          "blurb": "Sad news from Kashmir: an avalanche in Bandipora's Gurez area has killed at least three people, and a seven-year-old girl is missing, officials said.",
+          "card": "cards/20261226-1132-0432adcf5c27-2.jpg",
+          "photo_card": "cards/20261226-1132-0432adcf5c27-2-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "c00b30a8e88b0814",
+          "title": "Avengers Doomsday witnesses 51 percent increase in collections in India, earns Rs 534.75 cr",
+          "category": "entertainment",
+          "source": "Indian Express",
+          "link": "https://indianexpress.com/article/entertainment/hollywood/avengers-doomsday-box-office-collections-day-9-51-percent-increase-earns-rs-535-crore-11021457/",
+          "headline": "Avengers Doomsday collections in India jump 51%, reaches Rs 534.75 crore",
+          "summary": "Avengers Doomsday saw a 51% increase in collections in India and has earned Rs 534.75 crore, according to the Indian Express.",
+          "blurb": "Avengers Doomsday is still pulling crowds, with collections up 51% and the total at Rs 534.75 crore, per the Indian Express.",
+          "card": "cards/20261226-1132-0432adcf5c27-3.jpg",
+          "photo_card": "cards/20261226-1132-0432adcf5c27-3-photo.jpg",
+          "choice": "card"
+        },
+        {
+          "id": "2e9e67f4f1d0cd7c",
+          "title": "CNG Car Sales November 2026: Volumes Surge 21% To 1.14 Lakh Units",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/cng-car-sales-november-2026-volumes-surge-21-to-1-14-lakh-units/",
+          "headline": "CNG car sales rise 21% to 1.14 lakh units in November 2026",
+          "summary": "CNG car sales in India grew 21% to 1.14 lakh units in November 2026, GaadiWaadi reported. Maruti Suzuki, Tata Motors and Hyundai led the sales chart.",
+          "blurb": "CNG is clearly on a roll: sales rose 21% in November as buyers look to cut fuel costs, with Maruti Suzuki, Tata and Hyundai leading.",
+          "card": "cards/20261226-1132-0432adcf5c27-4.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Patil's blitz, J&K avalanche & more",
+      "hook": "From a record-breaking over to heavy news from Kashmir, here's what to know today 🏏",
+      "question": "Would you pick a CNG car for your next buy, or something else?",
+      "hashtags": [
+        "#ShreyankaPatil",
+        "#WomensCricket",
+        "#JammuAndKashmir",
+        "#AvengersDoomsday",
+        "#BoxOffice",
+        "#CNGCars",
+        "#IndiaNews"
+      ],
+      "headline": "Patil's blitz, J&K avalanche & more",
+      "tg_message_id": 170
     }
   ],
   "tg_offset": 274461410,
@@ -734,7 +807,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T03:31:17.941534+00:00",
+  "last_auto_draft_at": "2026-12-26T06:01:50.340284+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
