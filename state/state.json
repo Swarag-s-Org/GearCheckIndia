@@ -877,21 +877,87 @@
       "auto_posted": true,
       "posted_at": "2026-12-26T08:03:11.342707+00:00",
       "permalink": "https://www.instagram.com/reel/DhZ4L98SWPi/"
+    },
+    {
+      "id": "377e94327ef4",
+      "status": "posted",
+      "created_at": "2026-12-26T08:58:57.651398+00:00",
+      "slides": [
+        {
+          "id": "66f8569ec6793a58",
+          "title": "Rattled by global backlash, Maldives govt disowns Christmas ban order",
+          "category": "world",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/world/south-asia/christmas-ban-order-rattled-by-global-backlash-maldives-govt-claims-circular-bypassed-approval-process/articleshow/137055884.cms",
+          "headline": "Maldives disowns order restricting Christmas celebrations, orders review",
+          "summary": "The Maldives ministry said the circular was issued without approval or consultation during a ministerial transition. It has ordered a review of how the directive was released.",
+          "blurb": "The Maldives has backed away from a circular restricting Christmas celebrations after global backlash. The ministry says it was never approved, and a review is on.",
+          "card": "cards/20261226-1428-377e94327ef4-1.jpg",
+          "photo_card": "cards/20261226-1428-377e94327ef4-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "5e0cc565ec7328ed",
+          "title": "PM Surya Ghar Muft Bijli Yojana 2.0: Govt may include energy storage in scheme if rolled out in second phase",
+          "category": "business",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/pm-surya-ghar-muft-bijli-yojana-2-0-govt-may-include-energy-storage-in-scheme-if-rolled-out-in-second-phase-11798273031971.html",
+          "headline": "PM Surya Ghar 2.0 may add battery storage, Centre considering",
+          "summary": "The Centre is considering battery storage in a proposed second phase of the free-electricity rooftop solar scheme. Fresh applications under the existing scheme reopen on January 4, 2027.",
+          "blurb": "Thinking of rooftop solar? A proposed second phase of PM Surya Ghar may include battery storage, though it isn't final. Applications under the current scheme reopen on January 4.",
+          "card": "cards/20261226-1428-377e94327ef4-2.jpg",
+          "photo_card": "cards/20261226-1428-377e94327ef4-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "3f2c34ec24c5fda9",
+          "title": "NASA astronaut shares green aurora timelapse from space, calls holiday season viewing special",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/nasa-astronaut-shares-green-aurora-timelapse-from-space-calls-holiday-season-viewing-special-101798271803402.html",
+          "headline": "NASA astronaut shares green aurora timelapse captured from space",
+          "summary": "A video shared by NASA astronaut Don Pettit shows a green aurora storm unfolding over Earth. He called the holiday season viewing special.",
+          "blurb": "And for something beautiful: astronaut Don Pettit shared a timelapse of a green aurora storm glowing over Earth ✨",
+          "card": "cards/20261226-1428-377e94327ef4-3.jpg",
+          "photo_card": "cards/20261226-1428-377e94327ef4-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Maldives U-turn, solar plan & an aurora",
+      "hook": "A U-turn, a solar update and a sky show from space 🌍",
+      "question": "Would you add rooftop solar with battery backup to your home?",
+      "hashtags": [
+        "#Maldives",
+        "#PMSuryaGhar",
+        "#SolarEnergy",
+        "#NASA",
+        "#Aurora",
+        "#IndiaNews",
+        "#WorldNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Maldives U-turn, solar plan & an aurora",
+      "as_reel": false,
+      "auto_post_at": "2026-12-26T09:28:57.651398+00:00",
+      "tg_message_id": 190,
+      "decided_at": "2026-12-26T08:59:22.563432+00:00",
+      "posted_at": "2026-12-26T08:59:55.454577+00:00",
+      "permalink": "https://www.instagram.com/p/DhZ-uLDDOvE/"
     }
   ],
-  "tg_offset": 274461410,
+  "tg_offset": 274461411,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T07:31:29.375994+00:00",
+  "last_auto_draft_at": "2026-12-26T08:58:27.031558+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 1
+  "auto_format_index": 2
 }
