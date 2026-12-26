@@ -479,6 +479,40 @@
       ],
       "headline": "Honor's new hybrid & a Galaxy S27 leak",
       "tg_message_id": 115
+    },
+    {
+      "id": "4ef5695a4947",
+      "status": "pending",
+      "created_at": "2026-12-26T02:28:43.539420+00:00",
+      "slides": [
+        {
+          "id": "464de0117c51f14a",
+          "title": "iQOO 16R shows up in a carrier listing with a huge battery",
+          "category": "tech",
+          "source": "GSMArena",
+          "link": "https://www.gsmarena.com/iqoo_16r_shows_up_in_a_carrier_listing_with_a_huge_battery-news-76067.php",
+          "headline": "iQOO 16 and 16s head to India on January 7; new 16R appears in China listing",
+          "summary": "GSMArena reports the iQOO 16 and 16s are launching in India on January 7. Separately, a tipster says a different iQOO 16R has appeared in a China Telecom listing with a January 13 China date. The 16R details are unconfirmed.",
+          "blurb": "iQOO fans, mark January 7: the 16 and 16s are due in India. There's also an unconfirmed China listing for a different 16R with a huge battery and a Dimensity 9500M chip, but its January 13 date is for China, not India.",
+          "card": "cards/20261226-0758-4ef5695a4947-1.jpg",
+          "photo_card": "cards/20261226-0758-4ef5695a4947-1-photo.jpg",
+          "choice": "card"
+        }
+      ],
+      "cover_title": "iQOO's January plans",
+      "hook": "January is already looking busy for iQOO fans 📱",
+      "question": "Are you waiting for the iQOO 16 or the 16s?",
+      "hashtags": [
+        "#iQOO",
+        "#iQOO16",
+        "#iQOO16s",
+        "#Smartphones",
+        "#TechNews",
+        "#TechNewsIndia",
+        "#GearCheckIndia"
+      ],
+      "headline": "iQOO 16 and 16s head to India on January 7; new 16R appears in China listing",
+      "tg_message_id": 118
     }
   ],
   "tg_offset": 274461403,
@@ -488,5 +522,5 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T01:31:13.439155+00:00"
+  "last_auto_draft_at": "2026-12-26T02:28:22.328836+00:00"
 }
