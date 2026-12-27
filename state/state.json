@@ -1572,21 +1572,87 @@
       "decided_at": "2026-12-27T09:15:37.786360+00:00",
       "posted_at": "2026-12-27T09:16:13.239377+00:00",
       "permalink": "https://www.instagram.com/p/DhclYRTjRb_/"
+    },
+    {
+      "id": "d710ba2f67da",
+      "status": "posted",
+      "created_at": "2026-12-27T10:32:05.974426+00:00",
+      "slides": [
+        {
+          "id": "acb4d2503062c95d",
+          "title": "Saraswat Bank suspends online banking after cyber incident, says accounts safe",
+          "category": "business",
+          "source": "India Today Tech",
+          "link": "https://www.indiatoday.in/technology/news/story/saraswat-bank-suspends-online-banking-after-cyber-incident-says-accounts-safe-3069443-2026-12-27?utm_source=rss",
+          "headline": "Saraswat Bank suspends online banking after cyber incident, says accounts safe",
+          "summary": "Saraswat Bank has suspended online banking following a cyber incident. The bank says accounts are safe.",
+          "blurb": "Bank with Saraswat? Online banking is suspended after a cyber incident, though the bank says accounts are safe.",
+          "card": "cards/20261227-1602-d710ba2f67da-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "dcb0d32b0e1ac0c2",
+          "title": "Indian-origin NASA astronaut Anil Menon to undertake spacewalk to repair ISS cooling system",
+          "category": "world",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/indianorigin-nasa-astronaut-anil-menon-to-undertake-spacewalk-to-repair-iss-cooling-system-101798360590097.html",
+          "headline": "Indian-origin NASA astronaut Anil Menon set for spacewalk to repair ISS cooling system",
+          "summary": "NASA astronaut Anil Menon is due to undertake another spacewalk on December 27 to repair a faulty cooling system aboard the International Space Station.",
+          "blurb": "Indian-origin astronaut Anil Menon is set to step outside the space station again, this time to fix a faulty cooling system 🚀",
+          "card": "cards/20261227-1602-d710ba2f67da-2.jpg",
+          "photo_card": "cards/20261227-1602-d710ba2f67da-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "b90222466f999b7e",
+          "title": "Willowsia jaswanti: Tiny blue-spotted springtail from Arunachal Pradesh honours 1962 war hero Jaswant Singh Rawat",
+          "category": "india",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/willowsia-jaswanti-tiny-blue-spotted-springtail-from-arunachal-pradesh-honours-1962-war-hero-jaswant-singh-rawat-101798355249584.html",
+          "headline": "New springtail species from Arunachal named after 1962 war hero Jaswant Singh Rawat",
+          "summary": "A newly discovered tiny, blue-spotted springtail from Arunachal Pradesh has been named Willowsia jaswanti, honouring 1962 war hero Jaswant Singh Rawat.",
+          "blurb": "A tiny blue-spotted springtail found in Arunachal Pradesh now carries the name of 1962 war hero Jaswant Singh Rawat. A lovely way to remember him.",
+          "card": "cards/20261227-1602-d710ba2f67da-3.jpg",
+          "photo_card": "cards/20261227-1602-d710ba2f67da-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Bank cyber scare, spacewalk & a tribute",
+      "hook": "From your bank app to outer space, here's what's new today 👀",
+      "question": "Which of these three caught your attention the most?",
+      "hashtags": [
+        "#SaraswatBank",
+        "#CyberSecurity",
+        "#AnilMenon",
+        "#NASA",
+        "#ISS",
+        "#ArunachalPradesh",
+        "#JaswantSinghRawat",
+        "#IndiaNews"
+      ],
+      "headline": "Bank cyber scare, spacewalk & a tribute",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T11:02:05.974426+00:00",
+      "tg_message_id": 299,
+      "decided_at": "2026-12-27T10:32:43.785072+00:00",
+      "posted_at": "2026-12-27T10:33:19.596034+00:00",
+      "permalink": "https://www.instagram.com/p/DhcuNRHjK4R/"
     }
   ],
-  "tg_offset": 274461419,
+  "tg_offset": 274461420,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T09:01:32.298511+00:00",
+  "last_auto_draft_at": "2026-12-27T10:31:29.674310+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 11
+  "auto_format_index": 12
 }
