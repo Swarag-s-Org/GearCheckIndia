@@ -1364,21 +1364,85 @@
       "decided_at": "2026-12-27T04:32:59.488089+00:00",
       "posted_at": "2026-12-27T04:33:32.191788+00:00",
       "permalink": "https://www.instagram.com/p/DhcFBx5jeTy/"
+    },
+    {
+      "id": "5a11da18eecc",
+      "status": "failed",
+      "created_at": "2026-12-27T06:01:59.096476+00:00",
+      "slides": [
+        {
+          "id": "9731c5e7c934b49e",
+          "title": "Dense fog disrupts flights, train services in Delhi; visibility drops, AQI remains 'very poor' as IMD forecasts rain",
+          "category": "india",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/dense-fog-disrupts-flights-train-services-in-delhi-visibility-drops-aqi-remains-very-poor-as-imd-forecasts-rain-11798349937412.html",
+          "headline": "Dense fog disrupts flights and trains in Delhi as air stays 'very poor'",
+          "summary": "Visibility at IGI Airport fell to 400-500 metres on Sunday, disrupting flights and trains. Delhi's AQI stood at 312, and the IMD has forecast rain over Delhi and nearby regions.",
+          "blurb": "Travelling through Delhi today? Dense fog has disrupted flights and trains, so check your status before you head out.",
+          "card": "cards/20261227-1131-5a11da18eecc-1.jpg",
+          "photo_card": "cards/20261227-1131-5a11da18eecc-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "efa103c0f0ee9ab4",
+          "title": "Hackers hit Jio Payments Bank vendor, steal Rs 3.63 crore in 17 minutes",
+          "category": "business",
+          "source": "India Today Tech",
+          "link": "https://www.indiatoday.in/technology/news/story/hackers-hit-jio-payments-bank-vendor-steal-rs-363-crore-in-17-minutes-3069340-2026-12-27?utm_source=rss",
+          "headline": "Hackers steal Rs 3.63 crore after hitting Jio Payments Bank vendor",
+          "summary": "According to India Today, hackers hit a vendor of Jio Payments Bank and stole Rs 3.63 crore in 17 minutes.",
+          "blurb": "Rs 3.63 crore gone in just 17 minutes, according to India Today. The hackers targeted a vendor of Jio Payments Bank.",
+          "card": "cards/20261227-1131-5a11da18eecc-2.jpg",
+          "photo_card": "cards/20261227-1131-5a11da18eecc-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "9f92ca6717abf94a",
+          "title": "Hezbollah's top military commander killed in Israeli air strike",
+          "category": "world",
+          "source": "BBC World",
+          "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+          "headline": "Hezbollah's top military commander killed in Israeli air strike, BBC reports",
+          "summary": "The BBC reports that Hezbollah's top military commander was killed in an Israeli air strike. It calls this the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister this month.",
+          "blurb": "In West Asia, the BBC reports that Hezbollah's top military commander has been killed in an Israeli air strike, a major development to watch.",
+          "card": "cards/20261227-1131-5a11da18eecc-3.jpg",
+          "photo_card": "cards/20261227-1131-5a11da18eecc-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Delhi fog, a cyber heist & West Asia",
+      "hook": "Sunday catch-up: three stories you should know 👇",
+      "question": "Has fog or a delay hit your travel plans this winter?",
+      "hashtags": [
+        "#DelhiFog",
+        "#DelhiAQI",
+        "#JioPaymentsBank",
+        "#CyberSecurity",
+        "#Hezbollah",
+        "#WorldNews",
+        "#IndiaNews"
+      ],
+      "headline": "Delhi fog, a cyber heist & West Asia",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T06:31:59.096476+00:00",
+      "tg_message_id": 265,
+      "decided_at": "2026-12-27T06:03:01.613450+00:00",
+      "error": "Graph API error 9007: Media ID is not available"
     }
   ],
-  "tg_offset": 274461415,
+  "tg_offset": 274461417,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T04:31:21.806124+00:00",
+  "last_auto_draft_at": "2026-12-27T06:01:31.107953+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 8
+  "auto_format_index": 9
 }
