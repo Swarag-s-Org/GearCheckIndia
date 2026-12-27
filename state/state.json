@@ -1153,6 +1153,69 @@
       "decided_at": "2026-12-26T13:33:22.971857+00:00",
       "posted_at": "2026-12-26T13:34:17.543793+00:00",
       "permalink": "https://www.instagram.com/p/DhaeG_CD95W/"
+    },
+    {
+      "id": "989922095d6d",
+      "status": "pending",
+      "created_at": "2026-12-27T01:31:42.909990+00:00",
+      "slides": [
+        {
+          "id": "37b9a247abd22293",
+          "title": "Operation Sindoor: AFT rejects bail to IAF officer jailed for failing to follow operational orders; what tribunal said",
+          "category": "india",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/operation-sindoor-aft-rejects-bail-to-iaf-officer-jailed-for-failing-to-follow-operational-orders-what-tribunal-said-11798301693744.html",
+          "headline": "Tribunal denies bail to IAF officer convicted over Op Sindoor orders",
+          "summary": "The Armed Forces Tribunal refused bail and suspension of sentence to an IAF squadron leader. A court martial had convicted the officer over failures to follow operational orders during Operation Sindoor.",
+          "blurb": "The Armed Forces Tribunal has refused bail to an IAF squadron leader convicted by court martial for failing to follow operational orders during Operation Sindoor.",
+          "card": "cards/20261227-0701-989922095d6d-1.jpg",
+          "photo_card": "cards/20261227-0701-989922095d6d-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "08a45914ea429842",
+          "title": "Rajasthan boy, 12, receives national bravery award for saving five children from drowning",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/rajasthan-boy-12-receives-national-bravery-award-for-saving-five-children-from-drowning-101798332630293.html",
+          "headline": "12-year-old Rajasthan boy gets national bravery award for saving five children",
+          "summary": "A 12-year-old boy from Rajasthan has earned national recognition for his bravery after saving five children from drowning.",
+          "blurb": "A 12-year-old from Rajasthan saved five children from drowning, and now he has a national bravery award. Huge respect 👏",
+          "card": "cards/20261227-0701-989922095d6d-2.jpg",
+          "photo_card": "cards/20261227-0701-989922095d6d-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "f8b3d07981782d86",
+          "title": "Meta’s €259 ( ₹25,768) smart glasses banned in the Netherlands: Why has a court called them a privacy risk?",
+          "category": "tech",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/metas-259-25-768-smart-glasses-banned-in-the-netherlands-why-has-a-court-called-them-a-privacy-risk-11798299117746.html",
+          "headline": "Dutch court orders Meta to stop selling camera smart glasses in the Netherlands",
+          "summary": "The court cited fears of secret filming. Its ruling also restricts the use of recordings of Dutch residents to train Meta's AI models.",
+          "blurb": "A Dutch court has told Meta to stop selling its camera glasses there over secret filming fears. A privacy question worth thinking about as wearable cameras spread.",
+          "card": "cards/20261227-0701-989922095d6d-3.jpg",
+          "photo_card": "cards/20261227-0701-989922095d6d-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Op Sindoor case, a young hero & Meta ban",
+      "hook": "A courtroom update, a 12-year-old hero and a big privacy ruling 👇",
+      "question": "Would you be comfortable with people wearing camera glasses around you?",
+      "hashtags": [
+        "#IndiaNews",
+        "#OperationSindoor",
+        "#IndianAirForce",
+        "#Rajasthan",
+        "#BraveryAward",
+        "#Meta",
+        "#SmartGlasses",
+        "#Privacy"
+      ],
+      "headline": "Op Sindoor case, a young hero & Meta ban",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T02:01:42.909990+00:00",
+      "tg_message_id": 233
     }
   ],
   "tg_offset": 274461414,
@@ -1162,12 +1225,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-26T18:01:33.446664+00:00",
+  "last_auto_draft_at": "2026-12-27T01:31:14.795067+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 5
+  "auto_format_index": 6
 }
