@@ -1703,21 +1703,99 @@
       "tg_message_id": 309,
       "decided_at": "2026-12-27T12:02:22.691940+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "aea2fd6af501",
+      "status": "failed",
+      "created_at": "2026-12-27T13:41:27.920946+00:00",
+      "slides": [
+        {
+          "id": "d7d4123c5e8658f7",
+          "title": "WhatsApp quantum safe messaging: Could future hackers break into your private chats? Here’s Meta’s plan",
+          "category": "tech",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/whatsapp-quantum-safe-messaging-could-future-hackers-break-into-your-private-chats-here-s-meta-s-plan-11798375825473.html",
+          "headline": "WhatsApp is adding quantum-resistant encryption to protect private chats",
+          "summary": "WhatsApp is rolling out a new encryption layer against future cyber threats. It initially covers individual chats on mobile and WhatsApp Web, with more features expected in 2027.",
+          "blurb": "WhatsApp is adding an extra lock to your private chats, built to withstand future quantum-era hacking. It starts with one-to-one chats on phones and WhatsApp Web.",
+          "card": "cards/20261227-1911-aea2fd6af501-1.jpg",
+          "photo_card": "cards/20261227-1911-aea2fd6af501-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "133b1bbaaa054477",
+          "title": "Snowfall cripples Himachal: 163 roads shut and power supply disrupted across districts",
+          "category": "india",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/india/snowfall-cripples-himachal-163-roads-shut-and-power-supply-disrupted-across-districts/articleshow/137082487.cms",
+          "headline": "Snowfall shuts 163 roads in Himachal, disrupts power supply",
+          "summary": "Snowfall has hit Himachal Pradesh, with 163 roads shut and power supply disrupted across districts.",
+          "blurb": "Heading to the hills for the year-end break? Snow has shut 163 roads in Himachal, so check your route before you leave.",
+          "card": "cards/20261227-1911-aea2fd6af501-2.jpg",
+          "photo_card": "cards/20261227-1911-aea2fd6af501-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "16476e9008efc36e",
+          "title": "India completes deep-dive trials of six-tonne indigenous underwater drone in Arabian Sea: What are its capabilities?",
+          "category": "india",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/india-completes-deep-dive-trials-of-six-tonne-indigenous-underwater-drone-in-arabian-sea-what-are-its-capabilities-11798376383762.html",
+          "headline": "DRDO completes deep-dive trials of 6-tonne indigenous underwater drone",
+          "summary": "DRDO held three-day trials of its autonomous underwater vehicle in the Arabian Sea. It demonstrated autonomous navigation and indigenous sonar, with deeper tests planned.",
+          "blurb": "A made-in-India underwater drone weighing six tonnes has finished deep-dive trials in the Arabian Sea. Deeper tests with more autonomy are planned next.",
+          "card": "cards/20261227-1911-aea2fd6af501-3.jpg",
+          "photo_card": "cards/20261227-1911-aea2fd6af501-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "dd061c020c1ef49c",
+          "title": "Maruti And Tata To Launch 4 New Compact SUVs Under Rs. 10 Lakh",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/maruti-and-tata-to-launch-4-new-compact-suvs-under-rs-10-lakh/",
+          "headline": "Maruti and Tata preparing 4 new compact SUVs under Rs 10 lakh: Report",
+          "summary": "According to GaadiWaadi, Maruti Suzuki and Tata Motors are preparing four new compact SUVs for India in the coming months, with starting prices expected below Rs 10 lakh.",
+          "blurb": "Waiting to buy a compact SUV? A GaadiWaadi report says Maruti and Tata have four new ones coming, with expected starting prices under Rs 10 lakh.",
+          "card": "cards/20261227-1911-aea2fd6af501-4.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "WhatsApp, Himachal snow & new SUVs",
+      "hook": "Your chats, your holiday plans and your next car: catch up in a minute 👇",
+      "question": "Which of these matters most to you right now?",
+      "hashtags": [
+        "#WhatsApp",
+        "#HimachalSnowfall",
+        "#DRDO",
+        "#MarutiSuzuki",
+        "#TataMotors",
+        "#CompactSUV",
+        "#IndiaNews",
+        "#TechNews"
+      ],
+      "headline": "WhatsApp, Himachal snow & new SUVs",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T14:11:27.920946+00:00",
+      "tg_message_id": 321,
+      "decided_at": "2026-12-27T13:44:14.257300+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461422,
+  "tg_offset": 274461423,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T12:01:31.008966+00:00",
+  "last_auto_draft_at": "2026-12-27T13:40:59.885153+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 13
+  "auto_format_index": 14
 }
