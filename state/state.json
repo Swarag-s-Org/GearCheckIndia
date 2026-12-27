@@ -1781,21 +1781,99 @@
       "tg_message_id": 321,
       "decided_at": "2026-12-27T13:44:14.257300+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "47a48dd78a6d",
+      "status": "failed",
+      "created_at": "2026-12-27T15:11:31.783162+00:00",
+      "slides": [
+        {
+          "id": "de4ef9a04e248b45",
+          "title": "Vaibhav Sooryavanshi only behind Yuvraj Singh, smashes second most runs by Indian in single men's T20I over",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/vaibhav-sooryavanshi-only-behind-yuvraj-singh-smashes-second-most-runs-by-indian-in-single-mens-t20i-over-101798380328540.html",
+          "headline": "Vaibhav Sooryavanshi, 15, smashes 33 runs in one over against Sri Lanka",
+          "summary": "The 15-year-old hit 33 off the second over of the third T20I. It is the second most by an Indian in a men's T20I over, behind only Yuvraj Singh.",
+          "blurb": "Vaibhav Sooryavanshi is just 15 and took 33 runs off a single over against Sri Lanka. Only Yuvraj Singh has scored more in a men's T20I over for India.",
+          "card": "cards/20261227-2041-47a48dd78a6d-1.jpg",
+          "photo_card": "cards/20261227-2041-47a48dd78a6d-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "9490cc81c5d32791",
+          "title": "Indian Railways' new Bill proposes ₹2,000 fine for blanket theft after 1.27 cr linen items go missing: What it proposes",
+          "category": "business",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/indian-railways-new-bill-proposes-2-000-fine-for-blanket-theft-after-1-27-cr-linen-items-go-missing-what-it-proposes-11798377567885.html",
+          "headline": "Railways Bill proposes ₹2,000 fine for blanket theft",
+          "summary": "The proposed changes to the Railways Act follow 1.27 crore linen items going missing. They also seek stronger penalties for property damage and stone-pelting.",
+          "blurb": "Thinking of taking that train blanket home? A new Bill proposes a ₹2,000 fine, after 1.27 crore linen items went missing.",
+          "card": "cards/20261227-2041-47a48dd78a6d-2.jpg",
+          "photo_card": "cards/20261227-2041-47a48dd78a6d-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "4cbc44cb03740c1a",
+          "title": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/toyota-planning-3-new-suvs-for-india-including-next-gen-fortuner/",
+          "headline": "Toyota planning 3 new SUVs for India, including next-gen Fortuner: Report",
+          "summary": "According to GaadiWaadi, the plan includes the next-gen Fortuner, the Land Cruiser FJ and a new seven-seater based on the Innova Hycross.",
+          "blurb": "Fortuner fans, take note: a report says Toyota is planning three new SUVs for India, including the next-gen Fortuner and the Land Cruiser FJ.",
+          "card": "cards/20261227-2041-47a48dd78a6d-3.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "c5c87486929169c6",
+          "title": "Roger, a 35-year-old chimpanzee in Florida, becomes first of his species to get pacemaker",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/roger-a-35-year-old-chimpanzee-in-florida-becomes-first-of-his-species-to-get-pacemaker-101798382238486.html",
+          "headline": "Roger, a 35-year-old chimpanzee, becomes first of his species to get a pacemaker",
+          "summary": "Roger lives at Save the Chimps, a sanctuary in Florida. The sanctuary says he is the first chimpanzee to receive a pacemaker.",
+          "blurb": "And meet Roger, a 35-year-old chimp in Florida who now has a pacemaker, a first for his species, according to his sanctuary.",
+          "card": "cards/20261227-2041-47a48dd78a6d-4.jpg",
+          "photo_card": "cards/20261227-2041-47a48dd78a6d-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Sooryavanshi blitz, blanket fine & more",
+      "hook": "A 15-year-old just went berserk with the bat 🔥",
+      "question": "Which of these surprised you the most?",
+      "hashtags": [
+        "#VaibhavSooryavanshi",
+        "#INDvSL",
+        "#TeamIndia",
+        "#IndianRailways",
+        "#ToyotaFortuner",
+        "#CarNews",
+        "#ViralNews",
+        "#IndiaNews"
+      ],
+      "headline": "Sooryavanshi blitz, blanket fine & more",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T15:41:31.783162+00:00",
+      "tg_message_id": 333,
+      "decided_at": "2026-12-27T15:15:55.004513+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461423,
+  "tg_offset": 274461424,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T13:40:59.885153+00:00",
+  "last_auto_draft_at": "2026-12-27T15:11:00.432503+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 14
+  "auto_format_index": 15
 }
