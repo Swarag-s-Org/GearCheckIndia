@@ -1428,21 +1428,100 @@
       "tg_message_id": 265,
       "decided_at": "2026-12-27T06:03:01.613450+00:00",
       "error": "Graph API error 9007: Media ID is not available"
+    },
+    {
+      "id": "8ae5d8b9c719",
+      "status": "posted",
+      "created_at": "2026-12-27T07:31:45.459865+00:00",
+      "slides": [
+        {
+          "id": "f83431609e56c266",
+          "title": "Virat Kohli calls out fans for swarming car during Kabini trip: 'Frightening our children crosses a line'",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/virat-kohli-launches-impassioned-plea-after-kabini-trip-frightening-our-children-crosses-a-line-101798354457447.html",
+          "headline": "Virat Kohli calls out fans for swarming his car during Kabini trip",
+          "summary": "Kohli, who was visiting Kabini with his family, objected to how fans behaved on seeing him, saying \"frightening our children crosses a line\".",
+          "blurb": "Virat Kohli has called out fans who swarmed his car during a family trip to Kabini. His message: frightening the children crosses a line.",
+          "card": "cards/20261227-1301-8ae5d8b9c719-1.jpg",
+          "photo_card": "cards/20261227-1301-8ae5d8b9c719-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "191cafcb9edbe567",
+          "title": "Olive Ridley turtle travels over 7,000 km from Odisha to Sri Lankan waters and back",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/olive-ridley-turtle-travels-over-7-000-km-from-odisha-to-sri-lanka-and-back-temjen-imna-along-reacts-101798342318663.html",
+          "headline": "Olive Ridley turtle swims over 7,000 km from Odisha to Sri Lankan waters and back",
+          "summary": "The turtle, tagged at Odisha's Gahirmatha coast, has completed a year of satellite tracking, covering more than 7,000 km.",
+          "blurb": "One turtle from Odisha went all the way to Sri Lankan waters and back, over 7,000 km, while being tracked by satellite 🐢",
+          "card": "cards/20261227-1301-8ae5d8b9c719-2.jpg",
+          "photo_card": "cards/20261227-1301-8ae5d8b9c719-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "f9d7c420e77c1f1d",
+          "title": "2026 has been full of achievements for India: PM Modi in 'Mann Ki Baat'",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/national/pm-modi-mann-ki-baat-december-26-2026/article71861491.ece",
+          "headline": "PM Modi says 2026 has been full of achievements for India in Mann Ki Baat",
+          "summary": "In his Mann Ki Baat address, the Prime Minister also said India's total exports have been $860 billion, about ₹80 lakh crore.",
+          "blurb": "In Mann Ki Baat, PM Modi said 2026 has been full of achievements for India, and put total exports at $860 billion, about ₹80 lakh crore.",
+          "card": "cards/20261227-1301-8ae5d8b9c719-3.jpg",
+          "photo_card": "cards/20261227-1301-8ae5d8b9c719-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "64b4b6d521e39888",
+          "title": "Why can't WhatsApp users share Mappls locations directly? MapmyIndia seeks Centre's intervention",
+          "category": "tech",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/why-cant-whatsapp-users-share-mappls-locations-directly-mapmyindia-seeks-centres-intervention-11798349836662.html",
+          "headline": "MapmyIndia seeks Centre's help over Mappls location sharing on WhatsApp",
+          "summary": "MapmyIndia alleges WhatsApp unfairly excludes its Mappls service from location-sharing options while supporting Google Maps and Apple Maps.",
+          "blurb": "MapmyIndia wants the government to step in, alleging WhatsApp leaves its Mappls maps out of location sharing while supporting Google and Apple Maps.",
+          "card": "cards/20261227-1301-8ae5d8b9c719-4.jpg",
+          "photo_card": "cards/20261227-1301-8ae5d8b9c719-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Kohli's message & a 7,000 km turtle trip",
+      "hook": "From Virat Kohli to a long-distance turtle, here's your Sunday catch-up 👀",
+      "question": "Where should fans draw the line when they spot a star with family?",
+      "hashtags": [
+        "#ViratKohli",
+        "#OliveRidley",
+        "#Odisha",
+        "#MannKiBaat",
+        "#MapmyIndia",
+        "#WhatsApp",
+        "#IndiaNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Kohli's message & a 7,000 km turtle trip",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T08:01:45.459865+00:00",
+      "tg_message_id": 278,
+      "decided_at": "2026-12-27T07:37:21.365185+00:00",
+      "posted_at": "2026-12-27T07:38:11.996029+00:00",
+      "permalink": "https://www.instagram.com/p/DhcaKX4jDHy/"
     }
   ],
-  "tg_offset": 274461417,
+  "tg_offset": 274461418,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T06:01:31.107953+00:00",
+  "last_auto_draft_at": "2026-12-27T07:31:21.347014+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 9
+  "auto_format_index": 10
 }
