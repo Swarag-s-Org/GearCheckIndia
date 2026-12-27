@@ -1507,6 +1507,68 @@
       "decided_at": "2026-12-27T07:37:21.365185+00:00",
       "posted_at": "2026-12-27T07:38:11.996029+00:00",
       "permalink": "https://www.instagram.com/p/DhcaKX4jDHy/"
+    },
+    {
+      "id": "121e60a61895",
+      "status": "pending",
+      "created_at": "2026-12-27T09:02:02.173865+00:00",
+      "slides": [
+        {
+          "id": "7a32da8d203ef1c7",
+          "title": "Mohammed Shami joins RLD in Jayant Chaudhary's presence at his native village in U.P.'s Amroha",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/national/uttar-pradesh/mohammed-shami-joins-rld-in-jayant-chaudharys-presence-at-his-native-village-in-ups-amroha/article71861581.ece",
+          "headline": "Cricketer Mohammed Shami joins RLD ahead of 2027 Uttar Pradesh elections",
+          "summary": "Shami joined the RLD in the presence of Jayant Chaudhary at his native village in Amroha. Neither has said which constituency he would contest from.",
+          "blurb": "Mohammed Shami has stepped into politics, joining Jayant Chaudhary's RLD in his native Amroha village. Where he might contest in 2027 is still not disclosed.",
+          "card": "cards/20261227-1432-121e60a61895-1.jpg",
+          "photo_card": "cards/20261227-1432-121e60a61895-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "7da0763e78d8ce13",
+          "title": "Salman Khan unveils powerful Monster Title Glimpse on his birthday; confirms May 27, 2027 release date",
+          "category": "entertainment",
+          "source": "Bollywood Hungama",
+          "link": "https://www.bollywoodhungama.com/news/bollywood/salman-khan-unveils-powerful-monster-title-glimpse-on-his-birthday-confirms-may-27-2027-release-date/",
+          "headline": "Salman Khan unveils Monster title glimpse on his 61st birthday",
+          "summary": "The action film, directed by Vamshi Paidipally, also stars Nayanthara in the lead. A release date of May 27, 2027 has been confirmed.",
+          "blurb": "Salman Khan marked his 61st birthday with a first look at Monster, in a full mass-action avatar 🔥 It's set for May 27, 2027.",
+          "card": "cards/20261227-1432-121e60a61895-2.jpg",
+          "photo_card": "cards/20261227-1432-121e60a61895-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "74139bd45ca7be89",
+          "title": "Urban Company told to refund ₹26,000 with 12% interest after customer complains of shoddy job | Here's what happened",
+          "category": "business",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/urban-company-told-to-refund-26-000-with-12-interest-after-customer-complains-of-shoddy-job-heres-what-happened-11798358016029.html",
+          "headline": "Urban Company told to refund ₹26,000 with 12% interest over shoddy job complaint",
+          "summary": "Urban Company has been told to refund ₹26,000 with 12% interest after a Hyderabad customer complained of a poorly done job.",
+          "blurb": "Unhappy with a home service? Urban Company has been told to refund ₹26,000 with 12% interest after a Hyderabad customer's complaint.",
+          "card": "cards/20261227-1432-121e60a61895-3.jpg",
+          "photo_card": "cards/20261227-1432-121e60a61895-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Shami's new innings & Salman's Monster",
+      "hook": "Sunday's big surprise: Shami has a new team, and it's not on the cricket field 👀",
+      "question": "Which of these caught you off guard the most?",
+      "hashtags": [
+        "#MohammedShami",
+        "#RLD",
+        "#SalmanKhan",
+        "#Monster",
+        "#UrbanCompany",
+        "#ConsumerRights",
+        "#IndiaNews"
+      ],
+      "headline": "Shami's new innings & Salman's Monster",
+      "as_reel": true,
+      "auto_post_at": "2026-12-27T09:32:02.173865+00:00",
+      "tg_message_id": 289
     }
   ],
   "tg_offset": 274461418,
@@ -1516,12 +1578,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T07:31:21.347014+00:00",
+  "last_auto_draft_at": "2026-12-27T09:01:32.298511+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 10
+  "auto_format_index": 11
 }
