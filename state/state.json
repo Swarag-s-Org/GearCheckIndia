@@ -1859,6 +1859,82 @@
       "tg_message_id": 333,
       "decided_at": "2026-12-27T15:15:55.004513+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "79a5adb8e5ee",
+      "status": "pending",
+      "created_at": "2026-12-27T16:37:58.526214+00:00",
+      "slides": [
+        {
+          "id": "ffc46f3bb0971fde",
+          "title": "Sooryavanshi hits 100 T20 sixes in a year",
+          "category": "sports",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/news/sports/cricket/vaibhav-sooryavanshi-becomes-youngest-batter-to-hit-100-sixes-in-t20-cricket-in-a-calendar-year-smashes-fastest-t20i-fifty-in-17-balls/articleshow/137085253.cms",
+          "headline": "Vaibhav Sooryavanshi hits 100 T20 sixes in a year",
+          "summary": "Vaibhav Sooryavanshi has reached 100 sixes in T20 cricket in a single year, adding another milestone to his name.",
+          "blurb": "100 T20 sixes in one year! Vaibhav Sooryavanshi keeps giving Indian cricket fans something new to cheer.",
+          "card": "cards/20261227-2207-79a5adb8e5ee-1.jpg",
+          "photo_card": "cards/20261227-2207-79a5adb8e5ee-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "7c44a8e9b60c8250",
+          "title": "Vivek Ramaswamy attends Ganga aarti in Varanasi with wife and children. Watch",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/vivek-ramaswamy-attends-ganga-aarti-in-varanasi-with-wife-and-children-watch-101798377119427.html",
+          "headline": "Vivek Ramaswamy attends Ganga aarti in Varanasi with his family",
+          "summary": "Vivek Ramaswamy attended the Ganga aarti with his wife and children. His India visit comes less than two months after he lost the Ohio governor's election to Democrat Amy Acton.",
+          "blurb": "Vivek Ramaswamy was in Varanasi with his wife and kids for the Ganga aarti, less than two months after losing the Ohio governor's race.",
+          "card": "cards/20261227-2207-79a5adb8e5ee-2.jpg",
+          "photo_card": "cards/20261227-2207-79a5adb8e5ee-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "1f709006fd3c61ab",
+          "title": "Mistletoe's genome is 30 times larger than human DNA, earns Guinness record",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/mistletoes-genome-is-30-times-larger-than-human-dna-earns-guinness-record-101798366333538.html",
+          "headline": "Mistletoe genome, 30 times larger than human DNA, earns Guinness record",
+          "summary": "British scientists decoded the European mistletoe's 94.26-billion-base-pair genome, the largest fully sequenced and assembled so far.",
+          "blurb": "That little Christmas plant has a genome 30 times larger than ours, and it's now a Guinness record.",
+          "card": "cards/20261227-2207-79a5adb8e5ee-3.jpg",
+          "photo_card": "cards/20261227-2207-79a5adb8e5ee-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "964543e554a9e86e",
+          "title": "BYD is bringing 1,500 kW flash charging to China’s coldest highways",
+          "category": "ev",
+          "source": "Electrek",
+          "link": "https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/",
+          "headline": "BYD to open its 3,000th highway flash-charging station in China",
+          "summary": "The station will be on one of China's harshest cold-weather highways, Electrek reports. BYD's flash charging goes up to 1,500 kW.",
+          "blurb": "EV charging in China is moving fast: BYD is taking its 1,500 kW flash charging to freezing highways.",
+          "card": "cards/20261227-2207-79a5adb8e5ee-4.jpg",
+          "photo_card": "cards/20261227-2207-79a5adb8e5ee-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Sixes, Ganga aarti & a giant genome",
+      "hook": "From monster sixes to monster DNA, here's your quick catch-up 🏏",
+      "question": "Which of these surprised you the most?",
+      "hashtags": [
+        "#VaibhavSooryavanshi",
+        "#Cricket",
+        "#VivekRamaswamy",
+        "#Varanasi",
+        "#ElectricVehicles",
+        "#BYD",
+        "#Science",
+        "#IndiaNews"
+      ],
+      "headline": "Sixes, Ganga aarti & a giant genome",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T17:07:58.526214+00:00",
+      "tg_message_id": 346
     }
   ],
   "tg_offset": 274461424,
@@ -1868,12 +1944,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T15:11:00.432503+00:00",
+  "last_auto_draft_at": "2026-12-27T16:37:21.961493+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 15
+  "auto_format_index": 16
 }
