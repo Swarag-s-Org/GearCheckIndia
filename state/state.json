@@ -1219,6 +1219,82 @@
       "auto_posted": true,
       "posted_at": "2026-12-27T02:02:13.206036+00:00",
       "permalink": "https://www.instagram.com/p/DhbztnxD4Ip/"
+    },
+    {
+      "id": "cda2a6c58b67",
+      "status": "pending",
+      "created_at": "2026-12-27T03:01:57.982875+00:00",
+      "slides": [
+        {
+          "id": "c3189b09dbc41d96",
+          "title": "2 Women Killed, Indians Among 24 Injured In Houthi Missile Attack On Saudi Arabia",
+          "category": "world",
+          "source": "NDTV",
+          "link": "https://www.ndtv.com/world-news/2-women-killed-by-missile-debris-in-saudi-arabia-amid-houthi-attacks-12516279#publisher=newsstand",
+          "headline": "Indians among 24 injured in Houthi missile attack on Saudi Arabia; 2 women killed",
+          "summary": "Two women were killed and 24 people injured, including Indians, in the Houthi missile attack. These were the first deaths reported in Riyadh from such attacks since October.",
+          "blurb": "Worrying news from Saudi Arabia: Indians are among 24 injured in a Houthi missile attack, and two women have been killed.",
+          "card": "cards/20261227-0831-cda2a6c58b67-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "f2b91f3a8c78361a",
+          "title": "1st Women's T20I: Shafali Verma's Top Knock Propels India To Big Win vs SA",
+          "category": "sports",
+          "source": "NDTV Trending",
+          "link": "https://sports.ndtv.com/cricket/india-women-vs-south-africa-women-1st-t20i-live-updates-ind-vs-sa-live-scorecard-12515905",
+          "headline": "Shafali Verma's unbeaten 61 powers India to T20I win over South Africa",
+          "summary": "India beat South Africa by five wickets in the first Women's T20I. Shafali Verma stayed unbeaten on 61, combining composure with aggression.",
+          "blurb": "Shafali Verma was in superb touch 🏏 Her unbeaten 61 gave India a five-wicket win in the T20I opener against South Africa.",
+          "card": "cards/20261227-0831-cda2a6c58b67-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "b1f6b9ab05151d9d",
+          "title": "Kia To Launch Two New SUVs And One New MPV In 2027",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/kia-to-launch-two-new-suvs-and-one-new-mpv-in-2027/",
+          "headline": "Kia plans two new SUVs and one new MPV for India in 2027",
+          "summary": "Kia will launch three new cars in India next year, including two hybrids, according to GaadiWaadi. The company aims to grow annual sales from about 2.8 lakh in 2025 to 4.1 lakh by 2030.",
+          "blurb": "Planning a new car? A GaadiWaadi report says Kia is lining up two SUVs and an MPV for 2027, with hybrids in the mix.",
+          "card": "cards/20261227-0831-cda2a6c58b67-3.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "9bba64ba2c968a73",
+          "title": "Amazon engineer quits $250,000-a-year job for window-cleaning business: ‘My life is way better’",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/amazon-engineer-quits-250-000-a-year-job-for-window-cleaning-business-my-life-is-way-better-101798334692405.html",
+          "headline": "Ex-Amazon engineer leaves $250,000 job to run a window-cleaning business",
+          "summary": "A former Amazon engineer quit a $250,000-a-year job to start cleaning windows. He says he is now less stressed and that his life is way better.",
+          "blurb": "And one for anyone rethinking their 9 to 5: an ex-Amazon engineer swapped a $250,000 salary for window cleaning, and says life is way better.",
+          "card": "cards/20261227-0831-cda2a6c58b67-4.jpg",
+          "photo_card": "cards/20261227-0831-cda2a6c58b67-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Riyadh attack, Shafali's 61 & new Kias",
+      "hook": "From a worrying attack in Riyadh to a big win for our women in blue 👀",
+      "question": "Would you leave a high-paying job for a less stressful life?",
+      "hashtags": [
+        "#GearCheckIndia",
+        "#SaudiArabia",
+        "#ShafaliVerma",
+        "#INDvSA",
+        "#WomensCricket",
+        "#KiaIndia",
+        "#NewCars",
+        "#ViralNews"
+      ],
+      "headline": "Riyadh attack, Shafali's 61 & new Kias",
+      "as_reel": true,
+      "auto_post_at": "2026-12-27T03:31:57.982875+00:00",
+      "tg_message_id": 243
     }
   ],
   "tg_offset": 274461414,
@@ -1228,12 +1304,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T01:31:14.795067+00:00",
+  "last_auto_draft_at": "2026-12-27T03:01:33.053277+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 6
+  "auto_format_index": 7
 }
