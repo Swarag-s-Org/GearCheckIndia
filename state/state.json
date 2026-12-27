@@ -1638,21 +1638,86 @@
       "decided_at": "2026-12-27T10:32:43.785072+00:00",
       "posted_at": "2026-12-27T10:33:19.596034+00:00",
       "permalink": "https://www.instagram.com/p/DhcuNRHjK4R/"
+    },
+    {
+      "id": "743d2633a344",
+      "status": "failed",
+      "created_at": "2026-12-27T12:02:00.526138+00:00",
+      "slides": [
+        {
+          "id": "9d360c64e29cf088",
+          "title": "Uday Saharan smashes most sixes in a Vijay Hazare Trophy innings; Karnataka's Nikin Jose slams five tons in six matches",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/uday-saharan-smashes-most-sixes-in-a-vijay-hazare-trophy-innings-karnatakas-nikin-jose-slams-five-tons-in-six-matches-101798367953198.html",
+          "headline": "Uday Saharan hits 196 off 107 balls, sets Vijay Hazare Trophy sixes record",
+          "summary": "Uday Saharan hammered 196 off 107 balls against Goa, hitting the most sixes in a Vijay Hazare Trophy innings, according to HT Cricket.",
+          "blurb": "Uday Saharan went berserk against Goa: 196 off just 107 balls, with a record number of sixes for a Vijay Hazare Trophy innings. 🔥",
+          "card": "cards/20261227-1732-743d2633a344-1.jpg",
+          "photo_card": "cards/20261227-1732-743d2633a344-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "6ea90e60657df8f6",
+          "title": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027",
+          "category": "cars",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/hyundai-creta-and-kia-seltos-to-get-strong-hybrid-engines-in-2027/",
+          "headline": "Hyundai Creta, Kia Seltos expected to get strong hybrids in 2027",
+          "summary": "The next-gen Creta and new Seltos are expected to offer strong-hybrid options in 2027, according to GaadiWaadi. They would rival the Grand Vitara, Victoris and Toyota Hyryder.",
+          "blurb": "Waiting to buy a midsize SUV? A report says the Creta and Seltos could get strong-hybrid options in 2027, so there may be more fuel-saving choices coming.",
+          "card": "cards/20261227-1732-743d2633a344-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "25ad1607d5c301f1",
+          "title": "Bihar girl creates Rs 2k robotic hand called 'Maa'",
+          "category": "viral",
+          "source": "Economic Times",
+          "link": "https://economictimes.indiatimes.com/news/new-updates/bihar-girl-anshika-creates-a-rs-2000-robotic-hand-called-maa-that-provides-mothers-touch-for-lonely-kids-living-away-from-parents-or-whose-parents-are-too-busy/articleshow/137078918.cms",
+          "headline": "Bihar girl creates a Rs 2,000 robotic hand called 'Maa'",
+          "summary": "A girl from Bihar has created a robotic hand costing Rs 2,000 and named it 'Maa', Economic Times reports.",
+          "blurb": "A girl from Bihar has built a robotic hand for Rs 2,000 and called it 'Maa'. Big idea, small budget. 👏",
+          "card": "cards/20261227-1732-743d2633a344-3.jpg",
+          "photo_card": "cards/20261227-1732-743d2633a344-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Six-hitting record, hybrid SUVs & 'Maa'",
+      "hook": "A record six-fest, hybrid SUV buzz and a brilliant Bihar innovation 👀",
+      "question": "Which of these three caught your eye the most?",
+      "hashtags": [
+        "#VijayHazareTrophy",
+        "#UdaySaharan",
+        "#HyundaiCreta",
+        "#KiaSeltos",
+        "#HybridCars",
+        "#Bihar",
+        "#Innovation",
+        "#IndiaNews"
+      ],
+      "headline": "Six-hitting record, hybrid SUVs & 'Maa'",
+      "as_reel": false,
+      "auto_post_at": "2026-12-27T12:32:00.526138+00:00",
+      "tg_message_id": 309,
+      "decided_at": "2026-12-27T12:02:22.691940+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461420,
+  "tg_offset": 274461422,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T10:31:29.674310+00:00",
+  "last_auto_draft_at": "2026-12-27T12:01:31.008966+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 12
+  "auto_format_index": 13
 }
