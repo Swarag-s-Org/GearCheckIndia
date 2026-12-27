@@ -1937,6 +1937,69 @@
       "tg_message_id": 346,
       "decided_at": "2026-12-27T16:53:23.848337+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "ad6ec61698c2",
+      "status": "pending",
+      "created_at": "2026-12-27T18:11:26.132549+00:00",
+      "slides": [
+        {
+          "id": "f9d92a0fd280a4a0",
+          "title": "Sooryavanshi, Siraj star as India complete 3-0 sweep of Sri Lanka, win 3rd T20I by 17 runs",
+          "category": "sports",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/after-vaibhav-sooryavanshis-carnage-india-survive-shanakas-onslaught-to-beat-sri-lanka-by-17-runs-complete-3-0-t20i-sweep/articleshow/137087982.cms",
+          "headline": "India sweep Sri Lanka 3-0 as Sooryavanshi stars in Pune T20I",
+          "summary": "India won the third T20I by 17 runs after posting 259 for six. Vaibhav Sooryavanshi struck 66, while Shreyas Iyer and Tilak Varma added half-centuries.",
+          "blurb": "India finish the series 3-0! 🏏 15-year-old Vaibhav Sooryavanshi lit up Pune with 66, and India closed it out by 17 runs.",
+          "card": "cards/20261227-2341-ad6ec61698c2-1.jpg",
+          "photo_card": "cards/20261227-2341-ad6ec61698c2-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "55a3fe54898e4b65",
+          "title": "Bangladesh sends fresh request to India for Sheikh Hasina's extradition amid return row",
+          "category": "world",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/india/bangladesh-sends-fresh-request-to-india-for-sheikh-hasinas-extradition-amid-return-row/articleshow/137087285.cms",
+          "headline": "Bangladesh sends India a fresh request for Sheikh Hasina's extradition",
+          "summary": "According to Times of India, Bangladesh has made a fresh request to India to extradite Sheikh Hasina, amid a row over her return.",
+          "blurb": "Bangladesh has again asked India to extradite Sheikh Hasina, as per Times of India. It's one to watch, with the row over her return still on.",
+          "card": "cards/20261227-2341-ad6ec61698c2-2.jpg",
+          "photo_card": "cards/20261227-2341-ad6ec61698c2-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "fdce08c8513798a3",
+          "title": "Delhi Metro Magenta Line extension trials begin: Check the 6 new stations and route details",
+          "category": "india",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/delhi-metro-magenta-line-extension-trials-begin-check-the-6-new-stations-and-route-details-11798392232506.html",
+          "headline": "Delhi Metro starts trial runs on Magenta Line extension",
+          "summary": "Trial runs have begun on a 6-km extension of the Delhi Metro's Magenta Line, covering six stations.",
+          "blurb": "Delhi folks, trials are on for a 6-km Magenta Line extension with six stations. 🚇",
+          "card": "cards/20261227-2341-ad6ec61698c2-3.jpg",
+          "photo_card": "cards/20261227-2341-ad6ec61698c2-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "India's 3-0 sweep, Hasina & Delhi Metro",
+      "hook": "A 15-year-old just helped India finish off a series in style 🔥",
+      "question": "What was your favourite moment from India's 3-0 series win?",
+      "hashtags": [
+        "#INDvSL",
+        "#VaibhavSooryavanshi",
+        "#TeamIndia",
+        "#Cricket",
+        "#SheikhHasina",
+        "#Bangladesh",
+        "#DelhiMetro",
+        "#IndiaNews"
+      ],
+      "headline": "India's 3-0 sweep, Hasina & Delhi Metro",
+      "as_reel": true,
+      "auto_post_at": "2026-12-27T18:41:26.132549+00:00",
+      "tg_message_id": 357
     }
   ],
   "tg_offset": 274461425,
@@ -1946,12 +2009,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T16:37:21.961493+00:00",
+  "last_auto_draft_at": "2026-12-27T18:11:00.150031+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 16
+  "auto_format_index": 17
 }
