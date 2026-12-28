@@ -53,6 +53,7 @@ OPEN = ("pending", "approved")
 NUM = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
 MAX_STORIES = int(CONFIG.get("max_stories_per_post", 4))
 AUTO = CONFIG.get("autopilot", {})
+REELS = bool(CONFIG.get("reels", False))   # off: image slides don't make good Reels (user's call, 28 Dec)
 AUTOPILOT = bool(AUTO.get("enabled"))   # drafts post themselves after a veto window unless rejected
 
 
@@ -191,8 +192,10 @@ def controls(d: dict) -> tuple[str, dict]:
                         "callback_data": f"s:{d['id']}:{n}:x"})
         rows.append(row)
     post_label = f"✅ Post carousel ({len(k) + 1} slides)" if len(k) > 1 else "✅ Post"
-    rows.append([{"text": post_label, "callback_data": f"a:{d['id']}"},
-                 {"text": "🎬 Post as Reel", "callback_data": f"v:{d['id']}"}])
+    post_row = [{"text": post_label, "callback_data": f"a:{d['id']}"}]
+    if REELS:
+        post_row.append({"text": "🎬 Post as Reel", "callback_data": f"v:{d['id']}"})
+    rows.append(post_row)
     rows.append([{"text": "❌ Reject", "callback_data": f"r:{d['id']}"}])
     return "\n".join(lines)[:4096], {"inline_keyboard": rows}
 
@@ -696,7 +699,7 @@ def _run_draft(state: dict, manual: bool) -> int:
         fmt = formats[int(state.get("auto_format_index", 0)) % len(formats)]
         if not DRY_RUN:
             state["auto_format_index"] = int(state.get("auto_format_index", 0)) + 1
-        d["as_reel"] = fmt == "reel"
+        d["as_reel"] = REELS and fmt == "reel"
         d["auto_post_at"] = (created + timedelta(minutes=int(AUTO.get("veto_minutes", 30)))).isoformat()
     cover = cover_for(d, slides, f"{stem}-{did}-cover.jpg") if len(slides) > 1 else None
 
@@ -729,12 +732,16 @@ def _run_draft(state: dict, manual: bool) -> int:
             f.close()
     time.sleep(2)  # an album counts as several messages for Telegram's rate limit
     try:  # Reel preview (optional: a failure here never blocks the draft)
+        if not REELS:
+            raise LookupError("Reels are turned off")
         video = reel_for(d, f"{stem}-{did}-preview.mp4")
         music_note = "" if pick_music(MUSIC_DIR) else " (no music yet: add tracks to music/)"
         with video.open("rb") as f:
             tg("sendVideo", files={"video": f}, chat_id=chat, supports_streaming="true", width=1080, height=1920,
                caption=f"🎬 Reel preview{music_note}. Posting as a Reel uses your photo/card/drop choices.")
         time.sleep(1)
+    except LookupError:
+        pass
     except Exception as e:
         log(f"Reel preview failed: {e}")
     text, markup = controls(d)
@@ -798,7 +805,7 @@ def process_taps(state: dict, wait: int = 0) -> bool:
                 tg_quiet("editMessageText", chat_id=owner, message_id=d["tg_message_id"], text=text,
                          disable_web_page_preview=True, reply_markup=markup)
         elif action in ("a", "p", "v"):  # post; "v" = as a Reel; "p" = legacy single-draft "post with photo"
-            d["as_reel"] = action == "v"
+            d["as_reel"] = REELS and action == "v"  # old Reel buttons post pictures once Reels are off
             if action == "p" and d["slides"][0].get("photo_card"):
                 d["slides"][0]["choice"] = "photo"
             if not kept(d):
@@ -850,6 +857,8 @@ def publish_next(state: dict) -> int:
 
 def publish_one(d: dict) -> int:
     k = kept(d)
+    if not REELS:
+        d["as_reel"] = False  # drafts made while Reels were on now post as pictures
     kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
     if d.get("as_reel"):
         kind = f"Reel, {len(k)} stor{'ies' if len(k) > 1 else 'y'}"
@@ -955,7 +964,7 @@ def run_check(state: dict) -> int:
                 log(f"Hourly draft failed: {e}")
                 notify(f"⚠️ The hourly draft failed: {str(e)[:300]}")
                 rc = 1
-        if first and not state.get("reel_selftest") and os.environ.get("IG_ACCESS_TOKEN") and not DRY_RUN:
+        if REELS and first and not state.get("reel_selftest") and os.environ.get("IG_ACCESS_TOKEN") and not DRY_RUN:
             reel_selftest(state)
         first = False
         save_state(state)

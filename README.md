@@ -5,7 +5,7 @@ Finds news, drafts original news cards, and sends each draft to you on Telegram.
 
 **Autopilot (on by default, `autopilot` in config.json):** a draft is made every 1.5 hours
 (7 AM–midnight IST) and posts itself 30 minutes later unless you tap ❌ Reject on Telegram. It uses the
-source photo where one exists (card otherwise) and alternates Reel / carousel. You can still change
+source photo where one exists (card otherwise) and posts as a carousel (single picture post for one story). Reels are off (`"reels": false`). You can still change
 photo/card/drop or tap a Post button to post at once. Set `"enabled": false` to go back to
 review-only, where nothing posts until you tap Post.
 
