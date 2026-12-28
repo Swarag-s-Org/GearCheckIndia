@@ -202,7 +202,7 @@
       "url": "https://insideevs.com/rss/news/all/"
     }
   ],
-  "max_stories_per_post": 4,
+  "max_stories_per_post": 1,
   "reels": false,
   "autopilot": {
     "enabled": true,

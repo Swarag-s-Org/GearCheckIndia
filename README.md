@@ -40,7 +40,7 @@ Limits (edit `config.json`):
 | Setting | Default | Meaning |
 |---|---|---|
 | `quiet_hours` | [0, 7] | no new drafts between midnight and 7 AM IST (taps and `/draft` still work) |
-| `max_stories_per_post` | 4 | stories per carousel |
+| `max_stories_per_post` | 1 | stories per post (1 = one article per post; 2-4 = carousel roundups) |
 | `max_drafts_per_day` | 20 | drafts sent to you per day (17 hourly slots plus room for `/draft`) |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
