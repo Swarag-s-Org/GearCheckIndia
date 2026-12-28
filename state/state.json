@@ -2345,7 +2345,7 @@
     },
     {
       "id": "79270cae2478",
-      "status": "approved",
+      "status": "failed",
       "created_at": "2026-12-28T07:58:15.065903+00:00",
       "slides": [
         {
@@ -2379,7 +2379,7 @@
       "auto_post_at": "2026-12-28T08:03:15.065903+00:00",
       "tg_message_id": 413,
       "auto_posted": true,
-      "attempts": 3,
+      "attempts": 4,
       "retry_at": "2026-12-28T10:05:34.492332+00:00",
       "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
     },
@@ -2422,26 +2422,66 @@
       "attempts": 2,
       "retry_at": "2026-12-28T10:28:14.476586+00:00",
       "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+    },
+    {
+      "id": "cc714bf1faac",
+      "status": "approved",
+      "created_at": "2026-12-28T10:01:59.936822+00:00",
+      "slides": [
+        {
+          "id": "4a6e29e367e8f45a",
+          "title": "Meet the mother and her two daughters behind Chilzo, the Mumbai sauce brand PM Modi mentioned in Mann Ki Baat",
+          "category": "business",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/meet-the-mother-and-her-two-daughters-behind-chilzo-the-mumbai-sauce-brand-pm-modi-mentioned-in-mann-ki-baat-11798448867924.html",
+          "headline": "Chilzo, a Mumbai sauce brand run by a mother and daughters, gets a Mann Ki Baat mention",
+          "summary": "PM Modi mentioned Chilzo in Mann Ki Baat. Sisters Dikshita and Ojasvi Sharma and their mother Hema grew it from a lockdown kitchen experiment into a business.",
+          "blurb": "A lockdown kitchen experiment just got a shout-out from PM Modi in Mann Ki Baat! Sisters Dikshita and Ojasvi Sharma and their mum Hema built Chilzo, which offers international flavours using locally sourced ingredients. A nice one for anyone sitting on a home-grown business idea.",
+          "card": "cards/20261228-1531-cc714bf1faac-1.jpg",
+          "photo_card": "cards/20261228-1531-cc714bf1faac-1-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "From lockdown kitchen to Mann Ki Baat",
+      "hook": "A mum, two daughters and one kitchen experiment that went a long way 🌶️",
+      "question": "What's one home-grown Indian food brand you think more people should know about?",
+      "hashtags": [
+        "#Chilzo",
+        "#MannKiBaat",
+        "#WomenEntrepreneurs",
+        "#SmallBusinessIndia",
+        "#MadeInIndia",
+        "#Mumbai",
+        "#StartupIndia"
+      ],
+      "headline": "Chilzo, a Mumbai sauce brand run by a mother and daughters, gets a Mann Ki Baat mention",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T10:06:59.936822+00:00",
+      "tg_message_id": 433,
+      "auto_posted": true,
+      "attempts": 1,
+      "retry_at": "2026-12-28T10:47:37.804860+00:00",
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]"
     }
   ],
-  "tg_offset": 274461431,
+  "tg_offset": 274461432,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T09:01:59.591511+00:00",
+  "last_auto_draft_at": "2026-12-28T10:01:35.054753+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 24,
+  "auto_format_index": 25,
   "ig_usage": {
-    "at": "2026-12-28T09:48:15.528008+00:00",
-    "calls": 3,
+    "at": "2026-12-28T10:08:54.717198+00:00",
+    "calls": 6,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
       "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
