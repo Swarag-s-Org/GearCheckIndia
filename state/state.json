@@ -2339,8 +2339,8 @@
       "auto_post_at": "2026-12-28T07:07:07.065368+00:00",
       "tg_message_id": 407,
       "auto_posted": true,
-      "attempts": 2,
-      "retry_at": "2026-12-28T08:28:14.224704+00:00",
+      "attempts": 3,
+      "retry_at": "2026-12-28T09:08:45.256850+00:00",
       "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
     },
     {
@@ -2400,7 +2400,7 @@
   },
   "auto_format_index": 23,
   "ig_usage": {
-    "at": "2026-12-28T08:04:53.388691+00:00",
+    "at": "2026-12-28T08:28:46.524423+00:00",
     "calls": 3,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
