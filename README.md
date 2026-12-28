@@ -117,3 +117,12 @@ python agent.py draft              # card goes to cards/, caption printed, nothi
 - Editorial rules (what to skip, tone, lengths): `SYSTEM` prompt in `agent.py`.
 - Model: `CLAUDE_MODEL` env var (default: your Claude Code default model; with an API key, `claude-opus-5-5`).
 - Pause everything: **Actions → the workflow → ⋯ → Disable workflow**.
+
+## Removing duplicate posts
+
+Instagram sometimes answers a post with an error (for example `4/2207051`) even though the post went live.
+The agent now checks the account before reporting a failure or retrying, so it never posts the same caption twice.
+
+To clean up repeats, put any new text in `dedupe.request` and push. The next run deletes every post whose
+caption repeats an earlier post from the last 5 days, keeps the first one, and reports on Telegram.
+Posts it can't delete are listed there so you can delete them in the Instagram app.

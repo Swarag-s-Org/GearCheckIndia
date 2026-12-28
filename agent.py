@@ -555,8 +555,60 @@ def wait_ready(container: str, tries: int = 40, every: int = 3) -> None:
     raise RuntimeError(f"Media container not ready after {budget // 60} minutes")
 
 
-def publish(image_urls: list[str], caption: str) -> str:
-    """One image -> single post; 2-10 images -> carousel. Returns the permalink."""
+def _cap_key(caption: str | None) -> str:
+    return " ".join((caption or "").split()).lower()[:400]
+
+
+def ig_time(m: dict) -> str:
+    return datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")).isoformat()
+
+
+def recent_media(days: float = 5, cap: int = 100) -> list[dict]:
+    """The account's own posts from the last few days, newest first."""
+    ig, out, after = os.environ["IG_USER_ID"], [], None
+    since = now_utc() - timedelta(days=days)
+    while len(out) < cap:
+        page = graph("GET", f"{ig}/media", fields="id,caption,timestamp,permalink", limit=50,
+                     **({"after": after} if after else {}))
+        data = page.get("data", [])
+        for m in data:
+            m["timestamp"] = ig_time(m)
+            if datetime.fromisoformat(m["timestamp"]) < since:
+                return out
+            out.append(m)
+        after = page.get("paging", {}).get("cursors", {}).get("after")
+        if not data or not page.get("paging", {}).get("next"):
+            break
+    return out
+
+
+def already_published(caption: str, container: str | None = None) -> dict | None:
+    """Instagram sometimes returns an error from media_publish even though the post went live.
+    Returns the live post if this caption (or this container) is already on the account."""
+    published = False
+    if container:
+        try:
+            published = graph("GET", container, fields="status_code").get("status_code") == "PUBLISHED"
+            if published:
+                log(f"Container {container} is PUBLISHED despite the error")
+        except Exception as e:
+            log(f"Container check failed: {e}")
+    try:
+        key = _cap_key(caption)
+        for attempt in range(3 if published else 1):
+            live = next((m for m in recent_media(days=2, cap=50) if _cap_key(m.get("caption")) == key), None)
+            if live or not published:
+                return live
+            time.sleep(10)
+        return {"id": container, "permalink": "", "timestamp": now_utc().isoformat()}
+    except Exception as e:
+        log(f"Recent-media check failed: {e}")
+        raise RuntimeError(f"Could not check whether the post went live ({e}); not retrying, to avoid a duplicate")
+
+
+def publish(image_urls: list[str], caption: str, d: dict | None = None) -> str:
+    """One image -> single post; 2-10 images -> carousel. Returns the permalink.
+    Never publishes the same caption twice: if media_publish fails, it checks whether the post went live."""
     ig = os.environ["IG_USER_ID"]
     if len(image_urls) == 1:
         container = graph("POST", f"{ig}/media", image_url=image_urls[0], caption=caption)["id"]
@@ -567,7 +619,17 @@ def publish(image_urls: list[str], caption: str) -> str:
         container = graph("POST", f"{ig}/media", media_type="CAROUSEL",
                           children=",".join(children), caption=caption)["id"]
     wait_ready(container)
-    media_id = graph("POST", f"{ig}/media_publish", creation_id=container)["id"]
+    if d is not None:
+        d["container_id"] = container
+    try:
+        media_id = graph("POST", f"{ig}/media_publish", creation_id=container)["id"]
+    except Exception:
+        time.sleep(8)  # give Instagram a moment to show the post if it did go out
+        live = already_published(caption, container)
+        if live:
+            log(f"media_publish errored but the post is live: {live.get('permalink')}")
+            return live.get("permalink") or live["id"]
+        raise
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
 
 
@@ -866,6 +928,20 @@ def publish_one(d: dict) -> int:
     kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
     if d.get("as_reel"):
         kind = f"Reel, {len(k)} stor{'ies' if len(k) > 1 else 'y'}"
+    if (d.get("attempts") or d.get("container_id")) and not d.get("as_reel"):
+        try:
+            live = already_published(build_caption(d))
+        except Exception as e:
+            d["status"], d["error"] = "failed", str(e)
+            close_buttons(d, "⚠️ Not retried")
+            notify(f"⚠️ Didn't retry \"{d['headline']}\": {e}")
+            return 0
+        if live:  # an earlier "failed" attempt actually went out: never post it again
+            d["status"], d["posted_at"], d["permalink"] = "posted", live["timestamp"], live.get("permalink", "")
+            d.pop("retry_at", None)
+            close_buttons(d, "✅ Posted")
+            log(f"Already live, not reposting: {d['permalink']}")
+            return 0
     notify(f"⏳ {'Auto-posting' if d.get('auto_posted') else 'Posting'} to Instagram now: \"{d['headline']}\" ({kind})…")
     close_buttons(d, "⏳ Posting…")
     try:
@@ -881,7 +957,7 @@ def publish_one(d: dict) -> int:
         if len(k) > 1:
             stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
             images.insert(0, cover_for(d, k, f"{stem}-cover-final.jpg"))
-        permalink = publish([host_image(p) for p in images], build_caption(d))
+        permalink = publish([host_image(p) for p in images], build_caption(d), d)
     except RateLimited as e:
         d["attempts"] = d.get("attempts", 0) + 1
         if d["attempts"] < 4:  # try again later instead of losing the post or failing the run
@@ -909,6 +985,51 @@ def publish_one(d: dict) -> int:
     notify(f"✅ Posted: {d['headline']}\n{permalink}")
     log(f"Published: {permalink}")
     return 0
+
+
+DEDUPE_REQUEST = ROOT / "dedupe.request"
+
+
+def dedupe(state: dict) -> None:
+    """Deletes posts whose caption repeats an earlier post from the last 5 days (keeps the first),
+    and marks drafts that really did go out as posted."""
+    media = sorted(recent_media(days=5), key=lambda m: m["timestamp"])
+    first, extra = {}, []
+    for m in media:
+        k = _cap_key(m.get("caption"))
+        if not k:
+            continue
+        if k in first:
+            extra.append(m)
+        else:
+            first[k] = m
+    deleted, failed = [], []
+    for m in extra[:40]:
+        try:
+            graph("DELETE", m["id"])
+            deleted.append(m)
+            log(f"Deleted duplicate {m.get('permalink')} ({m['timestamp']})")
+        except Exception as e:
+            failed.append((m, str(e)))
+            log(f"Could not delete {m.get('permalink')}: {e}")
+    fixed = 0
+    for d in state["drafts"]:
+        if d["status"] in ("failed", "approved") and kept(d):
+            live = first.get(_cap_key(build_caption(d)))
+            if live:
+                d["status"], d["posted_at"], d["permalink"] = "posted", live["timestamp"], live.get("permalink", "")
+                d.pop("retry_at", None)
+                fixed += 1
+    msg = (f"🧹 Duplicate cleanup: checked {len(media)} posts from the last 5 days, "
+           f"found {len(extra)} duplicate{'s' if len(extra) != 1 else ''}, deleted {len(deleted)}.")
+    if fixed:
+        msg += f"\nFixed {fixed} draft record{'s' if fixed != 1 else ''}: Instagram reported an error, but the post went out."
+    if failed:
+        msg += ("\n\nCouldn't delete these, please delete them in the Instagram app:\n"
+                + "\n".join(f"• {m.get('permalink')}" for m, _ in failed[:20])
+                + f"\nReason: {failed[0][1][:200]}")
+    notify(msg)
+    log(msg)
 
 
 def reel_selftest(state: dict) -> None:
@@ -946,6 +1067,16 @@ def run_check(state: dict) -> int:
     Also makes the hourly draft when one is due, so a single 10-minute timer drives everything."""
     deadline = time.monotonic() + int(os.environ.get("LISTEN_SECONDS", "0"))
     rc, first = 0, True
+    token = DEDUPE_REQUEST.read_text(encoding="utf-8").strip() if DEDUPE_REQUEST.exists() else ""
+    if not DRY_RUN and os.environ.get("IG_ACCESS_TOKEN") and token and state.get("dedupe_done") != token:
+        state["dedupe_done"] = token  # once per request, even if it fails part-way
+        save_state(state)
+        try:
+            dedupe(state)
+        except Exception as e:
+            log(f"Dedupe failed: {e}")
+            notify(f"⚠️ Duplicate cleanup failed: {str(e)[:300]}")
+        save_state(state)
     while True:
         remaining = int(deadline - time.monotonic())
         # past the deadline we only linger for a due auto-post: keep long-polling Telegram, never spin
