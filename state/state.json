@@ -2146,21 +2146,99 @@
       "tg_message_id": 379,
       "decided_at": "2026-12-28T03:15:37.326625+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "d844906ebb48",
+      "status": "failed",
+      "created_at": "2026-12-28T04:34:39.415396+00:00",
+      "slides": [
+        {
+          "id": "9d8b40489133fe48",
+          "title": "Yes Bank Set For Takeover? Japanese Giant Eyes 60% Stake In $8.1 Billion Deal",
+          "category": "business",
+          "source": "NDTV",
+          "link": "https://www.ndtv.com/business-news/yes-bank-set-for-takeover-japanese-giant-eyes-60-stake-in-8-1-billion-deal-12519677#publisher=newsstand",
+          "headline": "Japan's SMFG eyes 60% stake in Yes Bank in $8.1 billion deal: report",
+          "summary": "Japanese financial giant SMFG is expected to build its stake in Yes Bank to around 60%, according to an NDTV report. The deal is reported at $8.1 billion.",
+          "blurb": "Yes Bank could be headed for Japanese control, with SMFG reportedly eyeing a 60% stake. One to watch if you bank or invest there.",
+          "card": "cards/20261228-1004-d844906ebb48-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "f628bd2427ac6fc2",
+          "title": "Mata Vaishno Devi pilgrimage resumes after remaining suspended for 3 days due to inclement weather",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/mata-vaishno-devi-pilgrimage-resumes-after-remaining-suspended-for-3-days-due-to-inclement-weather/article71863921.ece",
+          "headline": "Vaishno Devi yatra resumes after three-day weather suspension",
+          "summary": "The pilgrimage has restarted after being suspended for three days due to inclement weather. Thousands of pilgrims had been stranded at the base camp in Katra.",
+          "blurb": "Good news for pilgrims: the Vaishno Devi yatra is back on after a three-day halt, a big relief for thousands waiting in Katra.",
+          "card": "cards/20261228-1004-d844906ebb48-2.jpg",
+          "photo_card": "cards/20261228-1004-d844906ebb48-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "4a53c6988382f0bc",
+          "title": "Xiaomi India’s Sudhin Mathur Expects Smartphone Prices to Rise Further in 2027, Confirms More Mijia Products Are Coming",
+          "category": "tech",
+          "source": "Gadgets 360",
+          "link": "https://www.gadgets360.com/mobiles/features/xiaomi-india-smartphone-prices-2027-mijia-expansion-sudhin-mathur-interview-12518352",
+          "headline": "Xiaomi India COO expects smartphone prices to rise further in 2027",
+          "summary": "Sudhin Mathur, COO of Xiaomi India, told Gadgets 360 he expects phone prices to climb further next year. He also confirmed more Mijia smart home products are coming.",
+          "blurb": "Planning a phone upgrade? Xiaomi India's COO expects prices to go up further in 2027.",
+          "card": "cards/20261228-1004-d844906ebb48-3.jpg",
+          "photo_card": "cards/20261228-1004-d844906ebb48-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "db952a5bb743e2c8",
+          "title": "Tilak Varma Shatters Record, Becomes Youngest Indian To Achieve This Feat",
+          "category": "sports",
+          "source": "NDTV Trending",
+          "link": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/tilak-varma-shatters-record-becomes-youngest-indian-to-achieve-this-feat-12518796",
+          "headline": "Tilak Varma becomes youngest Indian to reach 2,000 T20I runs",
+          "summary": "Tilak Varma crossed the 2,000-run mark in T20 internationals at 24 years and 49 days. He is the fourth-youngest batter overall to reach the milestone.",
+          "blurb": "And Tilak Varma has a new record: the youngest Indian to 2,000 T20I runs, at just 24 👏",
+          "card": "cards/20261228-1004-d844906ebb48-4.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Yes Bank, Vaishno Devi & phone prices",
+      "hook": "Your bank, your next phone and a new cricket record: catch up quickly 👇",
+      "question": "Would costlier phones make you delay your next upgrade?",
+      "hashtags": [
+        "#YesBank",
+        "#VaishnoDevi",
+        "#Xiaomi",
+        "#Smartphones",
+        "#TilakVarma",
+        "#TeamIndia",
+        "#IndiaNews",
+        "#BusinessNews"
+      ],
+      "headline": "Yes Bank, Vaishno Devi & phone prices",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T05:04:39.415396+00:00",
+      "tg_message_id": 390,
+      "decided_at": "2026-12-28T04:40:39.842661+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461427,
+  "tg_offset": 274461428,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T03:01:36.274064+00:00",
+  "last_auto_draft_at": "2026-12-28T04:34:10.795358+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 19
+  "auto_format_index": 20
 }
