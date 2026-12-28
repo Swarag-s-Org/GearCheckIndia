@@ -2643,29 +2643,69 @@
       "container_id": "18188532733442229",
       "posted_at": "2026-12-28T13:57:16.960938+00:00",
       "permalink": "https://www.instagram.com/p/DhfqUQGD7fH/"
+    },
+    {
+      "id": "ce6af57efd28",
+      "status": "posted",
+      "created_at": "2026-12-28T14:51:30.516729+00:00",
+      "slides": [
+        {
+          "id": "e62f2f0275c8e2ab",
+          "title": "Bengaluru engineer builds app that bills government ₹200 for every pothole hit by bike: How does it work?",
+          "category": "viral",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/bangalore-engineer-builds-app-that-bills-government-200-for-every-pothole-hit-by-his-bike-how-does-it-work-11798466583596.html",
+          "headline": "Bengaluru engineer's app bills the government ₹200 for every pothole a bike hits",
+          "summary": "Pankaj Tanwar has built an app that raises a ₹200 bill to the government for each pothole hit by a bike. He believes taxpayers deserve better roads and should seek accountability.",
+          "blurb": "Hit a pothole? Send the government a bill! Bengaluru engineer Pankaj Tanwar has built an app that does just that, at ₹200 per pothole hit on a bike. His point is simple: if we pay taxes, we deserve better roads and can ask for accountability.",
+          "card": "cards/20261228-2021-ce6af57efd28-1.jpg",
+          "photo_card": "cards/20261228-2021-ce6af57efd28-1-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "A ₹200 bill for every pothole",
+      "hook": "What if every pothole came with a bill? 🛵",
+      "question": "How much would your daily route bill the government?",
+      "hashtags": [
+        "#Bengaluru",
+        "#Potholes",
+        "#IndianRoads",
+        "#BikersOfIndia",
+        "#ViralNews",
+        "#Taxpayers",
+        "#GearCheckIndia"
+      ],
+      "headline": "Bengaluru engineer's app bills the government ₹200 for every pothole a bike hits",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T14:56:30.516729+00:00",
+      "tg_message_id": 476,
+      "decided_at": "2026-12-28T14:51:44.582084+00:00",
+      "container_id": "18188541613442229",
+      "posted_at": "2026-12-28T14:52:10.378256+00:00",
+      "permalink": "https://www.instagram.com/p/DhfwmcfnShk/"
     }
   ],
-  "tg_offset": 274461435,
+  "tg_offset": 274461436,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T13:51:14.857287+00:00",
+  "last_auto_draft_at": "2026-12-28T14:51:03.165609+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 29,
+  "auto_format_index": 30,
   "ig_usage": {
-    "at": "2026-12-28T13:58:14.450535+00:00",
+    "at": "2026-12-28T14:58:22.530250+00:00",
     "calls": 5,
     "usage": {
-      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":2,\"estimated_time_to_regain_access\":0}]}",
+      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
