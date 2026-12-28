@@ -1028,6 +1028,10 @@ def dedupe(state: dict) -> None:
         msg += ("\n\nCouldn't delete these, please delete them in the Instagram app:\n"
                 + "\n".join(f"• {m.get('permalink')}" for m, _ in failed[:20])
                 + f"\nReason: {failed[0][1][:200]}")
+    state["dedupe_result"] = {"at": now_utc().isoformat(), "checked": len(media), "duplicates": len(extra),
+                              "deleted": [m.get("permalink") for m in deleted],
+                              "not_deleted": [m.get("permalink") for m, _ in failed],
+                              "reason": failed[0][1][:200] if failed else None}
     notify(msg)
     log(msg)
 
