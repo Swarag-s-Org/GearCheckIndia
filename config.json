@@ -7,8 +7,8 @@
     0,
     7
   ],
-  "max_posts_per_day": 10,
-  "max_drafts_per_day": 20,
+  "max_posts_per_day": 17,
+  "max_drafts_per_day": 22,
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
   "lookback_hours": 12,
@@ -207,7 +207,7 @@
   "autopilot": {
     "enabled": true,
     "veto_minutes": 30,
-    "every_hours": 1.5,
+    "every_hours": 1,
     "use_photos": true,
     "formats": [
       "carousel"

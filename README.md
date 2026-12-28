@@ -3,7 +3,7 @@
 Finds news, drafts original news cards, and sends each draft to you on Telegram.
 **Nothing posts to Instagram until you tap ✅ Approve.**
 
-**Autopilot (on by default, `autopilot` in config.json):** a draft is made every 1.5 hours
+**Autopilot (on by default, `autopilot` in config.json):** a draft is made every hour
 (7 AM–midnight IST) and posts itself 30 minutes later unless you tap ❌ Reject on Telegram. It uses the
 source photo where one exists (card otherwise) and posts as a carousel (single picture post for one story). Reels are off (`"reels": false`). You can still change
 photo/card/drop or tap a Post button to post at once. Set `"enabled": false` to go back to
@@ -41,10 +41,10 @@ Limits (edit `config.json`):
 |---|---|---|
 | `quiet_hours` | [0, 7] | no new drafts between midnight and 7 AM IST (taps and `/draft` still work) |
 | `max_stories_per_post` | 1 | stories per post (1 = one article per post; 2-4 = carousel roundups) |
-| `max_drafts_per_day` | 20 | drafts sent to you per day (17 hourly slots plus room for `/draft`) |
+| `max_drafts_per_day` | 22 | drafts sent to you per day (17 hourly slots plus room for `/draft`) |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
-| `max_posts_per_day` | 10 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
+| `max_posts_per_day` | 17 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
 
 ## One-time setup
 
