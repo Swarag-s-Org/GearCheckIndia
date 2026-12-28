@@ -2227,7 +2227,7 @@
     },
     {
       "id": "a997dd94b68f",
-      "status": "pending",
+      "status": "failed",
       "created_at": "2026-12-28T06:02:06.702836+00:00",
       "slides": [
         {
@@ -2297,12 +2297,14 @@
         "#GearCheckIndia"
       ],
       "headline": "King's ₹300 cr, new EVs & a sea rescue",
-      "as_reel": true,
+      "as_reel": false,
       "auto_post_at": "2026-12-28T06:32:06.702836+00:00",
-      "tg_message_id": 402
+      "tg_message_id": 402,
+      "decided_at": "2026-12-28T06:11:03.902109+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461428,
+  "tg_offset": 274461429,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
