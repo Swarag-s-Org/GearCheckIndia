@@ -2604,6 +2604,45 @@
       "container_id": "18188516797442229",
       "posted_at": "2026-12-28T12:47:32.398826+00:00",
       "permalink": "https://www.instagram.com/p/DhfiV5cDJCT/"
+    },
+    {
+      "id": "71e3861e3909",
+      "status": "posted",
+      "created_at": "2026-12-28T13:51:41.915614+00:00",
+      "slides": [
+        {
+          "id": "f3e9d65b7d4b3f9b",
+          "title": "Yogi Adityanath’s big Ayushman Bharat push: ₹5 lakh cover for all UP residents, family-size cap to end; check details",
+          "category": "business",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/yogi-adityanath-s-big-ayushman-bharat-push-5-lakh-cover-for-all-up-residents-family-size-cap-to-end-check-details-11798463276858.html",
+          "headline": "Yogi Adityanath promises ₹5 lakh Ayushman Bharat health cover for all UP residents",
+          "summary": "The UP CM has promised ₹5 lakh annual cover for every state resident and proposed scrapping the family-size cap. Revised eligibility criteria and enrolment guidelines are yet to be announced.",
+          "blurb": "UP CM Yogi Adityanath has promised ₹5 lakh a year of Ayushman Bharat health cover for every resident of the state, and proposed ending the family-size cap. That could matter a lot for families facing hospital bills, but hold on: the eligibility rules and how to enrol haven't been announced yet.",
+          "card": "cards/20261228-1921-71e3861e3909-1.jpg",
+          "photo_card": "cards/20261228-1921-71e3861e3909-1-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "₹5 lakh health cover promise in UP",
+      "hook": "A big health cover promise for Uttar Pradesh 🏥",
+      "question": "Does your family have health insurance right now, and is ₹5 lakh a year enough?",
+      "hashtags": [
+        "#AyushmanBharat",
+        "#UttarPradesh",
+        "#YogiAdityanath",
+        "#HealthInsurance",
+        "#Healthcare",
+        "#IndiaNews"
+      ],
+      "headline": "Yogi Adityanath promises ₹5 lakh Ayushman Bharat health cover for all UP residents",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T13:56:41.915614+00:00",
+      "tg_message_id": 471,
+      "auto_posted": true,
+      "container_id": "18188532733442229",
+      "posted_at": "2026-12-28T13:57:16.960938+00:00",
+      "permalink": "https://www.instagram.com/p/DhfqUQGD7fH/"
     }
   ],
   "tg_offset": 274461435,
@@ -2613,20 +2652,20 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T12:01:40.765097+00:00",
+  "last_auto_draft_at": "2026-12-28T13:51:14.857287+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 28,
+  "auto_format_index": 29,
   "ig_usage": {
-    "at": "2026-12-28T12:48:06.957407+00:00",
+    "at": "2026-12-28T13:58:14.450535+00:00",
     "calls": 5,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
