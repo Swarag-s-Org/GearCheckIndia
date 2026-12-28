@@ -2342,25 +2342,65 @@
       "attempts": 2,
       "retry_at": "2026-12-28T08:28:14.224704+00:00",
       "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+    },
+    {
+      "id": "79270cae2478",
+      "status": "approved",
+      "created_at": "2026-12-28T07:58:15.065903+00:00",
+      "slides": [
+        {
+          "id": "99b59ed87bf7382b",
+          "title": "US Strikes Cuba, Trump Says \"Destroyed Naval Shipyard In Port Of Havana\"",
+          "category": "world",
+          "source": "NDTV Trending",
+          "link": "https://www.ndtv.com/world-news/trump-says-us-launched-strike-against-cuba-hit-havana-military-facility-12520510",
+          "headline": "Trump says US struck Cuba, destroyed naval shipyard at Havana port",
+          "summary": "US President Donald Trump said the strike on Cuba was \"completely successful\" and that all offensive weapons had been eliminated and destroyed.",
+          "blurb": "Big global news: President Donald Trump says the US has struck Cuba and destroyed a naval shipyard in the port of Havana. He called the operation completely successful, saying all offensive weapons had been eliminated. These are his claims, as stated by him.",
+          "card": "cards/20261228-1328-79270cae2478-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Trump says US struck Cuba",
+      "hook": "A major world development to start the week 🌍",
+      "question": "What do you think this could mean for the rest of the world?",
+      "hashtags": [
+        "#Cuba",
+        "#USA",
+        "#Trump",
+        "#Havana",
+        "#WorldNews",
+        "#BreakingNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Trump says US struck Cuba, destroyed naval shipyard at Havana port",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T08:03:15.065903+00:00",
+      "tg_message_id": 413,
+      "auto_posted": true,
+      "attempts": 1,
+      "retry_at": "2026-12-28T08:43:54.474819+00:00",
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
     }
   ],
-  "tg_offset": 274461430,
+  "tg_offset": 274461431,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T07:01:38.859945+00:00",
+  "last_auto_draft_at": "2026-12-28T07:57:53.490159+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 22,
+  "auto_format_index": 23,
   "ig_usage": {
-    "at": "2026-12-28T07:48:15.290023+00:00",
+    "at": "2026-12-28T08:04:53.388691+00:00",
     "calls": 3,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
