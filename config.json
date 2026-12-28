@@ -7,8 +7,8 @@
     0,
     7
   ],
-  "max_posts_per_day": 17,
-  "max_drafts_per_day": 22,
+  "max_posts_per_day": 8,
+  "max_drafts_per_day": 10,
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
   "lookback_hours": 12,
@@ -203,14 +203,24 @@
     }
   ],
   "max_stories_per_post": 1,
-  "reels": false,
+  "reels": true,
   "autopilot": {
     "enabled": true,
     "veto_minutes": 5,
-    "every_hours": 1,
     "use_photos": true,
     "formats": [
-      "carousel"
+      "carousel",
+      "reel"
+    ],
+    "post_times": [
+      "08:00",
+      "11:00",
+      "13:30",
+      "17:30",
+      "19:30",
+      "21:30"
     ]
-  }
+  },
+  "share_to_story": true,
+  "explainer": true
 }

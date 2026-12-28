@@ -218,3 +218,76 @@ def render_card(out_path: Path, *, headline: str, summary: str, category_label: 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, "JPEG", quality=92, optimize=True)
     return out_path
+
+
+def _gradient(img: Image.Image) -> None:
+    draw = ImageDraw.Draw(img)
+    w, h = img.size
+    for y in range(h):
+        t = y / h
+        draw.line([(0, y), (w, y)], fill=tuple(int(BG_TOP[i] + (BG_BOTTOM[i] - BG_TOP[i]) * t) for i in range(3)))
+
+
+def render_text_slide(out_path: Path, *, title: str, body: str, index: int, total: int, category_label: str,
+                      accent: str, source: str, brand: str, last: bool = False) -> Path:
+    """Explainer slide (2nd..nth slide of a one-story carousel): a short heading and 2-3 sentences."""
+    img = Image.new("RGB", (W, H), BG_TOP)
+    _gradient(img)
+    draw = ImageDraw.Draw(img)
+    acc = _hex(accent)
+    content_w = W - 2 * MARGIN
+    draw.rectangle([0, 0, W, 14], fill=acc)
+    draw.text((MARGIN, 110), category_label, font=_font(True, 28), fill=acc, anchor="lm")
+    draw.text((W - MARGIN, 110), f"{index}/{total}", font=_font(True, 30), fill=DIM, anchor="rm")
+
+    y = 230
+    font, lines, lh = _fit(draw, title, True, 76, 48, content_w, 250)
+    for line in lines:
+        draw.text((MARGIN, y), line, font=font, fill=WHITE)
+        y += lh
+    y += 26
+    draw.rectangle([MARGIN, y, MARGIN + 140, y + 10], fill=acc)
+    y += 64
+    footer_top = H - 170
+    room = footer_top - 60 - y - (110 if last else 0)
+    font, lines, lh = _fit(draw, body, False, 50, 30, content_w, room, 1.4)
+    for line in lines:
+        draw.text((MARGIN, y), line, font=font, fill=MUTED)
+        y += lh
+    if last:
+        y = footer_top - 130
+        draw.rounded_rectangle([MARGIN, y, W - MARGIN, y + 92], radius=24, fill=acc)
+        draw.text((W // 2, y + 46), f"Follow {brand} for daily news", font=_font(True, 36), fill=BG_BOTTOM,
+                  anchor="mm")
+    else:
+        draw.text((W - MARGIN, footer_top - 50), "Swipe  →", font=_font(True, 32), fill=DIM, anchor="rm")
+
+    draw.line([(MARGIN, footer_top), (W - MARGIN, footer_top)], fill=(51, 65, 85), width=2)
+    draw.text((MARGIN, footer_top + 60), f"Source: {source}", font=_font(False, 30), fill=DIM, anchor="lm")
+    draw.text((W - MARGIN, footer_top + 60), brand, font=_font(True, 30), fill=WHITE, anchor="rm")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "JPEG", quality=92, optimize=True)
+    return out_path
+
+
+def render_story(out_path: Path, slide: Path, *, brand_name: str, handle: str) -> Path:
+    """9:16 Story image announcing a new post: the post's first slide on a blurred copy of itself."""
+    from PIL import ImageEnhance, ImageFilter
+    SW, SH = 1080, 1920
+    card = Image.open(slide).convert("RGB")
+    bg = ImageEnhance.Brightness(card.resize((SW, SH)).filter(ImageFilter.GaussianBlur(40))).enhance(0.35)
+    cw = 920
+    ch = round(card.height * cw / card.width)
+    top = (SH - ch) // 2 + 20
+    bg.paste(card.resize((cw, ch), Image.LANCZOS), ((SW - cw) // 2, top))
+    d = ImageDraw.Draw(bg)
+    pill = "NEW POST"
+    pf = _font(True, 40)
+    pw = d.textlength(pill, font=pf) + 70
+    d.rounded_rectangle([(SW - pw) / 2, top - 150, (SW + pw) / 2, top - 70], radius=40, fill=WHITE)
+    d.text((SW // 2, top - 110), pill, font=pf, fill=BG_BOTTOM, anchor="mm")
+    d.text((SW // 2, top + ch + 90), "Full story on our profile", font=_font(True, 44), fill=WHITE, anchor="mm")
+    d.text((SW // 2, top + ch + 150), handle, font=_font(False, 38), fill=MUTED, anchor="mm")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    bg.save(out_path, "JPEG", quality=92, optimize=True)
+    return out_path

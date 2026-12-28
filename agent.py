@@ -34,8 +34,8 @@ import feedparser
 import requests
 from PIL import Image
 
-from card import render_card, render_cover, render_photo_card
-from reel import build_reel, pick_music
+from card import render_card, render_cover, render_photo_card, render_story, render_text_slide
+from reel import build_reel, build_story_reel, pick_music
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -161,6 +161,15 @@ def kept(d: dict) -> list[dict]:
     return [s for s in d["slides"] if s["choice"] != "drop"]
 
 
+def post_images_rel(d: dict) -> list[str]:
+    """The picture post's slides (repo-relative), cover excluded: kept stories, plus explainer slides for one story."""
+    k = kept(d)
+    imgs = [s["photo_card"] if s["choice"] == "photo" else s["card"] for s in k]
+    if len(k) == 1 and d.get("use_explainer", True):
+        imgs += [x["card"] for x in d.get("explainer", [])]
+    return imgs
+
+
 def controls(d: dict) -> tuple[str, dict]:
     """Text + buttons of the draft's review message, reflecting the current slide choices."""
     expires = datetime.fromisoformat(d["created_at"]).astimezone(TZ) + timedelta(hours=CONFIG["draft_expiry_hours"])
@@ -169,7 +178,7 @@ def controls(d: dict) -> tuple[str, dict]:
     lines = [f"📝 Draft · {len(d['slides'])} stor{'ies' if multi else 'y'} · expires {expires:%d %b %H:%M}", ""]
     if d.get("auto_post_at") and d["status"] == "pending":
         at = datetime.fromisoformat(d["auto_post_at"]).astimezone(TZ)
-        fmt = "a Reel" if d.get("as_reel") else ("a carousel" if len(k) > 1 else "a picture post")
+        fmt = "a Reel" if d.get("as_reel") else ("a carousel" if len(post_images_rel(d)) > 1 else "a picture post")
         lines = [f"🤖 Auto-posts at {at:%H:%M} as {fmt} unless you tap ❌ Reject.",
                  "Change photo/card/drop below, or tap a Post button to post now.", ""] + lines
     if multi:
@@ -191,7 +200,13 @@ def controls(d: dict) -> tuple[str, dict]:
             row.append({"text": f"{tag} 🚫 Drop{' ✓' if s['choice'] == 'drop' else ''}".strip(),
                         "callback_data": f"s:{d['id']}:{n}:x"})
         rows.append(row)
-    post_label = f"✅ Post carousel ({len(k) + 1} slides)" if len(k) > 1 else "✅ Post"
+    if d.get("explainer") and len(k) == 1:
+        on = d.get("use_explainer", True)
+        rows.append([{"text": f"📚 Explainer slides ({len(d['explainer'])}) {'✓ on' if on else '– off'}",
+                      "callback_data": f"e:{d['id']}"}])
+    n_slides = len(post_images_rel(d))
+    post_label = (f"✅ Post carousel ({len(k) + 1} slides)" if len(k) > 1
+                  else (f"✅ Post ({n_slides} slides)" if n_slides > 1 else "✅ Post"))
     post_row = [{"text": post_label, "callback_data": f"a:{d['id']}"}]
     if REELS:
         post_row.append({"text": "🎬 Post as Reel", "callback_data": f"v:{d['id']}"})
@@ -254,7 +269,8 @@ def fetch_source_photo(story: dict) -> Image.Image | None:
     """The article's main photo: og:image / twitter:image from the page, else the feed's media."""
     urls = []
     try:
-        page = requests.get(story["link"], headers=UA, timeout=20).text[:300_000]
+        page = story.get("_page") or requests.get(story["link"], headers=UA, timeout=20).text[:300_000]
+        story["_page"] = page
         for prop in ("og:image", "twitter:image"):
             m = (re.search(rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]+content=["\']([^"\']+)', page, re.I)
                  or re.search(rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}["\']', page, re.I))
@@ -276,6 +292,24 @@ def fetch_source_photo(story: dict) -> Image.Image | None:
         except Exception as e:
             log(f"image fetch failed ({url[:80]}): {e}")
     return None
+
+
+def article_text(story: dict, limit: int = 5000) -> str:
+    """Readable paragraphs of the article page (for explainer slides); falls back to the feed summary."""
+    try:
+        page = story.get("_page") or requests.get(story["link"], headers=UA, timeout=20).text[:300_000]
+        story["_page"] = page
+    except requests.RequestException as e:
+        log(f"article fetch failed: {e}")
+        return story.get("summary", "")
+    page = re.sub(r"(?is)<(script|style|noscript|figure|aside|nav|footer|header)\b.*?</\1>", " ", page)
+    paras = []
+    for m in re.finditer(r"(?is)<p\b[^>]*>(.*?)</p>", page):
+        t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split())
+        if len(t) >= 60 and not re.search(r"(?i)subscribe|sign up|download the app|follow us|also read|cookie", t):
+            paras.append(t)
+    text = "\n".join(dict.fromkeys(paras))[:limit]
+    return text if len(text) > 200 else (story.get("summary", "") + "\n" + text).strip()
 
 
 # ---------------------------------------------------------------- Claude
@@ -344,6 +378,54 @@ SCHEMA = {
 }
 
 
+EXPLAIN_SYSTEM = """You write the extra slides and the Reel script for ONE news story on an Indian Instagram news page.
+The first slide (headline + short summary) already exists; you add what makes people save and share the post.
+
+Accuracy comes first:
+- Use ONLY facts stated in the article text given. Never add numbers, names, dates, quotes, prices or claims that are not there.
+- Attribute claims the way the article does ("police said", "according to the report"). Mark unconfirmed reports as unconfirmed.
+- Neutral tone on politics; no opinions of your own.
+
+slides: 2-4 explainer slides, only as many as the article's facts support (return [] if it has little beyond the headline). Each:
+  * title: max 28 characters, e.g. "What happened", "Why it matters", "The numbers", "What's next", "Who is affected";
+  * body: 2-3 short, plain sentences, max 230 characters. No repetition of the first slide.
+reel_hook: max 55 characters, the first words viewers see in the Reel: a punchy, curiosity-raising line that is still accurate (no false clickbait, no emojis).
+reel_points: 2-3 key facts for the Reel, each max 60 characters, plain words, no emojis."""
+
+EXPLAIN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "slides": {"type": "array", "items": {"type": "object", "properties": {
+            "title": {"type": "string"}, "body": {"type": "string"}},
+            "required": ["title", "body"], "additionalProperties": False}},
+        "reel_hook": {"type": "string"},
+        "reel_points": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["slides", "reel_hook", "reel_points"],
+    "additionalProperties": False,
+}
+
+
+def explain_story(story: dict, pick: dict) -> dict | None:
+    """Explainer slides + Reel script for the chosen story, from the full article text."""
+    if NO_AI:
+        return {"slides": [{"title": "What happened", "body": pick["summary"][:230]},
+                           {"title": "Why it matters", "body": pick.get("blurb", "")[:230] or pick["summary"][:230]}],
+                "reel_hook": pick["headline"][:55], "reel_points": [pick["summary"][:60]]}
+    text = article_text(story)
+    user = (f"Headline on the first slide: {pick['headline']}\nFirst-slide summary: {pick['summary']}\n"
+            f"Source: {story['source']}\n\nArticle text:\n{text}")
+    out = ask_claude_api(user, EXPLAIN_SCHEMA, EXPLAIN_SYSTEM) if os.environ.get("ANTHROPIC_API_KEY") \
+        else ask_claude_code(user, EXPLAIN_SCHEMA, EXPLAIN_SYSTEM)
+    if not out:
+        return None
+    slides = [{"title": x["title"].strip()[:40], "body": x["body"].strip()[:300]}
+              for x in out.get("slides", []) if x.get("title", "").strip() and x.get("body", "").strip()][:4]
+    points = [p.strip()[:80] for p in out.get("reel_points", []) if p.strip()][:3]
+    return {"slides": slides, "reel_hook": (out.get("reel_hook") or pick["headline"]).strip()[:70],
+            "reel_points": points}
+
+
 def choose_stories(candidates: list[dict], state: dict) -> dict | None:
     today = datetime.now(TZ).date()
     counts = {c: 0 for c in CONFIG["categories"]}
@@ -365,7 +447,10 @@ def choose_stories(candidates: list[dict], state: dict) -> dict | None:
                              "headline": c["title"][:90], "summary": c["summary"][:260] or c["title"],
                              "blurb": c["title"]} for i, c in enumerate(picks)]}
 
-    user = (f"Stories drafted today by category: {json.dumps(counts)}\n"
+    perf = perf_summary(state)
+    perf = (f"What has worked on this page lately:\n{perf}\nLearn from this what the audience responds to "
+            f"(topics, angles, formats), but news value and accuracy still come first.\n\n") if perf else ""
+    user = (perf + f"Stories drafted today by category: {json.dumps(counts)}\n"
             f"Recently drafted headlines (avoid duplicates): {json.dumps(recent, ensure_ascii=False)}\n\n"
             f"Candidates:\n{json.dumps(listing, ensure_ascii=False, indent=1)}")
     if os.environ.get("ANTHROPIC_API_KEY"):
@@ -373,10 +458,10 @@ def choose_stories(candidates: list[dict], state: dict) -> dict | None:
     return ask_claude_code(user)
 
 
-def ask_claude_code(user: str) -> dict | None:
+def ask_claude_code(user: str, schema: dict | None = None, system: str | None = None) -> dict | None:
     """Uses your Claude subscription via the Claude Code CLI (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`)."""
     cmd = [os.environ.get("CLAUDE_BIN", "claude"), "-p", "--output-format", "json",
-           "--json-schema", json.dumps(SCHEMA), "--system-prompt", SYSTEM,
+           "--json-schema", json.dumps(schema or SCHEMA), "--system-prompt", system or SYSTEM,
            "--tools", "", "--max-turns", "3"]
     if os.environ.get("CLAUDE_MODEL"):
         cmd += ["--model", os.environ["CLAUDE_MODEL"]]
@@ -397,16 +482,16 @@ def ask_claude_code(user: str) -> dict | None:
     return None
 
 
-def ask_claude_api(user: str) -> dict | None:
+def ask_claude_api(user: str, schema: dict | None = None, system: str | None = None) -> dict | None:
     """Alternative: Anthropic API key (ANTHROPIC_API_KEY), billed per use."""
     import anthropic
     client = anthropic.Anthropic()
     kwargs = dict(
         model=MODEL,
         max_tokens=16000,
-        system=SYSTEM,
+        system=system or SYSTEM,
         messages=[{"role": "user", "content": user}],
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema or SCHEMA}},
     )
     # Server-side refusal fallback: supported on these models; Haiku has none.
     if MODEL.startswith(("claude-opus-5", "claude-fable", "claude-sonnet-5-5")):
@@ -649,15 +734,36 @@ def upload_reel(video: Path, caption: str) -> str:
     return container
 
 
-def publish_reel(video: Path, caption: str) -> str:
+def publish_reel(video: Path, caption: str, d: dict | None = None) -> str:
     container = upload_reel(video, caption)
-    media_id = graph("POST", f"{os.environ['IG_USER_ID']}/media_publish", creation_id=container)["id"]
+    if d is not None:
+        d["container_id"] = container
+    try:
+        media_id = graph("POST", f"{os.environ['IG_USER_ID']}/media_publish", creation_id=container)["id"]
+    except Exception:
+        time.sleep(8)
+        live = already_published(caption, container)
+        if live:
+            log(f"Reel publish errored but it is live: {live.get('permalink')}")
+            return live.get("permalink") or live["id"]
+        raise
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
 
 
 def reel_for(d: dict, name: str) -> Path:
-    """Reel of the draft as it stands: cover (2+ stories) + each kept story in its chosen version."""
+    """Reel of the draft as it stands. One story with a Reel script: animated hook + key points over the
+    article photo (or brand background if you chose the card). Otherwise the older slide-show Reel."""
     k = kept(d)
+    if d.get("reel") and len(k) == 1:
+        s = k[0]
+        photo = None
+        if s["choice"] == "photo" and s.get("photo_src") and (ROOT / s["photo_src"]).exists():
+            photo = Image.open(ROOT / s["photo_src"])
+        cat = CONFIG["categories"].get(s["category"], {"label": s["category"].upper(), "color": "#38bdf8"})
+        return build_story_reel(REELS_DIR / name, photo=photo, hook=d["reel"]["hook"], headline=s["headline"],
+                                points=d["reel"]["points"], category_label=cat["label"], accent=cat["color"],
+                                source=s["source"], brand_name=CONFIG["brand_name"], handle=CONFIG["brand_handle"],
+                                music=pick_music(MUSIC_DIR))
     images = [ROOT / (s["photo_card"] if s["choice"] == "photo" else s["card"]) for s in k]
     if len(k) > 1:
         stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
@@ -735,7 +841,7 @@ def _run_draft(state: dict, manual: bool) -> int:
     created = now_utc()
     stem = f"{created.astimezone(TZ):%Y%m%d-%H%M}"
     did = hashlib.sha1("".join(candidates[s["candidate_index"]]["id"] for s in choice["stories"]).encode()).hexdigest()[:12]
-    slides = []
+    slides, photos = [], []
     for n, s in enumerate(choice["stories"], 1):
         story = candidates[s["candidate_index"]]
         cat = CONFIG["categories"][s["category"]]
@@ -744,6 +850,7 @@ def _run_draft(state: dict, manual: bool) -> int:
                            category_label=cat["label"], accent=cat["color"], source=story["source"],
                            date_text=f"{created.astimezone(TZ):%d %b %Y}", brand=CONFIG["brand_handle"])
         photo = fetch_source_photo(story)
+        photos.append(photo)
         photo_card = None
         if photo is not None:
             photo_card = render_photo_card(CARDS_DIR / f"{stem}-{did}-{n}-photo.jpg", photo, headline=s["headline"],
@@ -767,12 +874,41 @@ def _run_draft(state: dict, manual: bool) -> int:
             state["auto_format_index"] = int(state.get("auto_format_index", 0)) + 1
         d["as_reel"] = REELS and fmt == "reel"
         d["auto_post_at"] = (created + timedelta(minutes=int(AUTO.get("veto_minutes", 30)))).isoformat()
+    if len(slides) == 1 and CONFIG.get("explainer", True):  # one story: explainer slides + Reel script, from the article
+        story, pick, s0 = candidates[choice["stories"][0]["candidate_index"]], choice["stories"][0], slides[0]
+        try:
+            ex = explain_story(story, pick)
+        except Exception as e:
+            log(f"Explainer failed: {e}")
+            ex = None
+        if ex:
+            cat = CONFIG["categories"][s0["category"]]
+            total = 1 + len(ex["slides"])
+            d["explainer"] = []
+            for i, x in enumerate(ex["slides"], 2):
+                card = render_text_slide(CARDS_DIR / f"{stem}-{did}-x{i}.jpg", title=x["title"], body=x["body"],
+                                         index=i, total=total, category_label=cat["label"], accent=cat["color"],
+                                         source=s0["source"], brand=CONFIG["brand_handle"], last=i == total)
+                d["explainer"].append({**x, "card": card.relative_to(ROOT).as_posix()})
+            d["use_explainer"] = bool(d["explainer"])
+            d["reel"] = {"hook": ex["reel_hook"], "points": ex["reel_points"]}
+            log(f"Explainer: {len(d['explainer'])} slides; Reel hook: {ex['reel_hook']}")
+        if photos[0] is not None:  # kept for the Reel background (made again at posting time)
+            src = CARDS_DIR / f"{stem}-{did}-1-src.jpg"
+            im = photos[0].convert("RGB")
+            im.thumbnail((1400, 1400))
+            im.save(src, "JPEG", quality=88)
+            s0["photo_src"] = src.relative_to(ROOT).as_posix()
     cover = cover_for(d, slides, f"{stem}-{did}-cover.jpg") if len(slides) > 1 else None
 
     if DRY_RUN:
         log(f"DRY RUN - {len(slides)} stories; cover: {cover}")
         for s in slides:
             log(f"   card {s['card']} | photo {s['photo_card']}")
+        for x in d.get("explainer", []):
+            log(f"   explainer {x['card']}: {x['title']} | {x['body']}")
+        if d.get("reel"):
+            log(f"   reel: {d['reel']}")
         log(f"----- caption (all cards) -----\n{build_caption(d)}\n-------------------")
         return 0
 
@@ -788,6 +924,9 @@ def _run_draft(state: dict, manual: bool) -> int:
             media.append({"type": "photo", "media": f"attach://p{n}", "caption": f"{tag} 🖼 photo".strip()})
         files[f"c{n}"] = (ROOT / s["card"]).open("rb")
         media.append({"type": "photo", "media": f"attach://c{n}", "caption": f"{tag} 🗂 card".strip()})
+    for i, x in enumerate(d.get("explainer", [])):
+        files[f"x{i}"] = (ROOT / x["card"]).open("rb")
+        media.append({"type": "photo", "media": f"attach://x{i}", "caption": f"📚 explainer {i + 2}/{len(d['explainer']) + 1}"})
     try:
         if len(media) == 1:
             tg("sendPhoto", files={"photo": files["c0"]}, chat_id=chat, caption=media[0]["caption"])
@@ -804,7 +943,7 @@ def _run_draft(state: dict, manual: bool) -> int:
         music_note = "" if pick_music(MUSIC_DIR) else " (no music yet: add tracks to music/)"
         with video.open("rb") as f:
             tg("sendVideo", files={"video": f}, chat_id=chat, supports_streaming="true", width=1080, height=1920,
-               caption=f"🎬 Reel preview{music_note}. Posting as a Reel uses your photo/card/drop choices.")
+               caption=f"🎬 Reel preview{music_note}.")
         time.sleep(1)
     except LookupError:
         pass
@@ -840,9 +979,13 @@ def process_taps(state: dict, wait: int = 0) -> bool:
                     state["draft_requested"] = True
                     notify("📝 On it – a fresh draft will arrive in about 2 minutes.")
                 handled = True
+            elif cmd in ("/report", "report"):
+                state["report_requested"] = True
+                notify("📊 Getting the latest numbers – the report follows in a minute.")
+                handled = True
             else:
-                notify("Commands:\n/draft – make a new draft now\n\n"
-                       "Drafts also arrive hourly (7 AM–midnight). Use the buttons under a draft to post or reject it.")
+                notify("Commands:\n/draft – make a new draft now\n/report – performance report now\n\n"
+                       "Drafts arrive at set times through the day and post themselves unless you tap ❌ Reject.")
             continue
         cq = u.get("callback_query")
         if not cq:
@@ -870,6 +1013,12 @@ def process_taps(state: dict, wait: int = 0) -> bool:
                 text, markup = controls(d)
                 tg_quiet("editMessageText", chat_id=owner, message_id=d["tg_message_id"], text=text,
                          disable_web_page_preview=True, reply_markup=markup)
+        elif action == "e":  # explainer slides on/off
+            d["use_explainer"] = not d.get("use_explainer", True)
+            answer("📚 Explainer slides " + ("on" if d["use_explainer"] else "off"))
+            text, markup = controls(d)
+            tg_quiet("editMessageText", chat_id=owner, message_id=d["tg_message_id"], text=text,
+                     disable_web_page_preview=True, reply_markup=markup)
         elif action in ("a", "p", "v"):  # post; "v" = as a Reel; "p" = legacy single-draft "post with photo"
             d["as_reel"] = REELS and action == "v"  # old Reel buttons post pictures once Reels are off
             if action == "p" and d["slides"][0].get("photo_card"):
@@ -925,10 +1074,12 @@ def publish_one(d: dict) -> int:
     k = kept(d)
     if not REELS:
         d["as_reel"] = False  # drafts made while Reels were on now post as pictures
-    kind = f"carousel of {len(k) + 1} slides" if len(k) > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")
+    n_img = len(post_images_rel(d))
+    kind = (f"carousel of {len(k) + 1} slides" if len(k) > 1 else
+            (f"{n_img} slides with explainer" if n_img > 1 else ("photo post" if k[0]["choice"] == "photo" else "card post")))
     if d.get("as_reel"):
         kind = f"Reel, {len(k)} stor{'ies' if len(k) > 1 else 'y'}"
-    if (d.get("attempts") or d.get("container_id")) and not d.get("as_reel"):
+    if d.get("attempts") or d.get("container_id"):
         try:
             live = already_published(build_caption(d))
         except Exception as e:
@@ -947,13 +1098,14 @@ def publish_one(d: dict) -> int:
     try:
         if d.get("as_reel"):
             stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
-            permalink = publish_reel(reel_for(d, f"{stem}-reel.mp4"), build_caption(d))
+            permalink = publish_reel(reel_for(d, f"{stem}-reel.mp4"), build_caption(d), d)
             d["status"], d["posted_at"], d["permalink"] = "posted", now_utc().isoformat(), permalink
             close_buttons(d, "✅ Posted (Reel)")
             notify(f"✅ Posted as a Reel: {d['headline']}\n{permalink}")
             log(f"Published Reel: {permalink}")
+            share_story(d)
             return 0
-        images = [ROOT / (s["photo_card"] if s["choice"] == "photo" else s["card"]) for s in k]
+        images = [ROOT / p for p in post_images_rel(d)]
         if len(k) > 1:
             stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
             images.insert(0, cover_for(d, k, f"{stem}-cover-final.jpg"))
@@ -984,7 +1136,161 @@ def publish_one(d: dict) -> int:
     close_buttons(d, "✅ Posted")
     notify(f"✅ Posted: {d['headline']}\n{permalink}")
     log(f"Published: {permalink}")
+    share_story(d)
     return 0
+
+
+def share_story(d: dict) -> None:
+    """Also puts the new post on your Story (a 9:16 image of its first slide). Never retried: a missing
+    Story is better than a doubled one."""
+    if not CONFIG.get("share_to_story") or DRY_RUN:
+        return
+    try:
+        k = kept(d)
+        first = ROOT / (k[0]["photo_card"] if k[0]["choice"] == "photo" and k[0].get("photo_card") else k[0]["card"])
+        if len(k) > 1:
+            first = ROOT / Path(k[0]["card"]).parent / (Path(k[0]["card"]).stem.rsplit("-", 1)[0] + "-cover-final.jpg")
+        img = render_story(first.with_name(first.stem + "-story.jpg"), first,
+                           brand_name=CONFIG["brand_name"], handle=CONFIG["brand_handle"])
+        ig = os.environ["IG_USER_ID"]
+        container = graph("POST", f"{ig}/media", media_type="STORIES", image_url=host_image(img))["id"]
+        wait_ready(container)
+        try:
+            graph("POST", f"{ig}/media_publish", creation_id=container)
+        except Exception as e:  # Instagram's error-but-posted habit: check before calling it a failure
+            if graph("GET", container, fields="status_code").get("status_code") != "PUBLISHED":
+                raise
+            log(f"Story publish errored but it is live: {e}")
+        d["story_shared"] = True
+        log("Shared to Story")
+    except Exception as e:
+        d["story_error"] = str(e)[:300]
+        log(f"Story share failed (post is fine): {e}")
+
+
+# ---------------------------------------------------------------- performance (insights + reports)
+INSIGHT_SETS = ["reach,likes,comments,saved,shares,views,total_interactions", "reach,likes,comments,saved,shares"]
+
+
+def media_metrics(media_id: str) -> dict:
+    """Reach, likes, comments, saves, shares (needs instagram_manage_insights); else likes + comments only."""
+    last = None
+    for metrics in INSIGHT_SETS:
+        try:
+            r = graph("GET", f"{media_id}/insights", metric=metrics)
+            out = {}
+            for x in r.get("data", []):
+                v = x.get("total_value", {}).get("value") if "total_value" in x else (x.get("values") or [{}])[0].get("value")
+                out[x["name"]] = int(v or 0)
+            return out
+        except RateLimited:
+            raise
+        except RuntimeError as e:
+            last = e
+            if "error 10/" in str(e) or "error 200/" in str(e) or "error 190/" in str(e):
+                break  # no permission: other metric sets won't help
+    b = graph("GET", media_id, fields="like_count,comments_count")
+    log(f"Insights unavailable ({last}); using likes/comments")
+    return {"likes": int(b.get("like_count", 0)), "comments": int(b.get("comments_count", 0)), "basic": 1}
+
+
+def collect_insights(state: dict, force: bool = False) -> bool:
+    """Once a day (first run after 6 AM): numbers for every post of the last 8 days, plus the follower count."""
+    now = datetime.now(TZ)
+    if not force and (now.hour < 6 or state.get("insights_date") == now.date().isoformat()):
+        return False
+    state["insights_date"] = now.date().isoformat()
+    by_link = {m.get("permalink"): m for m in recent_media(days=8, cap=100)}
+    n = 0
+    for d in state["drafts"]:
+        m = by_link.get(d.get("permalink")) if d["status"] == "posted" else None
+        if m:
+            d["media_id"] = m["id"]
+            d["metrics"] = {**media_metrics(m["id"]), "at": now_utc().isoformat()}
+            n += 1
+    try:
+        f = graph("GET", os.environ["IG_USER_ID"], fields="followers_count")
+        hist = [x for x in state.get("followers", []) if x["date"] != now.date().isoformat()]
+        state["followers"] = (hist + [{"date": now.date().isoformat(), "count": int(f["followers_count"])}])[-120:]
+    except Exception as e:
+        log(f"Follower count failed: {e}")
+    log(f"Insights updated for {n} posts")
+    return True
+
+
+def _fmt(d: dict) -> str:
+    return "Reel" if d.get("as_reel") else ("carousel" if len(post_images_rel(d)) > 1 else "single image")
+
+
+def _score(m: dict) -> tuple[str, int]:
+    if "reach" in m:
+        return "reach", m["reach"]
+    return "likes + comments", m.get("likes", 0) + m.get("comments", 0)
+
+
+def _measured(state: dict, days: int) -> list[dict]:
+    since = now_utc() - timedelta(days=days)
+    # a post needs ~a day to collect its numbers
+    return [d for d in state["drafts"] if d["status"] == "posted" and d.get("metrics") and d.get("posted_at")
+            and since <= datetime.fromisoformat(d["posted_at"]) <= now_utc() - timedelta(hours=20)]
+
+
+def _avg_by(rows: list[dict], key) -> list[tuple[str, float, int]]:
+    groups = {}
+    for d in rows:
+        groups.setdefault(key(d), []).append(_score(d["metrics"])[1])
+    return sorted(((k, sum(v) / len(v), len(v)) for k, v in groups.items()), key=lambda x: -x[1])
+
+
+def perf_summary(state: dict, days: int = 14) -> str:
+    """What has worked lately, for Claude's topic choice. Empty until there are enough measured posts."""
+    rows = _measured(state, days)
+    if len(rows) < 5:
+        return ""
+    metric = _score(rows[0]["metrics"])[0]
+    cat = lambda d: kept(d)[0]["category"] if kept(d) else "?"
+    by_cat = ", ".join(f"{k} {v:.0f} ({n} posts)" for k, v, n in _avg_by(rows, cat))
+    by_fmt = ", ".join(f"{k} {v:.0f}" for k, v, n in _avg_by(rows, _fmt))
+    ranked = sorted(rows, key=lambda d: -_score(d["metrics"])[1])
+    top = "; ".join(f'"{d["headline"]}" ({_score(d["metrics"])[1]})' for d in ranked[:5])
+    low = "; ".join(f'"{d["headline"]}" ({_score(d["metrics"])[1]})' for d in ranked[-3:])
+    return (f"Average {metric} per post by category: {by_cat}.\nBy format: {by_fmt}.\n"
+            f"Best posts: {top}.\nWeakest posts: {low}.")
+
+
+def weekly_report(state: dict) -> str:
+    rows = _measured(state, 7)
+    now = datetime.now(TZ)
+    head = f"📊 Weekly report · {(now - timedelta(days=7)):%d %b} – {now:%d %b}"
+    fol = state.get("followers", [])
+    lines = [head, ""]
+    if fol:
+        week_ago = [x for x in fol if x["date"] <= (now - timedelta(days=7)).date().isoformat()]
+        base = week_ago[-1] if week_ago else fol[0]
+        diff = fol[-1]["count"] - base["count"]
+        lines.append(f"👥 Followers: {fol[-1]['count']:,} ({'+' if diff >= 0 else ''}{diff} since {base['date'][5:]})")
+    if not rows:
+        return "\n".join(lines + ["No measured posts yet – numbers are collected each morning."])
+    metric, _ = _score(rows[0]["metrics"])
+    total = sum(_score(d["metrics"])[1] for d in rows)
+    saves = sum(d["metrics"].get("saved", 0) for d in rows)
+    shares = sum(d["metrics"].get("shares", 0) for d in rows)
+    lines.append(f"📮 {len(rows)} posts · {metric}: {total:,} total, {total / len(rows):,.0f} per post")
+    if "saved" in rows[0]["metrics"]:
+        lines.append(f"🔖 {saves} saves · 🔁 {shares} shares")
+    lines += ["", "By format:"] + [f"  {k}: {v:,.0f} avg ({n})" for k, v, n in _avg_by(rows, _fmt)]
+    cat = lambda d: CONFIG["categories"].get(kept(d)[0]["category"], {}).get("label", "?") if kept(d) else "?"
+    lines += ["", "By topic:"] + [f"  {k}: {v:,.0f} avg ({n})" for k, v, n in _avg_by(rows, cat)[:6]]
+    slot = lambda d: f"{datetime.fromisoformat(d['posted_at']).astimezone(TZ):%H}:00"
+    lines += ["", "By posting hour:"] + [f"  {k}: {v:,.0f} avg ({n})" for k, v, n in _avg_by(rows, slot)[:6]]
+    ranked = sorted(rows, key=lambda d: -_score(d["metrics"])[1])
+    lines += ["", "🏆 Best:"] + [f"  {_score(d['metrics'])[1]:,} · {d['headline'][:70]}\n  {d['permalink']}" for d in ranked[:3]]
+    lines += ["", "📉 Weakest:"] + [f"  {_score(d['metrics'])[1]:,} · {d['headline'][:70]}" for d in ranked[-2:]]
+    if rows[0]["metrics"].get("basic"):
+        lines += ["", "ℹ️ Reach, saves and shares need the instagram_manage_insights permission on your Instagram "
+                      "token; until then this report uses likes + comments."]
+    lines += ["", "Claude now uses these numbers when picking stories."]
+    return "\n".join(lines)[:4000]
 
 
 DEDUPE_REQUEST = ROOT / "dedupe.request"
@@ -1057,7 +1363,17 @@ def reel_selftest(state: dict) -> None:
 
 
 def hourly_draft_due(state: dict) -> bool:
-    """Due when it isn't quiet hours and no draft (or hourly attempt) happened in the last 55 minutes."""
+    """With autopilot post_times: due once per slot, from the slot time until 50 minutes after it.
+    Otherwise: when it isn't quiet hours and no draft (or hourly attempt) happened in the last 55 minutes."""
+    slots = AUTO.get("post_times") if AUTOPILOT else None
+    if slots:
+        now = datetime.now(TZ)
+        due = [now.replace(hour=int(t[:2]), minute=int(t[3:5]), second=0, microsecond=0) for t in slots]
+        due = [t for t in due if t <= now < t + timedelta(minutes=50)]
+        if not due:
+            return False
+        last = state.get("last_auto_draft_at")
+        return not last or datetime.fromisoformat(last) < due[-1]
     if in_quiet_hours():
         return False
     times = [d["created_at"] for d in state["drafts"]] + [state.get("last_auto_draft_at") or ""]
@@ -1087,6 +1403,16 @@ def run_check(state: dict) -> int:
         process_taps(state, wait=0 if first else (min(50, remaining) if remaining > 0 else 20))
         expire_stale(state)
         rc = publish_next(state) or rc
+        if not DRY_RUN and os.environ.get("IG_ACCESS_TOKEN") and (first or state.get("report_requested")):
+            try:
+                asked = bool(state.pop("report_requested", None))
+                if collect_insights(state, force=asked) and (asked or datetime.now(TZ).weekday() == 0):
+                    notify(weekly_report(state))
+                elif asked:
+                    notify(weekly_report(state))
+            except Exception as e:
+                log(f"Insights/report failed: {e}")
+            save_state(state)
         if state.get("draft_requested"):
             save_state(state)
             ensure_claude_cli()

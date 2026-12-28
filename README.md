@@ -126,3 +126,18 @@ The agent now checks the account before reporting a failure or retrying, so it n
 To clean up repeats, put any new text in `dedupe.request` and push. The next run deletes every post whose
 caption repeats an earlier post from the last 5 days, keeps the first one, and reports on Telegram.
 Posts it can't delete are listed there so you can delete them in the Instagram app.
+
+## Growth features
+
+- **Posting times** (`autopilot.post_times`, IST): a draft at 08:00, 11:00, 13:30, 17:30, 19:30 and 21:30, each
+  posting itself 5 minutes later unless you reject it. `/draft` still adds one any time (daily cap `max_posts_per_day`).
+- **Explainer slides** (`explainer`): for a one-story post Claude reads the full article and adds 2-4 slides
+  ("What happened", "Why it matters", ...), only from facts in the article. Toggle per draft with 📚 on Telegram.
+- **Reels** (`reels`): one-story Reels open with the hook on screen in the first second, then the headline and
+  2-3 key points animate in over the article photo (or the brand background if you pick the card), ending on a
+  follow card. Autopilot alternates carousel and Reel (`autopilot.formats`). Add licensed tracks to `music/` for sound.
+- **Stories** (`share_to_story`): every new post is also put on your Story as a 9:16 image. Never retried.
+- **Performance**: each morning the agent reads every recent post's numbers (reach, saves, shares with the
+  `instagram_manage_insights` permission; likes + comments without it) and the follower count. A weekly report
+  arrives on Telegram every Monday morning, or any time with `/report`. Claude sees what performed best when it
+  picks the next stories.
