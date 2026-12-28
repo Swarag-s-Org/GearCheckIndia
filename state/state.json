@@ -2003,21 +2003,86 @@
       "auto_posted": true,
       "posted_at": "2026-12-27T18:42:32.721278+00:00",
       "permalink": "https://www.instagram.com/reel/DhdmJTfBJXg/"
+    },
+    {
+      "id": "8b0c0105be75",
+      "status": "failed",
+      "created_at": "2026-12-28T01:31:47.425434+00:00",
+      "slides": [
+        {
+          "id": "2b1468b0fb23c90a",
+          "title": "SBI, Axis, Bank Of India Among Banks Hit By Cyber Attacks: What's Going On?",
+          "category": "india",
+          "source": "NDTV",
+          "link": "https://www.ndtv.com/business-news/sbi-axis-bank-of-india-among-banks-hit-by-cyber-attacks-whats-going-on-12519432#publisher=newsstand",
+          "headline": "SBI, Axis Bank and Bank of India among banks hit by cyber attacks",
+          "summary": "SBI, Axis Bank and Bank of India are among banks hit by cyber attacks, NDTV reports. Experts have flagged the possible use of AI-assisted tools to speed up reconnaissance and attacks.",
+          "blurb": "SBI, Axis Bank and Bank of India are among banks hit by cyber attacks, according to NDTV. Experts say AI-assisted tools may have been used, so keep an eye on your account alerts.",
+          "card": "cards/20261228-0701-8b0c0105be75-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "6e339f767e99f5b0",
+          "title": "Manoj Jarange ends hunger strike on ninth day after government assurances, warns of Mumbai agitation",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/national/maharashtra/manoj-jarange-ends-hunger-strike-on-ninth-day-after-government-assurances-warns-of-mumbai-agitation/article71862911.ece",
+          "headline": "Manoj Jarange ends hunger strike on ninth day after government assurances",
+          "summary": "The government agreed to start making 58 lakh Kunbi records public from December 28. Jarange has given it three months to keep its promises and warned of an agitation in Mumbai.",
+          "blurb": "Manoj Jarange has ended his hunger strike after nine days, following government assurances. He has given the government three months to deliver and warned of an agitation in Mumbai.",
+          "card": "cards/20261228-0701-8b0c0105be75-2.jpg",
+          "photo_card": "cards/20261228-0701-8b0c0105be75-2-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "9d39e36f16473e86",
+          "title": "Dog missing for 9 months reunited with family on Christmas Eve: 'Best Christmas gift ever!'",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/dog-missing-for-9-months-reunited-with-family-on-christmas-eve-best-christmas-gift-ever-101798391333773.html",
+          "headline": "Dog missing for 9 months reunites with family on Christmas Eve",
+          "summary": "A dog that had been missing for nine months is back with its family. The shelter described an emotional reunion filled with \"happy tears, full-body wiggles, and endless kisses\".",
+          "blurb": "And a happy one: a dog missing for nine months got back to its family on Christmas Eve. The shelter says there were happy tears and endless kisses 🐶",
+          "card": "cards/20261228-0701-8b0c0105be75-3.jpg",
+          "photo_card": "cards/20261228-0701-8b0c0105be75-3-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Bank cyber attacks, Jarange & a reunion",
+      "hook": "Bank with SBI or Axis? You'll want to know this 🔐",
+      "question": "Have you checked your bank alerts and changed your password lately?",
+      "hashtags": [
+        "#CyberAttack",
+        "#SBI",
+        "#AxisBank",
+        "#BankOfIndia",
+        "#ManojJarange",
+        "#IndiaNews",
+        "#DogReunion",
+        "#GearCheckIndia"
+      ],
+      "headline": "Bank cyber attacks, Jarange & a reunion",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T02:01:47.425434+00:00",
+      "tg_message_id": 367,
+      "decided_at": "2026-12-28T01:36:56.753353+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461425,
+  "tg_offset": 274461426,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-27T18:11:00.150031+00:00",
+  "last_auto_draft_at": "2026-12-28T01:31:20.244342+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 17
+  "auto_format_index": 18
 }
