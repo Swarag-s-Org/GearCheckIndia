@@ -35,7 +35,14 @@ import requests
 from PIL import Image
 
 from card import render_card, render_cover, render_photo_card, render_story, render_text_slide
-from reel import build_reel, build_story_reel, pick_music
+from reel import _decrypt, build_reel, build_story_reel, pick_music
+
+
+def _decrypt_ok(track: Path) -> bool:
+    plain = _decrypt(track, os.environ.get("MUSIC_KEY", ""))
+    if plain:
+        plain.unlink(missing_ok=True)
+    return plain is not None
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -1430,6 +1437,10 @@ def run_check(state: dict) -> int:
                 log(f"Hourly draft failed: {e}")
                 notify(f"⚠️ The hourly draft failed: {str(e)[:300]}")
                 rc = 1
+        if REELS and first and not DRY_RUN:  # can this run unlock the music? (MUSIC_KEY secret)
+            enc = list(MUSIC_DIR.glob("*.enc")) if MUSIC_DIR.is_dir() else []
+            ok = sum(1 for t in enc if os.environ.get("MUSIC_KEY") and _decrypt_ok(t))
+            state["music"] = {"at": now_utc().isoformat(), "tracks": len(enc), "unlocked": ok}
         if REELS and first and not state.get("reel_selftest") and os.environ.get("IG_ACCESS_TOKEN") and not DRY_RUN:
             reel_selftest(state)
         first = False
