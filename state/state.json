@@ -1641,7 +1641,7 @@
     },
     {
       "id": "743d2633a344",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-27T12:02:00.526138+00:00",
       "slides": [
         {
@@ -1702,11 +1702,13 @@
       "auto_post_at": "2026-12-27T12:32:00.526138+00:00",
       "tg_message_id": 309,
       "decided_at": "2026-12-27T12:02:22.691940+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-27T12:02:51+00:00",
+      "permalink": "https://www.instagram.com/p/Dhc4dWkl8fM/"
     },
     {
       "id": "aea2fd6af501",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-27T13:41:27.920946+00:00",
       "slides": [
         {
@@ -1780,11 +1782,13 @@
       "auto_post_at": "2026-12-27T14:11:27.920946+00:00",
       "tg_message_id": 321,
       "decided_at": "2026-12-27T13:44:14.257300+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-27T13:44:48+00:00",
+      "permalink": "https://www.instagram.com/p/DhdEH9XCW3J/"
     },
     {
       "id": "47a48dd78a6d",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-27T15:11:31.783162+00:00",
       "slides": [
         {
@@ -1858,11 +1862,13 @@
       "auto_post_at": "2026-12-27T15:41:31.783162+00:00",
       "tg_message_id": 333,
       "decided_at": "2026-12-27T15:15:55.004513+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-27T15:16:51+00:00",
+      "permalink": "https://www.instagram.com/p/DhdOp6tpbh1/"
     },
     {
       "id": "79a5adb8e5ee",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-27T16:37:58.526214+00:00",
       "slides": [
         {
@@ -1936,7 +1942,9 @@
       "auto_post_at": "2026-12-27T17:07:58.526214+00:00",
       "tg_message_id": 346,
       "decided_at": "2026-12-27T16:53:23.848337+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-27T16:53:54+00:00",
+      "permalink": "https://www.instagram.com/p/DhdZxGDkRa0/"
     },
     {
       "id": "ad6ec61698c2",
@@ -2006,7 +2014,7 @@
     },
     {
       "id": "8b0c0105be75",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T01:31:47.425434+00:00",
       "slides": [
         {
@@ -2067,11 +2075,13 @@
       "auto_post_at": "2026-12-28T02:01:47.425434+00:00",
       "tg_message_id": 367,
       "decided_at": "2026-12-28T01:36:56.753353+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-28T01:37:29+00:00",
+      "permalink": "https://www.instagram.com/p/DheVr-om6ZI/"
     },
     {
       "id": "9e695183b03b",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T03:02:05.072375+00:00",
       "slides": [
         {
@@ -2145,11 +2155,13 @@
       "auto_post_at": "2026-12-28T03:32:05.072375+00:00",
       "tg_message_id": 379,
       "decided_at": "2026-12-28T03:15:37.326625+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-28T03:16:27+00:00",
+      "permalink": "https://www.instagram.com/p/DhehAcbmifo/"
     },
     {
       "id": "d844906ebb48",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T04:34:39.415396+00:00",
       "slides": [
         {
@@ -2223,11 +2235,13 @@
       "auto_post_at": "2026-12-28T05:04:39.415396+00:00",
       "tg_message_id": 390,
       "decided_at": "2026-12-28T04:40:39.842661+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-28T04:41:41+00:00",
+      "permalink": "https://www.instagram.com/p/DheqwljmkSu/"
     },
     {
       "id": "a997dd94b68f",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T06:02:06.702836+00:00",
       "slides": [
         {
@@ -2301,11 +2315,13 @@
       "auto_post_at": "2026-12-28T06:32:06.702836+00:00",
       "tg_message_id": 402,
       "decided_at": "2026-12-28T06:11:03.902109+00:00",
-      "error": "Graph API error 4: Application request limit reached"
+      "error": "Graph API error 4: Application request limit reached",
+      "posted_at": "2026-12-28T06:11:56+00:00",
+      "permalink": "https://www.instagram.com/p/Dhe1FoWGfIv/"
     },
     {
       "id": "9bede24eecf1",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T07:02:07.065368+00:00",
       "slides": [
         {
@@ -2340,12 +2356,13 @@
       "tg_message_id": 407,
       "auto_posted": true,
       "attempts": 4,
-      "retry_at": "2026-12-28T09:08:45.256850+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]",
+      "posted_at": "2026-12-28T07:07:58+00:00",
+      "permalink": "https://www.instagram.com/p/Dhe7gAWoX94/"
     },
     {
       "id": "79270cae2478",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T07:58:15.065903+00:00",
       "slides": [
         {
@@ -2380,12 +2397,13 @@
       "tg_message_id": 413,
       "auto_posted": true,
       "attempts": 4,
-      "retry_at": "2026-12-28T10:05:34.492332+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]",
+      "posted_at": "2026-12-28T08:03:52+00:00",
+      "permalink": "https://www.instagram.com/p/DhfB5gIDp9k/"
     },
     {
       "id": "85c38d1ed143",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T09:02:23.647963+00:00",
       "slides": [
         {
@@ -2420,12 +2438,13 @@
       "tg_message_id": 422,
       "auto_posted": true,
       "attempts": 4,
-      "retry_at": "2026-12-28T11:08:34.485968+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]",
+      "posted_at": "2026-12-28T09:07:53+00:00",
+      "permalink": "https://www.instagram.com/p/DhfJOJ6oaQs/"
     },
     {
       "id": "cc714bf1faac",
-      "status": "failed",
+      "status": "posted",
       "created_at": "2026-12-28T10:01:59.936822+00:00",
       "slides": [
         {
@@ -2460,12 +2479,13 @@
       "tg_message_id": 433,
       "auto_posted": true,
       "attempts": 4,
-      "retry_at": "2026-12-28T12:08:22.868785+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]",
+      "posted_at": "2026-12-28T10:07:35+00:00",
+      "permalink": "https://www.instagram.com/p/DhfQDrgpfzO/"
     },
     {
       "id": "654cdf826ba5",
-      "status": "approved",
+      "status": "posted",
       "created_at": "2026-12-28T11:02:09.313338+00:00",
       "slides": [
         {
@@ -2500,12 +2520,13 @@
       "tg_message_id": 444,
       "auto_posted": true,
       "attempts": 2,
-      "retry_at": "2026-12-28T12:28:22.268774+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]",
+      "posted_at": "2026-12-28T11:07:32+00:00",
+      "permalink": "https://www.instagram.com/p/DhfW6Z_DzVF/"
     },
     {
       "id": "3c010a573e27",
-      "status": "approved",
+      "status": "posted",
       "created_at": "2026-12-28T12:02:06.799708+00:00",
       "slides": [
         {
@@ -2540,8 +2561,9 @@
       "tg_message_id": 455,
       "auto_posted": true,
       "attempts": 1,
-      "retry_at": "2026-12-28T12:47:51.366141+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]",
+      "posted_at": "2026-12-28T12:07:48+00:00",
+      "permalink": "https://www.instagram.com/p/Dhfdz4NGfCX/"
     }
   ],
   "tg_offset": 274461433,
@@ -2560,11 +2582,11 @@
   },
   "auto_format_index": 27,
   "ig_usage": {
-    "at": "2026-12-28T12:08:58.257991+00:00",
-    "calls": 6,
+    "at": "2026-12-28T12:28:25.735938+00:00",
+    "calls": 15,
     "usage": {
-      "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
+      "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":0,\"total_cputime\":0,\"total_time\":0,\"estimated_time_to_regain_access\":0}]}"
     }
-  }
+  },
+  "dedupe_done": "cleanup 2026-12-28T12:12"
 }
