@@ -2224,6 +2224,82 @@
       "tg_message_id": 390,
       "decided_at": "2026-12-28T04:40:39.842661+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "a997dd94b68f",
+      "status": "pending",
+      "created_at": "2026-12-28T06:02:06.702836+00:00",
+      "slides": [
+        {
+          "id": "1f3dcda17e683865",
+          "title": "King worldwide box office collection day 4: Shah Rukh Khan's film crosses ₹300 crore in 4 days, lags behind Animal, Ramayana, Dhurandhar 2",
+          "category": "entertainment",
+          "source": "HT Entertainment",
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/king-worldwide-box-office-collection-day-4-shah-rukh-khan-film-crosses-300-crore-in-4-days-lags-behind-animal-ramayana-dhurandhar-2-101798434103690.html",
+          "headline": "Shah Rukh Khan's King crosses ₹300 crore worldwide in 4 days",
+          "summary": "The film has crossed the mark despite mixed-to-negative reviews and a row over a Durga Puja scene, which the makers later removed. It still trails Animal, Ramayana and Dhurandhar 2.",
+          "blurb": "Shah Rukh Khan's King has crossed ₹300 crore worldwide in just 4 days, despite mixed-to-negative reviews. It's still behind Animal, Ramayana and Dhurandhar 2, though.",
+          "card": "cards/20261228-1132-a997dd94b68f-1.jpg",
+          "photo_card": "cards/20261228-1132-a997dd94b68f-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "b67bb99ef9acbba8",
+          "title": "Mahindra & Hyundai To Kick Off New Year On A High – 2 Big Launches Confirmed",
+          "category": "ev",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/mahindra-hyundai-to-kick-off-new-year-on-a-high-2-big-launches-confirmed/",
+          "headline": "Mahindra and Hyundai to unveil new electric SUVs in January",
+          "summary": "Mahindra will unveil the seven-seater Beacon in Udaipur on January 11. Hyundai has scheduled the debut of its new Ioniq electric SUV five days later.",
+          "blurb": "EV fans, January looks busy. Mahindra's seven-seater Beacon arrives on January 11, and Hyundai's new Ioniq SUV follows five days later.",
+          "card": "cards/20261228-1132-a997dd94b68f-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "340673b71b02b4fb",
+          "title": "150–200cc Motorcycle Sales Nov 2026 – Apache, Pulsar, Unicorn, XSR, R15, MT15, KTM, Xpulse",
+          "category": "bikes",
+          "source": "RushLane",
+          "link": "https://www.rushlane.com/150-200cc-motorcycle-sales-nov-2026-apache-pulsar-unicorn-12564054.html",
+          "headline": "TVS Apache beats Bajaj Pulsar in November's 150–200cc bike sales",
+          "summary": "Apache led Pulsar by 11,982 units in the segment in November 2026. Yamaha's XSR also overtook the FZ, R15 and MT15 to become the company's best-seller in this class.",
+          "blurb": "Apache vs Pulsar: in the 150–200cc class, TVS finished 11,982 units ahead in November. Yamaha's XSR also became its top seller in the segment.",
+          "card": "cards/20261228-1132-a997dd94b68f-3.jpg",
+          "photo_card": "cards/20261228-1132-a997dd94b68f-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "5e3b6b6efbe53a07",
+          "title": "Sri Lanka Navy rescues elephant from drowning in dramatic hour-long operation",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/sri-lanka-navy-rescues-elephant-from-drowning-in-dramatic-hour-long-operation-101798432740118.html",
+          "headline": "Sri Lanka Navy rescues elephant struggling to stay afloat at sea",
+          "summary": "Navy personnel rescued the elephant in waters off Kirinda in a dramatic operation that lasted about an hour.",
+          "blurb": "And a lovely one to end on: Sri Lanka's Navy spent about an hour saving an elephant that was struggling to stay afloat off Kirinda 🐘",
+          "card": "cards/20261228-1132-a997dd94b68f-4.jpg",
+          "photo_card": "cards/20261228-1132-a997dd94b68f-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "King's ₹300 cr, new EVs & a sea rescue",
+      "hook": "Box office numbers, bike battles and one very big rescue 🎬",
+      "question": "Apache or Pulsar: which one would you take home?",
+      "hashtags": [
+        "#King",
+        "#ShahRukhKhan",
+        "#BoxOffice",
+        "#ElectricSUV",
+        "#TVSApache",
+        "#BajajPulsar",
+        "#ElephantRescue",
+        "#GearCheckIndia"
+      ],
+      "headline": "King's ₹300 cr, new EVs & a sea rescue",
+      "as_reel": true,
+      "auto_post_at": "2026-12-28T06:32:06.702836+00:00",
+      "tg_message_id": 402
     }
   ],
   "tg_offset": 274461428,
@@ -2233,12 +2309,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T04:34:10.795358+00:00",
+  "last_auto_draft_at": "2026-12-28T06:01:34.679011+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 20
+  "auto_format_index": 21
 }
