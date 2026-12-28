@@ -2068,6 +2068,82 @@
       "tg_message_id": 367,
       "decided_at": "2026-12-28T01:36:56.753353+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "9e695183b03b",
+      "status": "pending",
+      "created_at": "2026-12-28T03:02:05.072375+00:00",
+      "slides": [
+        {
+          "id": "18512ed01e1ce98b",
+          "title": "Sheikh Hasina’s Bangladesh return: Ex-PM in Kolkata, likely to cross border today; Dhaka deploys army in Jashore",
+          "category": "world",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/world/sheikh-hasina-s-bangladesh-return-ex-pm-in-kolkata-likely-to-cross-border-today-dhaka-deploys-army-in-jashore-11798423659738.html",
+          "headline": "Sheikh Hasina reportedly in Kolkata, likely to cross into Bangladesh today",
+          "summary": "An Awami League confirmation says the ex-PM reached Kolkata on Sunday. The Centre and West Bengal government have not publicly confirmed it. Dhaka has deployed the army in Jashore.",
+          "blurb": "Sheikh Hasina is reportedly in Kolkata and likely to cross into Bangladesh today, though the Indian and Bengal governments haven't publicly confirmed she's there. With this unfolding right next door, it's one to watch.",
+          "card": "cards/20261228-0832-9e695183b03b-1.jpg",
+          "photo_card": "cards/20261228-0832-9e695183b03b-1-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "ed336ae2454efaf7",
+          "title": "Gautam Gambhir Jeered By Virat Kohli Chants Again, Calls Fan To His Dressing Room. Video",
+          "category": "sports",
+          "source": "NDTV Sports",
+          "link": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/gautam-gambhir-heckled-with-virat-kohli-chants-outside-dressing-room-india-coach-does-this-12519421#publisher=newsstand",
+          "headline": "Gautam Gambhir jeered with Virat Kohli chants again, calls fan to dressing room",
+          "summary": "India coach Gautam Gambhir was again met with chants of Virat Kohli's name and called a fan to his dressing room, according to NDTV Sports, which reported the moment on video.",
+          "blurb": "The Kohli chants followed Gautam Gambhir again, and this time he called a fan over to the dressing room.",
+          "card": "cards/20261228-0832-9e695183b03b-2.jpg",
+          "photo_card": null,
+          "choice": "card"
+        },
+        {
+          "id": "49fd2e6f1400e2d7",
+          "title": "Salman Khan gets emotional as he greets fans through bulletproof glass at Galaxy Apartments on 61st birthday, thanks them for ‘all the love’",
+          "category": "entertainment",
+          "source": "HT Entertainment",
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/salman-khan-gets-emotional-as-he-greets-fans-through-bulletproof-glass-at-galaxy-apartments-on-61st-birthday-thanks-them-for-all-the-love-101798422111865.html",
+          "headline": "Salman Khan greets fans through bulletproof glass on his 61st birthday",
+          "summary": "Salman Khan greeted crowds outside his Galaxy Apartments home in Mumbai as he turned 61, and thanked fans for their love.",
+          "blurb": "Birthday boy Salman Khan turned 61 and waved to the crowds at Galaxy from behind bulletproof glass, thanking them for all the love 🎂",
+          "card": "cards/20261228-0832-9e695183b03b-3.jpg",
+          "photo_card": "cards/20261228-0832-9e695183b03b-3-photo.jpg",
+          "choice": "photo"
+        },
+        {
+          "id": "32797bb74f078cdf",
+          "title": "Bihar woman turns ₹15 lakh investment into ₹3.5 crore business by repurposing electronic waste",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/bihar-woman-turns-15-lakh-investment-into-3-5-crore-business-by-repurposing-electronic-waste-101798425003858.html",
+          "headline": "Bihar entrepreneur builds ₹3.5 crore turnover business from e-waste",
+          "summary": "Ranjana Raj of Bihar built a business with a ₹3.5 crore turnover by repurposing discarded electronics. HT reports it began with a ₹15 lakh investment.",
+          "blurb": "Old electronics, new fortune: Bihar's Ranjana Raj turned a ₹15 lakh investment into a business with ₹3.5 crore turnover by giving e-waste a second life 👏",
+          "card": "cards/20261228-0832-9e695183b03b-4.jpg",
+          "photo_card": "cards/20261228-0832-9e695183b03b-4-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Hasina, Gambhir, Salman & e-waste win",
+      "hook": "A big day next door, plus cricket chants and a birthday wave 👀",
+      "question": "Which of these stories are you following most closely today?",
+      "hashtags": [
+        "#SheikhHasina",
+        "#Bangladesh",
+        "#GautamGambhir",
+        "#ViratKohli",
+        "#SalmanKhan",
+        "#Bihar",
+        "#IndiaNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Hasina, Gambhir, Salman & e-waste win",
+      "as_reel": true,
+      "auto_post_at": "2026-12-28T03:32:05.072375+00:00",
+      "tg_message_id": 379
     }
   ],
   "tg_offset": 274461426,
@@ -2077,12 +2153,12 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T01:31:20.244342+00:00",
+  "last_auto_draft_at": "2026-12-28T03:01:36.274064+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 18
+  "auto_format_index": 19
 }
