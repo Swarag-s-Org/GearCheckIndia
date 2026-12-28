@@ -2564,9 +2564,49 @@
       "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]",
       "posted_at": "2026-12-28T12:07:48+00:00",
       "permalink": "https://www.instagram.com/p/Dhfdz4NGfCX/"
+    },
+    {
+      "id": "3c31e00a70d8",
+      "status": "posted",
+      "created_at": "2026-12-28T12:46:15.507978+00:00",
+      "slides": [
+        {
+          "id": "6cb197602be078eb",
+          "title": "FM Nirmala Sitharaman warns of growing digital loan fraud, says AI and darknet are making it harder for govt to contain",
+          "category": "business",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/fm-nirmala-sitharaman-warns-of-growing-digital-loan-fraud-says-ai-and-darknet-are-making-it-harder-for-govt-to-contain-11798451843924.html",
+          "headline": "Sitharaman warns of rising digital loan fraud, flags AI and darknet challenge",
+          "summary": "The Finance Minister said RBI has revoked the registration of eight NBFCs over violations linked to fraudulent activities. She said action against shell companies and mule and rented bank accounts will be taken.",
+          "blurb": "Taking a loan online? Finance Minister Nirmala Sitharaman has warned that digital loan fraud is growing, and said AI and the darknet are making it harder to contain. She also said RBI has revoked the registration of eight NBFCs over violations linked to fraudulent activities.",
+          "card": "cards/20261228-1816-3c31e00a70d8-1.jpg",
+          "photo_card": "cards/20261228-1816-3c31e00a70d8-1-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Digital loan fraud warning",
+      "hook": "That quick online loan could be a trap ⚠️",
+      "question": "Have you or someone you know ever received a suspicious loan offer or call?",
+      "hashtags": [
+        "#DigitalLoanFraud",
+        "#NirmalaSitharaman",
+        "#RBI",
+        "#CyberSafety",
+        "#PersonalFinance",
+        "#OnlineFraud",
+        "#IndiaNews"
+      ],
+      "headline": "Sitharaman warns of rising digital loan fraud, flags AI and darknet challenge",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T12:51:15.507978+00:00",
+      "tg_message_id": 466,
+      "decided_at": "2026-12-28T12:47:09.385653+00:00",
+      "container_id": "18188516797442229",
+      "posted_at": "2026-12-28T12:47:32.398826+00:00",
+      "permalink": "https://www.instagram.com/p/DhfiV5cDJCT/"
     }
   ],
-  "tg_offset": 274461433,
+  "tg_offset": 274461435,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -2580,12 +2620,13 @@
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 27,
+  "auto_format_index": 28,
   "ig_usage": {
-    "at": "2026-12-28T12:38:26.585604+00:00",
-    "calls": 1,
+    "at": "2026-12-28T12:48:06.957407+00:00",
+    "calls": 5,
     "usage": {
-      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}"
+      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
+      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
