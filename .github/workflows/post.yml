@@ -52,6 +52,7 @@ jobs:
           LISTEN_SECONDS: ${{ env.MODE == 'check' && '420' || '0' }}   # check runs react to taps within seconds for 7 min
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # your Claude subscription (claude setup-token)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}               # optional alternative; leave unset
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}                               # decrypts the licensed tracks in music/
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

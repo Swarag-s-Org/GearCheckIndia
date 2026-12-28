@@ -1,10 +1,18 @@
 # Music for Reels
 
-Put audio tracks here (mp3, m4a, wav or aac) that you are **licensed to use on Instagram**, for example
-royalty-free tracks from the YouTube Audio Library (check each track's licence) or a paid stock-music library.
+Stored encrypted (`*.enc`) because the licence does not allow sharing the files themselves.
+The `MUSIC_KEY` GitHub secret decrypts them during runs. Add more with
+`MUSIC_KEY=... python reel.py add-music track.mp3`.
 
-Each Reel picks one track at random, trims it to the video's length and fades it in and out.
-With no tracks here, Reels are silent.
+All tracks: [Mixkit](https://mixkit.co/free-stock-music/), Mixkit Stock Music Free License (no attribution required).
 
-Do not add commercial songs: Instagram mutes or removes Reels with unlicensed music, and repeated
-copyright claims can get the account restricted.
+| File | Track | Artist |
+|---|---|---|
+| news-pop-09.mp3.enc | Pop 09 | Grigoriy Nuzhny |
+| news-welcome-to-the-games.mp3.enc | Welcome to The Games | Ahjay Stelino |
+| tech-minimal-techno-01.mp3.enc | Minimal Techno 01 | Alejandro Magaña (A. M.) |
+| tech-deep-techno-ambience.mp3.enc | Deep Techno Ambience | Alejandro Magaña (A. M.) |
+| corporate-close-up.mp3.enc | Close Up | Michael Ramir C. |
+| calm-staring-at-the-night-sky.mp3.enc | Staring at the Night Sky | Alejandro Magaña (A. M.) |
+| hiphop-hip-hop-02.mp3.enc | Hip Hop 02 | Lily J |
+| hiphop-basketball-training.mp3.enc | Basketball Training | Arulo |

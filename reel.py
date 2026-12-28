@@ -34,9 +34,60 @@ def _frame(slide: Path, out: Path, brand_name: str, handle: str) -> Path:
     return out
 
 
+def _xor(data: bytes, key: str) -> bytes:
+    """SHA-256 counter-mode keystream. Keeps licensed tracks unusable in the public repo without MUSIC_KEY."""
+    import hashlib
+    k = key.encode()
+    out = bytearray(len(data))
+    for i in range(0, len(data), 32):
+        block = hashlib.sha256(k + (i // 32).to_bytes(8, "big")).digest()
+        chunk = data[i:i + 32]
+        out[i:i + len(chunk)] = bytes(a ^ b for a, b in zip(chunk, block))
+    return bytes(out)
+
+
+MAGIC = b"GCMUSIC1"
+
+
+def encrypt_track(src: Path, music_dir: Path, key: str) -> Path:
+    import hashlib
+    data = src.read_bytes()
+    out = music_dir / (src.name + ".enc")
+    music_dir.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(MAGIC + hashlib.sha256(data).digest()[:8] + _xor(data, key))
+    return out
+
+
+def _decrypt(enc: Path, key: str) -> Path | None:
+    import hashlib, tempfile
+    raw = enc.read_bytes()
+    if not raw.startswith(MAGIC):
+        return None
+    data = _xor(raw[16:], key)
+    if hashlib.sha256(data).digest()[:8] != raw[8:16]:
+        return None  # wrong MUSIC_KEY
+    out = Path(tempfile.gettempdir()) / enc.name[:-4]
+    out.write_bytes(data)
+    return out
+
+
 def pick_music(music_dir: Path) -> Path | None:
-    tracks = [p for p in music_dir.glob("*") if p.suffix.lower() in MUSIC_EXT] if music_dir.is_dir() else []
-    return random.choice(tracks) if tracks else None
+    """A random track: plain files in music/, or encrypted *.enc ones when MUSIC_KEY is set."""
+    import os
+    if not music_dir.is_dir():
+        return None
+    key = os.environ.get("MUSIC_KEY", "")
+    tracks = [p for p in music_dir.glob("*") if p.suffix.lower() in MUSIC_EXT]
+    tracks += [p for p in music_dir.glob("*.enc")] if key else []
+    random.shuffle(tracks)
+    for t in tracks:
+        if t.suffix == ".enc":
+            plain = _decrypt(t, key)
+            if plain:
+                return plain
+        else:
+            return t
+    return None
 
 
 def build_reel(slides: list[Path], out: Path, *, brand_name: str, handle: str, music: Path | None) -> Path:
@@ -71,7 +122,7 @@ def build_reel(slides: list[Path], out: Path, *, brand_name: str, handle: str, m
     last = "vout"
     a = len(frames)
     fade_out = max(total - 1.5, 0)
-    parts.append(f"[{a}:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1,"
+    parts.append(f"[{a}:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:st=0:d=1,"
                  f"afade=t=out:st={fade_out:.2f}:d=1.5[a]")
     cmd += ["-filter_complex", ";".join(parts), "-map", f"[{last}]", "-map", "[a]",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS),
@@ -203,7 +254,7 @@ def build_story_reel(out: Path, *, photo: Image.Image | None, hook: str, headlin
         cmd += ["-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=48000:cl=stereo"]
     fade_out = max(total - 1.5, 0)
     cmd += ["-filter_complex", f"[0:v]scale=in_range=pc:out_range=tv,format=yuv420p[v];"
-                               f"[1:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.6,"
+                               f"[1:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.6,"
                                f"afade=t=out:st={fade_out:.2f}:d=1.5[a]",
             "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
@@ -301,3 +352,12 @@ def _fade(layer: Image.Image, a: float) -> Image.Image:
         return layer
     r, g, b, al = layer.split()
     return Image.merge("RGBA", (r, g, b, al.point(lambda v: int(v * a))))
+
+
+if __name__ == "__main__":  # python reel.py add-music track.mp3 [...]  (needs MUSIC_KEY set)
+    import os
+    import sys
+    if len(sys.argv) < 3 or sys.argv[1] != "add-music" or not os.environ.get("MUSIC_KEY"):
+        sys.exit("usage: MUSIC_KEY=... python reel.py add-music track.mp3 [...]")
+    for f in sys.argv[2:]:
+        print(encrypt_track(Path(f), Path(__file__).parent / "music", os.environ["MUSIC_KEY"]))

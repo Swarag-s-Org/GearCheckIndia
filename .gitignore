@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .env
 reels/
+music/*.mp3
+music/*.m4a
+music/*.wav
+music/*.aac
