@@ -506,26 +506,46 @@ def host_image(path: Path) -> str:
 
 
 # ---------------------------------------------------------------- Instagram
+class RateLimited(RuntimeError):
+    """Meta is throttling this app or account; the post should be retried later, not dropped."""
+
+
+RATE_LIMIT_CODES = {4, 17, 32, 613, 80002}
+GRAPH_STATS = {"calls": 0, "usage": {}}
+
+
 def graph(method: str, path: str, **params) -> dict:
     params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
     r = requests.request(method, f"{GRAPH}/{path}", timeout=60,
                          **({"data": params} if method == "POST" else {"params": params}))
+    GRAPH_STATS["calls"] += 1
+    for h in ("X-App-Usage", "X-Business-Use-Case-Usage", "X-Ad-Account-Usage"):
+        if r.headers.get(h):
+            GRAPH_STATS["usage"][h] = r.headers[h][:500]
     body = r.json()
     if "error" in body:
         err = body["error"]
-        raise RuntimeError(f"Graph API error {err.get('code')}: {err.get('message')}")
+        msg = (f"Graph API error {err.get('code')}/{err.get('error_subcode')}: {err.get('message')} "
+               f"[{method} {path.split('/')[-1]}, call #{GRAPH_STATS['calls']}]")
+        log(f"{msg} usage={GRAPH_STATS['usage']}")
+        raise (RateLimited if err.get("code") in RATE_LIMIT_CODES else RuntimeError)(msg)
     return body
 
 
 def wait_ready(container: str, tries: int = 40, every: int = 3) -> None:
-    for _ in range(tries):
+    """Polls a container until Instagram has processed it. Waits before each check and backs off,
+    so a slow container costs a handful of API calls, not dozens."""
+    budget, waited, gap = tries * every, 0, every
+    while waited < budget:
+        time.sleep(gap)
+        waited += gap
         status = graph("GET", container, fields="status_code").get("status_code")
         if status == "FINISHED":
             return
         if status in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Media container {status}")
-        time.sleep(every)
-    raise RuntimeError(f"Media container not ready after {tries * every // 60} minutes")
+        gap = min(gap * 2, 30)
+    raise RuntimeError(f"Media container not ready after {budget // 60} minutes")
 
 
 def publish(image_urls: list[str], caption: str) -> str:
@@ -534,11 +554,9 @@ def publish(image_urls: list[str], caption: str) -> str:
     if len(image_urls) == 1:
         container = graph("POST", f"{ig}/media", image_url=image_urls[0], caption=caption)["id"]
     else:
-        children = []
-        for url in image_urls:
-            cid = graph("POST", f"{ig}/media", image_url=url, is_carousel_item="true")["id"]
+        children = [graph("POST", f"{ig}/media", image_url=url, is_carousel_item="true")["id"] for url in image_urls]
+        for cid in children:  # Instagram processes them in parallel, so most are ready by the time we ask
             wait_ready(cid)
-            children.append(cid)
         container = graph("POST", f"{ig}/media", media_type="CAROUSEL",
                           children=",".join(children), caption=caption)["id"]
     wait_ready(container)
@@ -822,7 +840,11 @@ def publish_next(state: dict) -> int:
             d["status"], d["auto_posted"] = "approved", True
             log(f"Veto window over; auto-posting {d['id']}")
     for d in [d for d in state["drafts"] if d["status"] == "approved"]:
+        if d.get("retry_at") and now_utc() < datetime.fromisoformat(d["retry_at"]):
+            continue
         rc = publish_one(d) or rc
+    if GRAPH_STATS["calls"]:
+        state["ig_usage"] = {"at": now_utc().isoformat(), **GRAPH_STATS}
     return rc
 
 
@@ -847,6 +869,22 @@ def publish_one(d: dict) -> int:
             stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
             images.insert(0, cover_for(d, k, f"{stem}-cover-final.jpg"))
         permalink = publish([host_image(p) for p in images], build_caption(d))
+    except RateLimited as e:
+        d["attempts"] = d.get("attempts", 0) + 1
+        if d["attempts"] < 4:  # try again later instead of losing the post or failing the run
+            d["retry_at"] = (now_utc() + timedelta(minutes=40)).isoformat()
+            d["error"] = str(e)
+            at = datetime.fromisoformat(d["retry_at"]).astimezone(TZ)
+            close_buttons(d, f"🕒 Instagram busy – retrying at {at:%H:%M}")
+            notify(f"🕒 Instagram is limiting requests right now, so \"{d['headline']}\" didn't go out. "
+                   f"I'll retry automatically at {at:%H:%M} (attempt {d['attempts'] + 1} of 4).")
+            log(f"Rate limited; retry at {d['retry_at']}: {e}")
+            return 0
+        d["status"], d["error"] = "failed", str(e)
+        close_buttons(d, "⚠️ Failed to post")
+        notify(f"⚠️ Gave up on \"{d['headline']}\" after 4 tries – Instagram kept limiting requests:\n{e}")
+        log(f"Publish failed after retries: {e}")
+        return 0
     except Exception as e:
         d["status"], d["error"] = "failed", str(e)
         close_buttons(d, "⚠️ Failed to post")
