@@ -2071,7 +2071,7 @@
     },
     {
       "id": "9e695183b03b",
-      "status": "pending",
+      "status": "failed",
       "created_at": "2026-12-28T03:02:05.072375+00:00",
       "slides": [
         {
@@ -2141,12 +2141,14 @@
         "#GearCheckIndia"
       ],
       "headline": "Hasina, Gambhir, Salman & e-waste win",
-      "as_reel": true,
+      "as_reel": false,
       "auto_post_at": "2026-12-28T03:32:05.072375+00:00",
-      "tg_message_id": 379
+      "tg_message_id": 379,
+      "decided_at": "2026-12-28T03:15:37.326625+00:00",
+      "error": "Graph API error 4: Application request limit reached"
     }
   ],
-  "tg_offset": 274461426,
+  "tg_offset": 274461427,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
