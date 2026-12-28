@@ -2302,21 +2302,69 @@
       "tg_message_id": 402,
       "decided_at": "2026-12-28T06:11:03.902109+00:00",
       "error": "Graph API error 4: Application request limit reached"
+    },
+    {
+      "id": "9bede24eecf1",
+      "status": "approved",
+      "created_at": "2026-12-28T07:02:07.065368+00:00",
+      "slides": [
+        {
+          "id": "8d6298affb21a3a6",
+          "title": "Nothing Phone (4c) Launched in India at ₹23,999 With Dimensity 6300 and 5,200mAh Battery",
+          "category": "tech",
+          "source": "Smartprix",
+          "link": "https://www.smartprix.com/bytes/nothing-phone-4c-launched-in-india-at-%e2%82%b923999-with-dimensity-6300-and-5200mah-battery/",
+          "headline": "Nothing Phone (4c) launched in India at ₹23,999",
+          "summary": "The phone comes with a Dimensity 6300 chip and a 5,200mAh battery. It starts a new C series for the budget segment and is now Nothing's most affordable smartphone.",
+          "blurb": "Nothing just launched the Phone (4c) in India at ₹23,999, and it's now the brand's most affordable smartphone. You get Nothing OS, a Dimensity 6300 chip, a 5,200mAh battery and a design that breaks away from the rest of its lineup.",
+          "card": "cards/20261228-1232-9bede24eecf1-1.jpg",
+          "photo_card": "cards/20261228-1232-9bede24eecf1-1-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Nothing Phone (4c) lands in India",
+      "hook": "Nothing has a new cheapest phone for India 📱",
+      "question": "Would you pick the Nothing Phone (4c) at ₹23,999, or is there another phone you'd buy instead?",
+      "hashtags": [
+        "#NothingPhone4c",
+        "#Nothing",
+        "#NothingOS",
+        "#Smartphones",
+        "#TechNews",
+        "#PhoneLaunch",
+        "#GearCheckIndia"
+      ],
+      "headline": "Nothing Phone (4c) launched in India at ₹23,999",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T07:07:07.065368+00:00",
+      "tg_message_id": 407,
+      "auto_posted": true,
+      "attempts": 1,
+      "retry_at": "2026-12-28T07:48:00.033981+00:00",
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
     }
   ],
-  "tg_offset": 274461429,
+  "tg_offset": 274461430,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T06:01:34.679011+00:00",
+  "last_auto_draft_at": "2026-12-28T07:01:38.859945+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 21
+  "auto_format_index": 22,
+  "ig_usage": {
+    "at": "2026-12-28T07:08:38.712588+00:00",
+    "calls": 3,
+    "usage": {
+      "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
+      "X-App-Usage": "{\"call_count\":4,\"total_cputime\":0,\"total_time\":2}"
+    }
+  }
 }
