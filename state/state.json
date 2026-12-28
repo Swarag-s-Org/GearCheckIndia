@@ -3185,9 +3185,72 @@
         "total_interactions": 3,
         "at": "2026-12-28T16:24:56.072695+00:00"
       }
+    },
+    {
+      "id": "56c5392a57b8",
+      "status": "posted",
+      "created_at": "2026-12-28T17:02:09.657864+00:00",
+      "slides": [
+        {
+          "id": "b45792bd871d97db",
+          "title": "India's Pranav V dethrones Magnus Carlsen to become new World Rapid champion",
+          "category": "sports",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/sports/chess/indias-pranav-v-dethrones-magnus-carlsen-to-become-new-world-rapid-champion/articleshow/137116875.cms",
+          "headline": "India's Pranav V is the new World Rapid chess champion, ending Carlsen's reign",
+          "summary": "Pranav V scored 10 points from 13 rounds to win the title. He is the first Indian since Viswanathan Anand to be World Rapid champion.",
+          "blurb": "India has a new world champion in chess! Grandmaster Pranav V finished on 10 points from 13 rounds, and Magnus Carlsen's final-round draw opened the door for him. He's the first Indian since Viswanathan Anand to win this title.",
+          "card": "cards/20261228-2232-56c5392a57b8-1.jpg",
+          "photo_card": "cards/20261228-2232-56c5392a57b8-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261228-2232-56c5392a57b8-1-src.jpg"
+        }
+      ],
+      "cover_title": "Pranav V is World Rapid champion",
+      "hook": "A new Indian world champion at the chessboard ♟️",
+      "question": "What's your message for Pranav? Drop it in the comments 🇮🇳",
+      "hashtags": [
+        "#PranavV",
+        "#Chess",
+        "#WorldRapidChampionship",
+        "#MagnusCarlsen",
+        "#ViswanathanAnand",
+        "#IndianChess",
+        "#IndianSports"
+      ],
+      "headline": "India's Pranav V is the new World Rapid chess champion, ending Carlsen's reign",
+      "as_reel": true,
+      "auto_post_at": "2026-12-28T17:07:09.657864+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "Indian Grandmaster Pranav V won the World Rapid Championship. He finished with 10 points from 13 rounds.",
+          "card": "cards/20261228-2232-56c5392a57b8-x2.jpg"
+        },
+        {
+          "title": "The final-round twist",
+          "body": "Magnus Carlsen drew his final-round game. That result opened the door for Pranav to claim the title and ended Carlsen's reign as rapid champion.",
+          "card": "cards/20261228-2232-56c5392a57b8-x3.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "One draw by Carlsen opened the door for India",
+        "points": [
+          "Pranav V is the new World Rapid chess champion",
+          "He scored 10 points from 13 rounds",
+          "First Indian to win it since Viswanathan Anand"
+        ]
+      },
+      "tg_message_id": 498,
+      "decided_at": "2026-12-28T17:03:24.179649+00:00",
+      "container_id": "18188561017442229",
+      "posted_at": "2026-12-28T17:04:20.858464+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhf_thAt_g9/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461438,
+  "tg_offset": 274461440,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -3201,12 +3264,13 @@
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 31,
+  "auto_format_index": 32,
   "ig_usage": {
-    "at": "2026-12-28T16:28:02.555036+00:00",
-    "calls": 44,
+    "at": "2026-12-28T17:08:50.285571+00:00",
+    "calls": 7,
     "usage": {
-      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":2,\"estimated_time_to_regain_access\":0}]}"
+      "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -3226,7 +3290,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-28T16:51:15.279731+00:00",
+    "at": "2026-12-28T17:02:49.846839+00:00",
     "tracks": 8,
     "unlocked": 8
   }
