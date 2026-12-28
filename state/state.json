@@ -2385,7 +2385,7 @@
     },
     {
       "id": "85c38d1ed143",
-      "status": "approved",
+      "status": "failed",
       "created_at": "2026-12-28T09:02:23.647963+00:00",
       "slides": [
         {
@@ -2419,9 +2419,9 @@
       "auto_post_at": "2026-12-28T09:07:23.647963+00:00",
       "tg_message_id": 422,
       "auto_posted": true,
-      "attempts": 3,
+      "attempts": 4,
       "retry_at": "2026-12-28T11:08:34.485968+00:00",
-      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #6]"
     },
     {
       "id": "cc714bf1faac",
@@ -2462,6 +2462,46 @@
       "attempts": 2,
       "retry_at": "2026-12-28T11:28:00.365554+00:00",
       "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
+    },
+    {
+      "id": "654cdf826ba5",
+      "status": "approved",
+      "created_at": "2026-12-28T11:02:09.313338+00:00",
+      "slides": [
+        {
+          "id": "e13847d099575a83",
+          "title": "Army personnel brave heavy snowfall to carry pregnant woman to health centre in J&K’s Kupwara: ‘Humanity above all’",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/army-personnel-brave-heavy-snowfall-to-carry-pregnant-woman-to-health-centre-in-j-k-s-kupwara-humanity-above-all-101798452145383.html",
+          "headline": "Army personnel carry pregnant woman to health centre through heavy snow in Kupwara",
+          "summary": "Army personnel in J&K's Kupwara helped a pregnant woman reach the nearest health centre amid heavy snowfall and challenging weather conditions.",
+          "blurb": "Heavy snow in J&K's Kupwara, and a pregnant woman needed to get to a health centre. Army personnel stepped in and carried her there despite the tough weather. A moment of humanity worth sharing.",
+          "card": "cards/20261228-1632-654cdf826ba5-1.jpg",
+          "photo_card": "cards/20261228-1632-654cdf826ba5-1-photo.jpg",
+          "choice": "photo"
+        }
+      ],
+      "cover_title": "Army's snow rescue in Kupwara",
+      "hook": "When the snow made the journey tough, our soldiers showed up 🫡",
+      "question": "What would you like to say to these soldiers?",
+      "hashtags": [
+        "#IndianArmy",
+        "#Kupwara",
+        "#JammuAndKashmir",
+        "#Snowfall",
+        "#Humanity",
+        "#GoodNews",
+        "#India"
+      ],
+      "headline": "Army personnel carry pregnant woman to health centre through heavy snow in Kupwara",
+      "as_reel": false,
+      "auto_post_at": "2026-12-28T11:07:09.313338+00:00",
+      "tg_message_id": 444,
+      "auto_posted": true,
+      "attempts": 1,
+      "retry_at": "2026-12-28T11:47:34.211839+00:00",
+      "error": "Graph API error 4/2207051: Application request limit reached [POST media_publish, call #3]"
     }
   ],
   "tg_offset": 274461432,
@@ -2471,17 +2511,17 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T10:01:35.054753+00:00",
+  "last_auto_draft_at": "2026-12-28T11:01:45.509694+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 25,
+  "auto_format_index": 26,
   "ig_usage": {
-    "at": "2026-12-28T10:48:23.356218+00:00",
-    "calls": 3,
+    "at": "2026-12-28T11:08:58.464546+00:00",
+    "calls": 6,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
       "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
