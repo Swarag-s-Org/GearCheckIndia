@@ -206,7 +206,7 @@
   "reels": false,
   "autopilot": {
     "enabled": true,
-    "veto_minutes": 30,
+    "veto_minutes": 5,
     "every_hours": 1,
     "use_photos": true,
     "formats": [

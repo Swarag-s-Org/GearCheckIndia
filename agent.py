@@ -948,7 +948,8 @@ def run_check(state: dict) -> int:
     rc, first = 0, True
     while True:
         remaining = int(deadline - time.monotonic())
-        process_taps(state, wait=0 if first else max(0, min(50, remaining)))
+        # past the deadline we only linger for a due auto-post: keep long-polling Telegram, never spin
+        process_taps(state, wait=0 if first else (min(50, remaining) if remaining > 0 else 20))
         expire_stale(state)
         rc = publish_next(state) or rc
         if state.get("draft_requested"):
@@ -973,7 +974,13 @@ def run_check(state: dict) -> int:
         first = False
         save_state(state)
         if time.monotonic() >= deadline:
-            return rc
+            # a draft that auto-posts within the next few minutes: stay until it goes out, so it isn't
+            # left for the next run (10 min later)
+            soon = [datetime.fromisoformat(d["auto_post_at"]) for d in state["drafts"]
+                    if d["status"] == "pending" and d.get("auto_post_at")]
+            soon = [t for t in soon if timedelta(0) < t - now_utc() <= timedelta(minutes=6)]
+            if not soon or time.monotonic() >= deadline + 600:
+                return rc
 
 
 def telegram_setup() -> int:
