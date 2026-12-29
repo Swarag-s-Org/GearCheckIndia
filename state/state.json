@@ -3468,6 +3468,58 @@
       "posted_at": "2026-12-29T12:03:07.593575+00:00",
       "permalink": "https://www.instagram.com/p/DhiCEQYle-S/",
       "story_shared": true
+    },
+    {
+      "id": "8a36dc96799a",
+      "status": "posted",
+      "created_at": "2026-12-29T14:02:10.155296+00:00",
+      "slides": [
+        {
+          "id": "683a52ee27bba088",
+          "title": "Delhi Metro Commuter Claims ChatGPT Reconstructed His Torn Ticket's QR Code, Helped Him Exit Station",
+          "category": "tech",
+          "source": "Gadgets 360",
+          "link": "https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011",
+          "headline": "Delhi Metro commuter claims ChatGPT rebuilt his torn ticket's QR code",
+          "summary": "A Delhi Metro commuter claims ChatGPT reconstructed the QR code on his torn ticket and helped him exit the station. Delhi Metro uses a QR code-based ticketing system.",
+          "blurb": "Torn metro ticket? One Delhi commuter says ChatGPT rebuilt its QR code and got him out of the station 😮 It's his claim, but with Delhi Metro running on QR tickets, it's quite a story for anyone who rides it.",
+          "card": "cards/20261229-1932-8a36dc96799a-1.jpg",
+          "photo_card": "cards/20261229-1932-8a36dc96799a-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261229-1932-8a36dc96799a-1-src.jpg"
+        }
+      ],
+      "cover_title": "ChatGPT vs a torn Metro ticket",
+      "hook": "A torn Metro ticket, a stuck commuter and an AI chatbot 🎫",
+      "question": "What's the most unexpected thing you've used AI for?",
+      "hashtags": [
+        "#DelhiMetro",
+        "#ChatGPT",
+        "#AI",
+        "#Delhi",
+        "#TechNews",
+        "#ViralNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Delhi Metro commuter claims ChatGPT rebuilt his torn ticket's QR code",
+      "as_reel": false,
+      "auto_post_at": "2026-12-29T14:07:10.155296+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "Torn metro ticket, and ChatGPT to the rescue?",
+        "points": [
+          "A Delhi Metro commuter claims his ticket was torn",
+          "He claims ChatGPT rebuilt its QR code to help him exit",
+          "Delhi Metro uses QR code-based ticketing"
+        ]
+      },
+      "tg_message_id": 528,
+      "auto_posted": true,
+      "container_id": "18188735611442229",
+      "posted_at": "2026-12-29T14:07:54.730618+00:00",
+      "permalink": "https://www.instagram.com/p/DhiQWclDHM1/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461442,
@@ -3477,16 +3529,16 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-29T12:01:44.171558+00:00",
+  "last_auto_draft_at": "2026-12-29T14:01:46.667861+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 36,
+  "auto_format_index": 37,
   "ig_usage": {
-    "at": "2026-12-29T12:08:44.117372+00:00",
+    "at": "2026-12-29T14:08:46.591378+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -3514,7 +3566,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-29T13:51:10.426397+00:00",
+    "at": "2026-12-29T14:02:39.817895+00:00",
     "tracks": 8,
     "unlocked": 8
   }
