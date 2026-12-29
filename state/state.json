@@ -3311,25 +3311,77 @@
       "posted_at": "2026-12-29T02:43:50.302356+00:00",
       "permalink": "https://www.instagram.com/p/DhhCEEkjvnE/",
       "story_shared": true
+    },
+    {
+      "id": "9492a5265aba",
+      "status": "posted",
+      "created_at": "2026-12-29T05:31:47.591695+00:00",
+      "slides": [
+        {
+          "id": "3d7277826fd278f7",
+          "title": "Indian sailor dead after drone attack targets vessel carrying 17 crew near UAE",
+          "category": "india",
+          "source": "India Today",
+          "link": "https://www.indiatoday.in/india/story/indian-killed-ship-carrying-indian-crew-members-drone-attack-uae-3070557-2026-12-29?utm_source=rss",
+          "headline": "Indian sailor killed after drone attack on vessel near UAE",
+          "summary": "An Indian sailor has died after a drone attack targeted a vessel near the UAE, according to reports. India Today reported that the vessel was carrying 17 crew.",
+          "blurb": "Sad news from near the UAE: an Indian sailor has died after a drone attack targeted the vessel, which was reportedly carrying 17 crew. It's a worrying reminder of the risks Indian seafarers can face far from home.",
+          "card": "cards/20261229-1101-9492a5265aba-1.jpg",
+          "photo_card": "cards/20261229-1101-9492a5265aba-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261229-1101-9492a5265aba-1-src.jpg"
+        }
+      ],
+      "cover_title": "Indian sailor killed near UAE",
+      "hook": "An Indian sailor has lost their life in a drone attack at sea 🚢",
+      "question": "What more do you think can be done to keep Indian seafarers safe in risky waters?",
+      "hashtags": [
+        "#IndianSeafarers",
+        "#UAE",
+        "#DroneAttack",
+        "#MaritimeSafety",
+        "#IndiaNews",
+        "#WorldNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Indian sailor killed after drone attack on vessel near UAE",
+      "as_reel": true,
+      "auto_post_at": "2026-12-29T05:36:47.591695+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "An Indian sailor has died near the UAE",
+        "points": [
+          "A drone attack targeted a vessel near the UAE",
+          "An Indian sailor is dead, India Today reports",
+          "The vessel was carrying crew"
+        ]
+      },
+      "tg_message_id": 510,
+      "decided_at": "2026-12-29T05:32:20.940115+00:00",
+      "container_id": "18188661364442229",
+      "posted_at": "2026-12-29T05:33:10.493634+00:00",
+      "permalink": "https://www.instagram.com/reel/DhhVZx2O5BJ/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461440,
+  "tg_offset": 274461441,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-29T02:37:32.191488+00:00",
+  "last_auto_draft_at": "2026-12-29T05:31:18.387263+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 33,
+  "auto_format_index": 34,
   "ig_usage": {
-    "at": "2026-12-29T02:44:51.960296+00:00",
+    "at": "2026-12-29T05:38:38.533222+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -3357,7 +3409,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-29T05:21:02.855903+00:00",
+    "at": "2026-12-29T05:32:17.014793+00:00",
     "tracks": 8,
     "unlocked": 8
   }
