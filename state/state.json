@@ -3259,6 +3259,58 @@
         "total_interactions": 3,
         "at": "2026-12-29T00:31:37.377024+00:00"
       }
+    },
+    {
+      "id": "51bb3744fd5b",
+      "status": "posted",
+      "created_at": "2026-12-29T02:38:01.909046+00:00",
+      "slides": [
+        {
+          "id": "c45b02745d428d23",
+          "title": "Putin issues 'rare' apology after Russian missile enters Finnish airspace",
+          "category": "world",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/world/europe/putin-issues-rare-apology-after-russian-missile-enters-finnish-airspace/articleshow/137125198.cms",
+          "headline": "Putin issues 'rare' apology after Russian missile enters Finnish airspace",
+          "summary": "Russian President Vladimir Putin has issued an apology, described as 'rare', after a Russian missile entered Finland's airspace, according to the Times of India.",
+          "blurb": "An apology from Vladimir Putin is not something you hear often. According to the Times of India, he has issued a 'rare' one after a Russian missile entered Finnish airspace. With Russia being a country India follows closely, this is one to watch.",
+          "card": "cards/20261229-0808-51bb3744fd5b-1.jpg",
+          "photo_card": "cards/20261229-0808-51bb3744fd5b-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261229-0808-51bb3744fd5b-1-src.jpg"
+        }
+      ],
+      "cover_title": "Putin's rare apology to Finland",
+      "hook": "A rare 'sorry' from the Kremlin 👀",
+      "question": "Do you think an apology is enough when a missile enters another country's airspace?",
+      "hashtags": [
+        "#Putin",
+        "#Russia",
+        "#Finland",
+        "#WorldNews",
+        "#BreakingNews",
+        "#Geopolitics",
+        "#GearCheckIndia"
+      ],
+      "headline": "Putin issues 'rare' apology after Russian missile enters Finnish airspace",
+      "as_reel": false,
+      "auto_post_at": "2026-12-29T02:43:01.909046+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "A 'rare' apology from Putin to Finland's skies",
+        "points": [
+          "A Russian missile entered Finland's airspace",
+          "Putin has issued an apology, described as 'rare'",
+          "This is according to the Times of India"
+        ]
+      },
+      "tg_message_id": 504,
+      "auto_posted": true,
+      "container_id": "18188641840442229",
+      "posted_at": "2026-12-29T02:43:50.302356+00:00",
+      "permalink": "https://www.instagram.com/p/DhhCEEkjvnE/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461440,
@@ -3268,19 +3320,20 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-28T16:01:54.843401+00:00",
+  "last_auto_draft_at": "2026-12-29T02:37:32.191488+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 32,
+  "auto_format_index": 33,
   "ig_usage": {
-    "at": "2026-12-29T00:38:43.107220+00:00",
-    "calls": 45,
+    "at": "2026-12-29T02:44:51.960296+00:00",
+    "calls": 7,
     "usage": {
-      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}"
+      "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -3304,7 +3357,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-29T02:29:50.940788+00:00",
+    "at": "2026-12-29T02:38:33.936030+00:00",
     "tracks": 8,
     "unlocked": 8
   }
