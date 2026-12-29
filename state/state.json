@@ -3363,6 +3363,59 @@
       "posted_at": "2026-12-29T05:33:10.493634+00:00",
       "permalink": "https://www.instagram.com/reel/DhhVZx2O5BJ/",
       "story_shared": true
+    },
+    {
+      "id": "697943fde7c9",
+      "status": "posted",
+      "created_at": "2026-12-29T08:04:03.325922+00:00",
+      "slides": [
+        {
+          "id": "a4955a9f18967b6e",
+          "title": "Razorpay CEO reacts to pic of Bengaluru waiter wearing 5 cameras: 'We’re supplying cheap data to AI labs'",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/razorpay-ceo-reacts-to-pic-of-bengaluru-waiter-wearing-5-cameras-we-re-supplying-cheap-data-to-ai-labs-101798529469905.html",
+          "headline": "Bengaluru waiter wearing 5 cameras sparks AI data remark from Razorpay CEO",
+          "summary": "Reacting to a picture of the waiter, Razorpay co-founder and CEO Harshil Mathur said Indians are supplying \"cheap data to AI labs\" that will eventually replace Indian workers.",
+          "blurb": "A picture of a Bengaluru waiter wearing 5 cameras got Razorpay CEO Harshil Mathur talking. He said Indians are supplying \"cheap data to AI labs\" that will eventually replace Indian workers. It's a big question for anyone wondering what AI means for jobs here.",
+          "card": "cards/20261229-1334-697943fde7c9-1.jpg",
+          "photo_card": "cards/20261229-1334-697943fde7c9-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261229-1334-697943fde7c9-1-src.jpg"
+        }
+      ],
+      "cover_title": "A waiter, 5 cameras and the AI debate",
+      "hook": "One waiter, five cameras, and a big question about Indian jobs 🤖",
+      "question": "Would you wear cameras at work to help train AI if you were paid for it?",
+      "hashtags": [
+        "#AI",
+        "#Razorpay",
+        "#Bengaluru",
+        "#ArtificialIntelligence",
+        "#FutureOfWork",
+        "#Jobs",
+        "#TechNews",
+        "#India"
+      ],
+      "headline": "Bengaluru waiter wearing 5 cameras sparks AI data remark from Razorpay CEO",
+      "as_reel": false,
+      "auto_post_at": "2026-12-29T08:09:03.325922+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "A waiter, 5 cameras and a warning about AI",
+        "points": [
+          "A Bengaluru waiter was pictured wearing 5 cameras",
+          "Razorpay CEO Harshil Mathur reacted to the picture",
+          "He said India's 'cheap data' to AI will replace its workers"
+        ]
+      },
+      "tg_message_id": 516,
+      "auto_posted": true,
+      "container_id": "18188684464442229",
+      "posted_at": "2026-12-29T08:09:54.053503+00:00",
+      "permalink": "https://www.instagram.com/p/DhhnYC0jWYe/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461441,
@@ -3372,16 +3425,16 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-29T05:31:18.387263+00:00",
+  "last_auto_draft_at": "2026-12-29T08:03:42.724842+00:00",
   "reel_selftest": {
     "at": "2026-12-26T04:32:21.977334+00:00",
     "draft": "29d9785942cb",
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 34,
+  "auto_format_index": 35,
   "ig_usage": {
-    "at": "2026-12-29T05:38:38.533222+00:00",
+    "at": "2026-12-29T08:11:02.061884+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -3409,7 +3462,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-29T07:56:00.538397+00:00",
+    "at": "2026-12-29T08:04:37.035622+00:00",
     "tracks": 8,
     "unlocked": 8
   }
