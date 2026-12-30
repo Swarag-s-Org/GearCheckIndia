@@ -4151,9 +4151,171 @@
       "posted_at": "2026-12-30T08:04:24.410369+00:00",
       "permalink": "https://www.instagram.com/reel/DhkLfYxoIdq/",
       "story_shared": true
+    },
+    {
+      "id": "a520b3a37d0f",
+      "status": "failed",
+      "created_at": "2026-12-30T09:01:43.761322+00:00",
+      "slides": [
+        {
+          "id": "320de8da0c5fae7c",
+          "title": "Russia reported over 11 lakh respiratory infection cases in a week, prompting hundreds of schools and childcare facilities to suspend operations. Infl",
+          "category": "world",
+          "source": "Instagram",
+          "link": "https://www.instagram.com/share/FmynoiWlb",
+          "headline": "Russia reports over 11 lakh respiratory infections in a week, many schools suspend work",
+          "summary": "Hundreds of schools and childcare facilities suspended operations, according to CNBC-TV18. Influenza made up 55.4% of viruses identified, with H1N1 the main flu strain.",
+          "blurb": "Russia logged more than 11 lakh respiratory infection cases in a single week, CNBC-TV18 reports, and hundreds of schools and childcare centres have suspended operations. Flu, mainly H1N1, leads the viruses identified, while COVID-19 and others are also adding to the spread.",
+          "card": "cards/20261230-1431-a520b3a37d0f-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Russia's respiratory infection surge",
+      "hook": "Flu season has hit Russia hard 😷",
+      "question": "Are you seeing many people around you down with flu or cough these days?",
+      "hashtags": [
+        "#Russia",
+        "#H1N1",
+        "#Flu",
+        "#COVID19",
+        "#HealthNews",
+        "#WorldNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Russia reports over 11 lakh respiratory infections in a week, many schools suspend work",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T09:06:43.761322+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "Russia reported over 11 lakh respiratory infection cases in a week. The surge prompted hundreds of schools and childcare facilities to suspend operations.",
+          "card": "cards/20261230-1431-a520b3a37d0f-x2.jpg"
+        },
+        {
+          "title": "What is spreading",
+          "body": "Influenza made up 55.4% of viruses identified, and H1N1 is the main flu strain circulating. COVID-19 and other respiratory viruses are also contributing to the spread.",
+          "card": "cards/20261230-1431-a520b3a37d0f-x3.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Why are hundreds of Russian schools suspending work?",
+        "points": [
+          "Over 11 lakh respiratory infections in one week",
+          "Flu was 55.4% of viruses identified, mainly H1N1",
+          "COVID-19 and other viruses are also adding to it"
+        ],
+        "voice": {
+          "file": "cards/20261230-1431-a520b3a37d0f-voice.m4a",
+          "script": [
+            "Why are hundreds of Russian schools suspending work?",
+            "According to CNBC-TV eighteen, a wave of respiratory infections has hit schools and childcare centres.",
+            "Russia reported over eleven lakh respiratory infections in just one week.",
+            "Flu was fifty-five point four percent of viruses identified, mainly H one N one.",
+            "Covid nineteen and other respiratory viruses are also adding to the spread.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.57,
+            11.08,
+            16.24,
+            22.3,
+            27.43
+          ],
+          "total": 30.4
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 620,
+      "decided_at": "2026-12-30T09:03:02.645851+00:00",
+      "error": "Reel upload failed: HTTP 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    },
+    {
+      "id": "367b9e5a57b4",
+      "status": "posted",
+      "created_at": "2026-12-30T09:05:05.040383+00:00",
+      "slides": [
+        {
+          "id": "f67ee69290e5ade4",
+          "title": "Passengers were evacuated from a Frontier Airlines jet at New York's LaGuardia Airport on December 29 following a bomb threat. Flight 2652 had flown f",
+          "category": "world",
+          "source": "Instagram",
+          "link": "https://www.instagram.com/share/GaAvC5s7T",
+          "headline": "Frontier jet evacuated at New York's LaGuardia after bomb threat",
+          "summary": "A Frontier Airlines flight from Detroit was evacuated on December 29 after a bomb threat, according to CNBC-TV18. Officers found nothing of concern, and the threat was deemed non-credible.",
+          "blurb": "A bomb threat led to a Frontier Airlines plane being emptied at New York's LaGuardia Airport on December 29, CNBC-TV18 reports. Passengers on Flight 2652 from Detroit were taken to the terminal while officers searched the aircraft. Nothing of concern turned up, and the threat was deemed non-credible.",
+          "card": "cards/20261230-1435-367b9e5a57b4-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Bomb threat at LaGuardia",
+      "hook": "A tense moment for flyers at one of New York's airports ✈️",
+      "question": "Have you ever faced an unexpected scare or long delay while flying?",
+      "hashtags": [
+        "#FrontierAirlines",
+        "#LaGuardia",
+        "#NewYork",
+        "#AviationNews",
+        "#WorldNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Frontier jet evacuated at New York's LaGuardia after bomb threat",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T09:10:05.040383+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "Passengers were evacuated from a Frontier Airlines jet at New York's LaGuardia Airport following a bomb threat. The aircraft was Flight 2652, which had flown in from Detroit.",
+          "card": "cards/20261230-1435-367b9e5a57b4-x2.jpg"
+        },
+        {
+          "title": "What officers found",
+          "body": "Passengers were taken to the terminal while officers searched the aircraft. Nothing of concern was found, and the threat was deemed non-credible.",
+          "card": "cards/20261230-1435-367b9e5a57b4-x3.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "A bomb threat emptied this jet at LaGuardia",
+        "points": [
+          "Frontier Flight 2652 had flown in from Detroit",
+          "Passengers were moved to the terminal for a search",
+          "Nothing of concern found; threat deemed non-credible"
+        ],
+        "voice": {
+          "file": "cards/20261230-1435-367b9e5a57b4-voice.m4a",
+          "script": [
+            "A bomb threat emptied this jet in New York.",
+            "CNBC TV eighteen reports that a Frontier Airlines jet was evacuated at LaGuardia Airport.",
+            "Frontier flight twenty-six fifty-two had flown in from Detroit.",
+            "Passengers were taken to the terminal while officers searched the aircraft.",
+            "Officers found nothing of concern, and the threat was deemed non-credible.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.18,
+            10.54,
+            14.92,
+            19.32,
+            24.08
+          ],
+          "total": 27.05
+        },
+        "music": "tech-deep-techno-ambience.mp3"
+      },
+      "tg_message_id": 629,
+      "decided_at": "2026-12-30T09:05:50.491812+00:00",
+      "container_id": "18188906620442229",
+      "posted_at": "2026-12-30T09:06:57.531070+00:00",
+      "permalink": "https://www.instagram.com/reel/DhkSpthBXHB/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461457,
+  "tg_offset": 274461461,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -4168,10 +4330,10 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 46,
+  "auto_format_index": 48,
   "ig_usage": {
-    "at": "2026-12-30T08:08:36.043925+00:00",
-    "calls": 7,
+    "at": "2026-12-30T09:08:56.752708+00:00",
+    "calls": 8,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
       "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
@@ -4202,7 +4364,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T08:51:04.911087+00:00",
+    "at": "2026-12-30T09:02:41.462059+00:00",
     "tracks": 8,
     "unlocked": 8
   },
