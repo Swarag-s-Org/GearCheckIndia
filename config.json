@@ -7,8 +7,8 @@
     0,
     7
   ],
-  "max_posts_per_day": 8,
-  "max_drafts_per_day": 10,
+  "max_posts_per_day": 0,
+  "max_drafts_per_day": 0,
   "max_open_drafts": 4,
   "draft_expiry_hours": 12,
   "lookback_hours": 12,
@@ -215,8 +215,10 @@
     ],
     "post_times": [
       "08:00",
+      "09:30",
       "11:00",
       "13:30",
+      "15:30",
       "17:30",
       "19:30",
       "21:30"

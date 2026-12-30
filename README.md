@@ -41,10 +41,10 @@ Limits (edit `config.json`):
 |---|---|---|
 | `quiet_hours` | [0, 7] | no new drafts between midnight and 7 AM IST (taps and `/draft` still work) |
 | `max_stories_per_post` | 1 | stories per post (1 = one article per post; 2-4 = carousel roundups) |
-| `max_drafts_per_day` | 22 | drafts sent to you per day (17 hourly slots plus room for `/draft`) |
+| `max_drafts_per_day` | 0 | 0 = no limit; drafts sent to you per day (17 hourly slots plus room for `/draft`) |
 | `max_open_drafts` | 4 | stop drafting while this many await review |
 | `draft_expiry_hours` | 12 | unreviewed (or approved but not yet posted) drafts expire |
-| `max_posts_per_day` | 17 | once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
+| `max_posts_per_day` | 0 | 0 = no limit; once this many posts went out today, no more automatic hourly drafts (`/draft` and posts you approve still work) |
 
 ## One-time setup
 
@@ -130,7 +130,7 @@ Posts it can't delete are listed there so you can delete them in the Instagram a
 ## Growth features
 
 - **Posting times** (`autopilot.post_times`, IST): a draft at 08:00, 11:00, 13:30, 17:30, 19:30 and 21:30, each
-  posting itself 5 minutes later unless you reject it. `/draft` still adds one any time (daily cap `max_posts_per_day`).
+  posting itself 5 minutes later unless you reject it. `/draft` still adds one any time (no daily cap while `max_posts_per_day` is 0). Send the bot a news link, a forwarded post or plain news text to get a draft of that story.
 - **Explainer slides** (`explainer`): for a one-story post Claude reads the full article and adds 2-4 slides
   ("What happened", "Why it matters", ...), only from facts in the article. Toggle per draft with 📚 on Telegram.
 - **Reels** (`reels`): one-story Reels open with the hook on screen in the first second, then the headline and
