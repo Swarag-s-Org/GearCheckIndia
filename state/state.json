@@ -3963,9 +3963,103 @@
       "posted_at": "2026-12-30T06:15:28.655078+00:00",
       "permalink": "https://www.instagram.com/reel/Dhj_By3PBOw/",
       "story_shared": true
+    },
+    {
+      "id": "4ceb089aa22e",
+      "status": "posted",
+      "created_at": "2026-12-30T06:24:37.335050+00:00",
+      "slides": [
+        {
+          "id": "b4d5589c1555e9ea",
+          "title": "Social media ban for children under 15 goes into effect in Greece on New Years Day",
+          "category": "world",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/social-media-ban-for-children-under-15-goes-into-effect-in-greece-on-new-years-day-11798606879881.html",
+          "headline": "Greece's social media ban for children under 15 starts on New Year's Day",
+          "summary": "Greece is bringing in a ban on social media for children under 15. The measure takes effect on New Year's Day.",
+          "blurb": "Greece is starting the new year with a big rule: no social media for children under 15. It takes effect on New Year's Day. It's a question many parents in India may have thoughts on too, as kids spend more of their lives online.",
+          "card": "cards/20261230-1154-4ceb089aa22e-1.jpg",
+          "photo_card": "cards/20261230-1154-4ceb089aa22e-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261230-1154-4ceb089aa22e-1-src.jpg"
+        }
+      ],
+      "cover_title": "Greece's under-15 social media ban",
+      "hook": "No social media till you're 15? 📵",
+      "question": "Should India have a similar age limit for social media? Why or why not?",
+      "hashtags": [
+        "#Greece",
+        "#SocialMediaBan",
+        "#Parenting",
+        "#OnlineSafety",
+        "#WorldNews",
+        "#India",
+        "#GearCheckIndia"
+      ],
+      "headline": "Greece's social media ban for children under 15 starts on New Year's Day",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T06:29:37.335050+00:00",
+      "explainer": [
+        {
+          "title": "How it works",
+          "body": "Platforms must check that account holders are at least 15, or turn 15 that calendar year. A government app, Kids Wallet, can verify age without sending personal information to the platform, the minister said.",
+          "card": "cards/20261230-1154-4ceb089aa22e-x2.jpg"
+        },
+        {
+          "title": "Who is responsible",
+          "body": "The duty falls on platforms such as Facebook, Instagram and TikTok, not on parents. Companies that fail to comply can face fines of up to 6% of global revenue.",
+          "card": "cards/20261230-1154-4ceb089aa22e-x3.jpg"
+        },
+        {
+          "title": "The concerns",
+          "body": "Psychiatrist Athanasios Kanellopoulos warned children may keep using social media in secret. The minister admitted it is \"not the perfect law\" but said the government had to start somehow.",
+          "card": "cards/20261230-1154-4ceb089aa22e-x4.jpg"
+        },
+        {
+          "title": "Beyond Greece",
+          "body": "Australia brought in an under-16 ban in December 2025. Spain and Denmark are looking into their own bans, while the UK aims to ban under-16 accounts from May.",
+          "card": "cards/20261230-1154-4ceb089aa22e-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Under 15? Greece says no to social media",
+        "points": [
+          "Platforms, not parents, must verify users' age",
+          "Fines can reach 6% of global revenue",
+          "Critics warn children may use it in secret"
+        ],
+        "voice": {
+          "file": "cards/20261230-1154-4ceb089aa22e-voice.m4a",
+          "script": [
+            "Under fifteen? Greece says no social media.",
+            "Greece's ban on social media for children under fifteen starts on New Year's Day.",
+            "The platforms, not parents, are responsible for checking users' ages.",
+            "Companies that fail to comply can be fined six percent of global revenue.",
+            "One psychiatrist warns children may simply keep using it in secret.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.35,
+            8.88,
+            13.56,
+            18.66,
+            23.35
+          ],
+          "total": 26.33
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 594,
+      "decided_at": "2026-12-30T06:26:13.130334+00:00",
+      "container_id": "18188888743442229",
+      "posted_at": "2026-12-30T06:27:30.267336+00:00",
+      "permalink": "https://www.instagram.com/reel/DhkAZmYhC7F/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461452,
+  "tg_offset": 274461454,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -3979,9 +4073,9 @@
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 44,
+  "auto_format_index": 45,
   "ig_usage": {
-    "at": "2026-12-30T06:18:07.072205+00:00",
+    "at": "2026-12-30T06:28:00.984540+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -4013,7 +4107,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T06:11:09.790229+00:00",
+    "at": "2026-12-30T06:21:03.318847+00:00",
     "tracks": 8,
     "unlocked": 8
   }
