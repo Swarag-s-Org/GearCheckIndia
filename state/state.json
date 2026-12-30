@@ -3790,9 +3790,60 @@
       "posted_at": "2026-12-30T05:32:53.417643+00:00",
       "permalink": "https://www.instagram.com/p/Dhj6M7uDQgn/",
       "story_shared": true
+    },
+    {
+      "id": "d71d9e08b7ce",
+      "status": "posted",
+      "created_at": "2026-12-30T05:48:31.760352+00:00",
+      "slides": [
+        {
+          "id": "1bc2256174f9071f",
+          "title": "‘It's his likes and dislikes’: Mohammed Shami hints at Gautam Gambhir's role in his India snub",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/its-his-likes-and-dislikes-mohammed-shami-hints-at-gautam-gambhirs-role-in-his-india-snub-101798602451563.html",
+          "headline": "Shami hints at Gautam Gambhir's role in his India snub",
+          "summary": "Mohammed Shami has suggested that the captain, coach and selectors may have played a role in his exclusion from the India team, according to HT Cricket.",
+          "blurb": "Mohammed Shami has spoken about being left out of the India team. He suggested the captain, coach and selectors may have played a role, with a \"likes and dislikes\" remark that the report links to head coach Gautam Gambhir.",
+          "card": "cards/20261230-1118-d71d9e08b7ce-1.jpg",
+          "photo_card": "cards/20261230-1118-d71d9e08b7ce-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261230-1118-d71d9e08b7ce-1-src.jpg"
+        }
+      ],
+      "cover_title": "Shami on his India snub",
+      "hook": "Mohammed Shami has opened up about his India snub 🏏",
+      "question": "Do you think Shami deserves a place in the India team right now?",
+      "hashtags": [
+        "#MohammedShami",
+        "#GautamGambhir",
+        "#TeamIndia",
+        "#IndianCricket",
+        "#Cricket",
+        "#CricketNews"
+      ],
+      "headline": "Shami hints at Gautam Gambhir's role in his India snub",
+      "as_reel": false,
+      "auto_post_at": "2026-12-30T05:53:31.760352+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "Who does Shami think was behind his India snub?",
+        "points": [
+          "Shami suggests captain and coach may have had a role",
+          "He indicates selectors may have played a part too",
+          "Shami: I did not enter politics because of exclusion"
+        ]
+      },
+      "tg_message_id": 565,
+      "decided_at": "2026-12-30T05:49:23.698627+00:00",
+      "container_id": "18188882356442229",
+      "posted_at": "2026-12-30T05:49:38.956360+00:00",
+      "permalink": "https://www.instagram.com/p/Dhj8HwxDaD9/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461446,
+  "tg_offset": 274461448,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -3806,13 +3857,13 @@
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 41,
+  "auto_format_index": 42,
   "ig_usage": {
-    "at": "2026-12-30T05:38:48.834293+00:00",
+    "at": "2026-12-30T05:49:50.701763+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -3840,7 +3891,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T05:32:35.316480+00:00",
+    "at": "2026-12-30T05:41:03.728459+00:00",
     "tracks": 8,
     "unlocked": 8
   }
