@@ -3911,9 +3911,61 @@
       },
       "tg_message_id": 577,
       "decided_at": "2026-12-30T06:03:47.533258+00:00"
+    },
+    {
+      "id": "3586b1d435b1",
+      "status": "posted",
+      "created_at": "2026-12-30T06:13:29.446901+00:00",
+      "slides": [
+        {
+          "id": "cb92f4794bfbdb1e",
+          "title": "Srinagar Records Coldest Night At Minus 8.3 Degrees Celsius, Dal Lake Freezes",
+          "category": "india",
+          "source": "NDTV",
+          "link": "https://www.ndtv.com/india-news/srinagar-records-coldest-night-at-minus-8-3-degrees-celsius-dal-lake-freezes-jammu-kashmir-snowfall-weather-cold-wave-12529057#publisher=newsstand",
+          "headline": "Dal Lake freezes as Srinagar records coldest night at minus 8.3°C",
+          "summary": "Srinagar recorded its coldest night at minus 8.3 degrees Celsius and Dal Lake has frozen. Srinagar Airport has also announced the suspension of night flight operations.",
+          "blurb": "Srinagar just hit minus 8.3°C, cold enough to freeze the famous Dal Lake. The airport has also announced a suspension of night flights, so if you're heading to Kashmir, check your travel plans with your airline.",
+          "card": "cards/20261230-1143-3586b1d435b1-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Dal Lake freezes at minus 8.3°C",
+      "hook": "Srinagar is freezing, and so is Dal Lake 🥶",
+      "question": "Would you visit Kashmir in this kind of cold, or wait for spring?",
+      "hashtags": [
+        "#Srinagar",
+        "#DalLake",
+        "#Kashmir",
+        "#KashmirWinter",
+        "#ColdWave",
+        "#IndiaNews",
+        "#Winter"
+      ],
+      "headline": "Dal Lake freezes as Srinagar records coldest night at minus 8.3°C",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T06:18:29.446901+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "Srinagar's Dal Lake has frozen",
+        "points": [
+          "Srinagar's coldest night: minus 8.3°C",
+          "Srinagar Airport suspends night flight operations"
+        ],
+        "voice_error": "No module named 'numpy'",
+        "music": "news-welcome-to-the-games.mp3"
+      },
+      "tg_message_id": 582,
+      "decided_at": "2026-12-30T06:14:30.530211+00:00",
+      "container_id": "18188887681442229",
+      "posted_at": "2026-12-30T06:15:28.655078+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhj_By3PBOw/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461450,
+  "tg_offset": 274461452,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -3927,13 +3979,13 @@
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 43,
+  "auto_format_index": 44,
   "ig_usage": {
-    "at": "2026-12-30T05:49:50.701763+00:00",
+    "at": "2026-12-30T06:18:07.072205+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -3961,7 +4013,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T06:02:34.010030+00:00",
+    "at": "2026-12-30T06:11:09.790229+00:00",
     "tracks": 8,
     "unlocked": 8
   }
