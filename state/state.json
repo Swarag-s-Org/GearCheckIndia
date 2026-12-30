@@ -4757,9 +4757,97 @@
       "posted_at": "2026-12-30T12:04:55.663752+00:00",
       "permalink": "https://www.instagram.com/reel/DhknBS7hSsN/",
       "story_shared": true
+    },
+    {
+      "id": "54c75774663b",
+      "status": "posted",
+      "created_at": "2026-12-30T12:21:21.279803+00:00",
+      "slides": [
+        {
+          "id": "fbc3ac66b8c2f5bc",
+          "title": "RBI flags AI, cyber risks to India's financial system",
+          "category": "business",
+          "source": "Tribuneindia",
+          "link": "https://shrts.in/glii1bcgce",
+          "headline": "RBI report flags AI and cyber risks to India's financial system",
+          "summary": "The RBI's Financial Stability Report warns of exposure to geopolitical shocks and emerging cyber and AI-linked risks. It also notes strong macroeconomic fundamentals and well-capitalised banks.",
+          "blurb": "The RBI says AI and cyber threats are emerging risks for India's economy and financial system, along with global tensions. The reassuring part for anyone with money in a bank: its report says banks are well-capitalised, asset quality has improved, and stress tests show resilience even in tough scenarios.",
+          "card": "cards/20261230-1751-54c75774663b-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "RBI flags AI and cyber risks",
+      "hook": "Your bank, AI and cyber threats: here's what the RBI is watching 🔐",
+      "question": "Do you feel your money is safe from online and AI-driven threats?",
+      "hashtags": [
+        "#RBI",
+        "#BankingNews",
+        "#CyberSecurity",
+        "#AI",
+        "#IndianEconomy",
+        "#FinancialStability",
+        "#GearCheckIndia"
+      ],
+      "headline": "RBI report flags AI and cyber risks to India's financial system",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T12:26:21.279803+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "The RBI's Financial Stability Report says India's economy and financial system remain exposed to geopolitical shocks. It also flags emerging cyber and AI-related risks.",
+          "card": "cards/20261230-1751-54c75774663b-x2.jpg"
+        },
+        {
+          "title": "The strengths",
+          "body": "The RBI noted strong macroeconomic fundamentals, well-capitalised banks and improved asset quality.",
+          "card": "cards/20261230-1751-54c75774663b-x3.jpg"
+        },
+        {
+          "title": "Stress test result",
+          "body": "According to the report, stress tests confirmed that banks remain resilient, even under adverse scenarios.",
+          "card": "cards/20261230-1751-54c75774663b-x4.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Is AI a new risk for India's financial system?",
+        "points": [
+          "RBI also flags cyber risks and geopolitical shocks",
+          "Banks are well-capitalised, with better asset quality",
+          "Stress tests show resilience even in adverse scenarios"
+        ],
+        "voice": {
+          "file": "cards/20261230-1751-54c75774663b-voice.m4a",
+          "script": [
+            "Could AI put India's financial system at risk?",
+            "A Reserve Bank of India report has flagged emerging A I linked risks.",
+            "It also warns of exposure to cyber threats and geopolitical shocks.",
+            "Still, it says banks are well capitalised, with improved asset quality.",
+            "And stress tests show banks stay resilient, even in adverse scenarios.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.01,
+            7.15,
+            11.38,
+            15.5,
+            19.75
+          ],
+          "total": 22.27
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 700,
+      "auto_posted": true,
+      "container_id": "18188931697442229",
+      "posted_at": "2026-12-30T12:27:47.639046+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhkpo6hMMVu/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461473,
+  "tg_offset": 274461474,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -4774,13 +4862,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 53,
+  "auto_format_index": 54,
   "ig_usage": {
-    "at": "2026-12-30T12:08:47.409032+00:00",
+    "at": "2026-12-30T12:28:27.099806+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -4808,7 +4896,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T12:11:03.436766+00:00",
+    "at": "2026-12-30T12:22:25.026637+00:00",
     "tracks": 8,
     "unlocked": 8
   },
