@@ -4396,9 +4396,94 @@
       "posted_at": "2026-12-30T09:30:28.035809+00:00",
       "permalink": "https://www.instagram.com/reel/DhkVV5EzPBY/",
       "story_shared": true
+    },
+    {
+      "id": "a573f6d52e40",
+      "status": "rejected",
+      "created_at": "2026-12-30T09:51:17.568323+00:00",
+      "slides": [
+        {
+          "id": "5a4abde71286c4dd",
+          "title": "Smartphones, laptops, TVs to get costlier in 2027",
+          "category": "tech",
+          "source": "Inshorts - Stay Informed",
+          "link": "https://shrts.in/6h74sf7rhq",
+          "headline": "Smartphones, laptops and TVs may get costlier in 2027",
+          "summary": "Experts expect another smartphone price hike in early 2027, with smaller increases likely for laptops than in 2026, according to Inshorts. TVs, washing machines and fridges may see 5-8% increases.",
+          "blurb": "Planning to buy a new phone or appliance? Experts expect prices to climb again in 2027, after a 2026 that saw big hikes blamed on costlier memory chips and war-driven export curbs, Inshorts reports. TVs, fridges and washing machines may go up 5-8%.",
+          "card": "cards/20261230-1521-a573f6d52e40-1.jpg",
+          "photo_card": "cards/20261230-1521-a573f6d52e40-1-photo.jpg",
+          "choice": "card",
+          "photo_src": "cards/20261230-1521-a573f6d52e40-1-src.jpg"
+        }
+      ],
+      "cover_title": "Gadgets may cost more in 2027",
+      "hook": "Your next phone or TV could cost more 📱",
+      "question": "Are you buying anything before prices go up, or will you wait it out?",
+      "hashtags": [
+        "#TechNews",
+        "#Smartphones",
+        "#Laptops",
+        "#SmartTV",
+        "#PriceHike",
+        "#India",
+        "#GearCheckIndia"
+      ],
+      "headline": "Smartphones, laptops and TVs may get costlier in 2027",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T09:56:17.568323+00:00",
+      "explainer": [
+        {
+          "title": "What happened in 2026",
+          "body": "Smartphones, laptops, TVs and home appliances saw substantial price increases in 2026. The article links this to rising memory chip costs and war-driven export constraints.",
+          "card": "cards/20261230-1521-a573f6d52e40-x2.jpg"
+        },
+        {
+          "title": "Phones and laptops",
+          "body": "Experts expect smartphones to get another price hike early in 2027. Laptops may also cost more, but the increases are likely to be smaller than in 2026.",
+          "card": "cards/20261230-1521-a573f6d52e40-x3.jpg"
+        },
+        {
+          "title": "TVs and appliances",
+          "body": "TVs, washing machines and refrigerators may see price increases of 5-8%. These are expectations, not confirmed price changes.",
+          "card": "cards/20261230-1521-a573f6d52e40-x4.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Planning to buy a new phone or TV? Read this",
+        "points": [
+          "Experts expect a phone price hike in early 2027",
+          "Laptop hikes may be smaller than in 2026",
+          "TVs, fridges, washers may rise 5-8%"
+        ],
+        "voice": {
+          "file": "cards/20261230-1521-a573f6d52e40-voice.m4a",
+          "script": [
+            "Planning to buy a new phone or TV?",
+            "Gadgets and TVs may get costlier in twenty twenty-seven, according to Inshorts.",
+            "Experts expect another smartphone price hike early in the year.",
+            "Laptops may also cost more, though by less than in twenty twenty-six.",
+            "TVs, fridges and washing machines may rise five to eight percent.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.01,
+            8.48,
+            12.89,
+            17.44,
+            22.01
+          ],
+          "total": 24.98
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 649,
+      "decided_at": "2026-12-30T09:54:01.439695+00:00"
     }
   ],
-  "tg_offset": 274461463,
+  "tg_offset": 274461469,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -4413,7 +4498,7 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 49,
+  "auto_format_index": 50,
   "ig_usage": {
     "at": "2026-12-30T09:30:42.526887+00:00",
     "calls": 7,
@@ -4447,7 +4532,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T09:41:09.297408+00:00",
+    "at": "2026-12-30T09:52:32.785658+00:00",
     "tracks": 8,
     "unlocked": 8
   },
