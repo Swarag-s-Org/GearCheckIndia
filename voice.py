@@ -71,8 +71,8 @@ def speakable(text: str) -> str:
 
 def speak(lines: list[str], out: Path, *, voice: str, speed: float = 1.05, lang: str = "en-gb") -> dict:
     """Reads the lines into one compressed audio file (.m4a). Returns {"starts": [second each line begins], "total": seconds}."""
+    k = _load()   # first: on GitHub this installs the package, which also brings numpy
     import numpy as np
-    k = _load()
     rate, parts, starts, pos = 24000, [], [], LEAD
     parts.append(np.zeros(int(LEAD * rate), dtype=np.float32))
     for i, line in enumerate(lines):
