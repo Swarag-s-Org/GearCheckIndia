@@ -883,6 +883,21 @@ def publish(image_urls: list[str], caption: str, d: dict | None = None) -> str:
 
 
 def upload_reel(video: Path, caption: str, ai_voice: bool = False) -> str:
+    """Uploads with up to 3 tries. Instagram sometimes rejects a good video ("ProcessingFailedError") and takes the
+    same file a moment later. Nothing is published at this step, so trying again can't create a duplicate."""
+    for attempt in range(1, 4):
+        try:
+            return _upload_reel(video, caption, ai_voice)
+        except RateLimited:
+            raise
+        except (RuntimeError, requests.RequestException) as e:
+            log(f"Reel upload try {attempt} of 3 failed: {e}")
+            if attempt == 3:
+                raise
+            time.sleep(15 * attempt)
+
+
+def _upload_reel(video: Path, caption: str, ai_voice: bool = False) -> str:
     """Creates a Reels container and uploads the video straight to Instagram. Returns the ready container id.
     ai_voice: adds Instagram's "AI info" label, which Meta asks for on realistic AI-made audio."""
     ig = os.environ["IG_USER_ID"]
