@@ -71,8 +71,9 @@ def _decrypt(enc: Path, key: str) -> Path | None:
     return out
 
 
-def pick_music(music_dir: Path) -> Path | None:
-    """A random track: plain files in music/, or encrypted *.enc ones when MUSIC_KEY is set."""
+def pick_music(music_dir: Path, prefer: str | None = None) -> Path | None:
+    """A random track: plain files in music/, or encrypted *.enc ones when MUSIC_KEY is set.
+    prefer: a track name to use again if it is still there, so the posted Reel sounds like its preview."""
     import os
     if not music_dir.is_dir():
         return None
@@ -80,6 +81,7 @@ def pick_music(music_dir: Path) -> Path | None:
     tracks = [p for p in music_dir.glob("*") if p.suffix.lower() in MUSIC_EXT]
     tracks += [p for p in music_dir.glob("*.enc")] if key else []
     random.shuffle(tracks)
+    tracks.sort(key=lambda t: t.name.removesuffix(".enc") != prefer)
     for t in tracks:
         if t.suffix == ".enc":
             plain = _decrypt(t, key)
@@ -142,6 +144,7 @@ def build_reel(slides: list[Path], out: Path, *, brand_name: str, handle: str, m
 from card import _fit, _hex, _wrap  # noqa: E402
 
 HOOK_S, POINT_S, END_S = 2.6, 2.4, 2.2
+MUSIC_UNDER_VOICE = -33   # LUFS; the voice is at -15, so music sits well below it
 BLOCK_BOTTOM = 1470   # keep text above Instagram's caption/buttons area
 _EMOJI = __import__("re").compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\u2B00-\u2BFF]")
 
@@ -205,9 +208,12 @@ def _text_layer(lines, font, line_h, color, width) -> Image.Image:
 
 def build_story_reel(out: Path, *, photo: Image.Image | None, hook: str, headline: str, points: list[str],
                      category_label: str, accent: str, source: str, brand_name: str, handle: str,
-                     music: Path | None) -> Path:
+                     music: Path | None, voice: Path | None = None, voice_starts: list[float] | None = None,
+                     voice_total: float = 0.0) -> Path:
     """One-story Reel: the hook is on screen from the first frame, then the headline and 2-3 key points
-    slide in one by one, then a follow card. Returns the mp4 path."""
+    slide in one by one, then a follow card. Returns the mp4 path.
+    voice: narration whose lines are hook, headline, one per point, sign-off; voice_starts says when each
+    begins, and the text appears in time with it. Music then plays quietly underneath."""
     out.parent.mkdir(parents=True, exist_ok=True)
     acc = _hex(accent)
     M = 80
@@ -233,6 +239,12 @@ def build_story_reel(out: Path, *, photo: Image.Image | None, hook: str, headlin
         timeline.append((f"p{i}", t))
     end_at = t + POINT_S + 0.4
     total = end_at + END_S
+    if voice and len(voice_starts or []) == len(timeline) + 1:
+        timeline = [(name, at) for (name, _), at in zip(timeline, [0.0] + voice_starts[1:-1])]
+        end_at = voice_starts[-1]
+        total = max(voice_total, end_at + END_S)
+    else:
+        voice = None
     starts = dict(timeline)
     nframes = int(total * FPS)
 
@@ -253,9 +265,15 @@ def build_story_reel(out: Path, *, photo: Image.Image | None, hook: str, headlin
     else:
         cmd += ["-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=48000:cl=stereo"]
     fade_out = max(total - 1.5, 0)
-    cmd += ["-filter_complex", f"[0:v]scale=in_range=pc:out_range=tv,format=yuv420p[v];"
-                               f"[1:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.6,"
-                               f"afade=t=out:st={fade_out:.2f}:d=1.5[a]",
+    level = MUSIC_UNDER_VOICE if voice else -14
+    audio = (f"[1:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,loudnorm=I={level}:TP=-1.5:LRA=11,"
+             f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out:.2f}:d=1.5")
+    if voice:
+        cmd += ["-i", str(voice)]
+        audio += (f",aresample=48000,aformat=channel_layouts=stereo[m];"
+                  f"[2:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,apad[n];"
+                  f"[m][n]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0")
+    cmd += ["-filter_complex", f"[0:v]scale=in_range=pc:out_range=tv,format=yuv420p[v];{audio}[a]",
             "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
             "-movflags", "+faststart", "-t", f"{total:.2f}", str(out)]

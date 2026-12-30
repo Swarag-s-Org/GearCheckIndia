@@ -35,6 +35,7 @@ import requests
 from PIL import Image
 
 from card import render_card, render_cover, render_photo_card, render_story, render_text_slide
+from voice import speak
 from reel import _decrypt, build_reel, build_story_reel, pick_music
 
 
@@ -272,12 +273,29 @@ def fetch_candidates(state: dict) -> list[dict]:
     return out
 
 
+def load_page(story: dict) -> str:
+    """The article page (fetched once). Sites that refuse automated readers give "", never their error page."""
+    if "_page" not in story:
+        r = requests.get(story["link"], headers=UA, timeout=20)
+        full = r.text if r.ok else ""
+        if not r.ok:
+            log(f"{story.get('source', 'article')} refused the page (HTTP {r.status_code}); using the feed summary")
+        body = ""
+        for m in re.finditer(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', full):  # many sites keep the text only here
+            try:
+                body = max(body, json.loads(m.group(1), strict=False), key=len)
+            except ValueError:
+                pass
+        story["_body"] = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(body))).split())
+        story["_page"] = full[:300_000]
+    return story["_page"]
+
+
 def fetch_source_photo(story: dict) -> Image.Image | None:
     """The article's main photo: og:image / twitter:image from the page, else the feed's media."""
     urls = []
     try:
-        page = story.get("_page") or requests.get(story["link"], headers=UA, timeout=20).text[:300_000]
-        story["_page"] = page
+        page = load_page(story)
         for prop in ("og:image", "twitter:image"):
             m = (re.search(rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]+content=["\']([^"\']+)', page, re.I)
                  or re.search(rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}["\']', page, re.I))
@@ -304,11 +322,12 @@ def fetch_source_photo(story: dict) -> Image.Image | None:
 def article_text(story: dict, limit: int = 5000) -> str:
     """Readable paragraphs of the article page (for explainer slides); falls back to the feed summary."""
     try:
-        page = story.get("_page") or requests.get(story["link"], headers=UA, timeout=20).text[:300_000]
-        story["_page"] = page
+        page = load_page(story)
     except requests.RequestException as e:
         log(f"article fetch failed: {e}")
         return story.get("summary", "")
+    if len(story.get("_body", "")) > 300:
+        return story["_body"][:limit]
     page = re.sub(r"(?is)<(script|style|noscript|figure|aside|nav|footer|header)\b.*?</\1>", " ", page)
     paras = []
     for m in re.finditer(r"(?is)<p\b[^>]*>(.*?)</p>", page):
@@ -397,7 +416,12 @@ slides: 2-4 explainer slides, only as many as the article's facts support (retur
   * title: max 28 characters, e.g. "What happened", "Why it matters", "The numbers", "What's next", "Who is affected";
   * body: 2-3 short, plain sentences, max 230 characters. No repetition of the first slide.
 reel_hook: max 55 characters, the first words viewers see in the Reel: a punchy, curiosity-raising line that is still accurate (no false clickbait, no emojis).
-reel_points: 2-3 key facts for the Reel, each max 60 characters, plain words, no emojis."""
+reel_points: 2-3 key facts for the Reel, each max 60 characters, plain words, no emojis.
+Spoken script (a voice reads it while the matching text is on screen; about 40-55 words in all, fewer if the facts are few; never pad or repeat):
+- voice_hook: one short spoken line for the hook.
+- voice_headline: one sentence telling the news itself, naming the source if it is a claim or an unconfirmed report.
+- voice_points: exactly one spoken sentence per reel_point, in the same order, max 16 words each.
+Write for the ear: short natural sentences, numbers, money, dates and symbols in words ("ninety-five lakh rupees", "three point five percent"), abbreviations as they are said ("T twenty", "I P O"), no emojis, brackets, hashtags or links."""
 
 EXPLAIN_SCHEMA = {
     "type": "object",
@@ -407,8 +431,11 @@ EXPLAIN_SCHEMA = {
             "required": ["title", "body"], "additionalProperties": False}},
         "reel_hook": {"type": "string"},
         "reel_points": {"type": "array", "items": {"type": "string"}},
+        "voice_hook": {"type": "string"},
+        "voice_headline": {"type": "string"},
+        "voice_points": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["slides", "reel_hook", "reel_points"],
+    "required": ["slides", "reel_hook", "reel_points", "voice_hook", "voice_headline", "voice_points"],
     "additionalProperties": False,
 }
 
@@ -418,7 +445,8 @@ def explain_story(story: dict, pick: dict) -> dict | None:
     if NO_AI:
         return {"slides": [{"title": "What happened", "body": pick["summary"][:230]},
                            {"title": "Why it matters", "body": pick.get("blurb", "")[:230] or pick["summary"][:230]}],
-                "reel_hook": pick["headline"][:55], "reel_points": [pick["summary"][:60]]}
+                "reel_hook": pick["headline"][:55], "reel_points": [pick["summary"][:60]],
+                "script": [pick["headline"], pick["summary"][:120], pick["summary"][:60]]}
     text = article_text(story)
     user = (f"Headline on the first slide: {pick['headline']}\nFirst-slide summary: {pick['summary']}\n"
             f"Source: {story['source']}\n\nArticle text:\n{text}")
@@ -429,8 +457,12 @@ def explain_story(story: dict, pick: dict) -> dict | None:
     slides = [{"title": x["title"].strip()[:40], "body": x["body"].strip()[:300]}
               for x in out.get("slides", []) if x.get("title", "").strip() and x.get("body", "").strip()][:4]
     points = [p.strip()[:80] for p in out.get("reel_points", []) if p.strip()][:3]
+    script = [x.strip() for x in [out.get("voice_hook", ""), out.get("voice_headline", ""), *out.get("voice_points", [])[:3]]]
+    if len(script) != len(points) + 2 or not all(script) or sum(len(x.split()) for x in script) > 90:
+        log("Voice script doesn't match the on-screen points; this Reel will be music only")
+        script = []
     return {"slides": slides, "reel_hook": (out.get("reel_hook") or pick["headline"]).strip()[:70],
-            "reel_points": points}
+            "reel_points": points, "script": script}
 
 
 def choose_stories(candidates: list[dict], state: dict) -> dict | None:
@@ -725,11 +757,12 @@ def publish(image_urls: list[str], caption: str, d: dict | None = None) -> str:
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
 
 
-def upload_reel(video: Path, caption: str) -> str:
-    """Creates a Reels container and uploads the video straight to Instagram. Returns the ready container id."""
+def upload_reel(video: Path, caption: str, ai_voice: bool = False) -> str:
+    """Creates a Reels container and uploads the video straight to Instagram. Returns the ready container id.
+    ai_voice: adds Instagram's "AI info" label, which Meta asks for on realistic AI-made audio."""
     ig = os.environ["IG_USER_ID"]
     container = graph("POST", f"{ig}/media", media_type="REELS", upload_type="resumable",
-                      caption=caption, share_to_feed="true")["id"]
+                      caption=caption, share_to_feed="true", **({"is_ai_generated": "true"} if ai_voice else {}))["id"]
     data = video.read_bytes()
     version = GRAPH.rsplit("/", 1)[-1]
     r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{version}/{container}", data=data, timeout=300,
@@ -742,7 +775,7 @@ def upload_reel(video: Path, caption: str) -> str:
 
 
 def publish_reel(video: Path, caption: str, d: dict | None = None) -> str:
-    container = upload_reel(video, caption)
+    container = upload_reel(video, caption, ai_voice=bool(d and voice_file(d)))
     if d is not None:
         d["container_id"] = container
     try:
@@ -757,6 +790,27 @@ def publish_reel(video: Path, caption: str, d: dict | None = None) -> str:
     return graph("GET", media_id, fields="permalink").get("permalink", media_id)
 
 
+def add_voice(d: dict, script: list[str], out: Path) -> None:
+    """Records the narration once, at draft time, so the posted Reel says exactly what the preview said.
+    Any failure leaves a music-only Reel."""
+    cfg = CONFIG.get("voice") or {}
+    if not cfg.get("enabled") or not script:
+        return
+    try:
+        lines = script + [cfg["sign_off"]]
+        info = speak(lines, out, voice=cfg["name"], speed=float(cfg.get("speed", 1.05)))
+        d["reel"]["voice"] = {"file": out.relative_to(ROOT).as_posix(), "script": lines, **info}
+        log(f"Voice recorded: {info['total']} s")
+    except Exception as e:
+        d["reel"]["voice_error"] = str(e)[:300]
+        log(f"Voice failed, music only: {e}")
+
+
+def voice_file(d: dict) -> Path | None:
+    v = (d.get("reel") or {}).get("voice")
+    return ROOT / v["file"] if v and (ROOT / v["file"]).exists() else None
+
+
 def reel_for(d: dict, name: str) -> Path:
     """Reel of the draft as it stands. One story with a Reel script: animated hook + key points over the
     article photo (or brand background if you chose the card). Otherwise the older slide-show Reel."""
@@ -767,10 +821,15 @@ def reel_for(d: dict, name: str) -> Path:
         if s["choice"] == "photo" and s.get("photo_src") and (ROOT / s["photo_src"]).exists():
             photo = Image.open(ROOT / s["photo_src"])
         cat = CONFIG["categories"].get(s["category"], {"label": s["category"].upper(), "color": "#38bdf8"})
+        music = pick_music(MUSIC_DIR, d["reel"].get("music"))
+        if music:
+            d["reel"]["music"] = music.name
+        v = d["reel"].get("voice") or {}
         return build_story_reel(REELS_DIR / name, photo=photo, hook=d["reel"]["hook"], headline=s["headline"],
                                 points=d["reel"]["points"], category_label=cat["label"], accent=cat["color"],
                                 source=s["source"], brand_name=CONFIG["brand_name"], handle=CONFIG["brand_handle"],
-                                music=pick_music(MUSIC_DIR))
+                                music=music, voice=voice_file(d), voice_starts=v.get("starts"),
+                                voice_total=v.get("total", 0.0))
     images = [ROOT / (s["photo_card"] if s["choice"] == "photo" else s["card"]) for s in k]
     if len(k) > 1:
         stem = Path(k[0]["card"]).stem.rsplit("-", 1)[0]
@@ -899,6 +958,8 @@ def _run_draft(state: dict, manual: bool) -> int:
                 d["explainer"].append({**x, "card": card.relative_to(ROOT).as_posix()})
             d["use_explainer"] = bool(d["explainer"])
             d["reel"] = {"hook": ex["reel_hook"], "points": ex["reel_points"]}
+            if REELS:
+                add_voice(d, ex.get("script") or [], CARDS_DIR / f"{stem}-{did}-voice.m4a")
             log(f"Explainer: {len(d['explainer'])} slides; Reel hook: {ex['reel_hook']}")
         if photos[0] is not None:  # kept for the Reel background (made again at posting time)
             src = CARDS_DIR / f"{stem}-{did}-1-src.jpg"
@@ -950,7 +1011,7 @@ def _run_draft(state: dict, manual: bool) -> int:
         music_note = "" if pick_music(MUSIC_DIR) else " (no music yet: add tracks to music/)"
         with video.open("rb") as f:
             tg("sendVideo", files={"video": f}, chat_id=chat, supports_streaming="true", width=1080, height=1920,
-               caption=f"🎬 Reel preview{music_note}.")
+               caption=f"🎬 Reel preview{' with voice' if voice_file(d) else ''}{music_note}.")
         time.sleep(1)
     except LookupError:
         pass
@@ -1349,17 +1410,24 @@ def dedupe(state: dict) -> None:
     log(msg)
 
 
+def selftest_due(state: dict) -> bool:
+    """Once ever, and once more when the voice is first used (that upload also carries the AI label)."""
+    done = state.get("reel_selftest")
+    return not done or bool((CONFIG.get("voice") or {}).get("enabled") and "voice" not in done)
+
+
 def reel_selftest(state: dict) -> None:
     """Once: builds a Reel from the newest draft and uploads it to Instagram WITHOUT publishing, to prove Reels work.
     The unpublished upload simply expires on Instagram's side."""
     d = next((x for x in reversed(state["drafts"])
-              if x["slides"] and all((ROOT / s["card"]).exists() for s in x["slides"])), None)
+              if x["slides"] and (voice_file(x) or not (CONFIG.get("voice") or {}).get("enabled")) and all((ROOT / s["card"]).exists() for s in x["slides"])), None)
     if not d:
         return
-    state["reel_selftest"] = {"at": now_utc().isoformat(), "draft": d["id"]}
+    state["reel_selftest"] = {"at": now_utc().isoformat(), "draft": d["id"], "voice": bool(voice_file(d))}
     try:
         video = reel_for(d, "selftest.mp4")
-        state["reel_selftest"]["container"] = upload_reel(video, "Upload test - not published")
+        state["reel_selftest"]["container"] = upload_reel(video, "Upload test - not published",
+                                                          ai_voice=bool(voice_file(d)))
         state["reel_selftest"]["ok"] = True
         notify("🎬 Reels are ready: a test Reel uploaded to Instagram fine (it was NOT posted). "
                "Use 🎬 Post as Reel on any draft.")
@@ -1441,7 +1509,7 @@ def run_check(state: dict) -> int:
             enc = list(MUSIC_DIR.glob("*.enc")) if MUSIC_DIR.is_dir() else []
             ok = sum(1 for t in enc if os.environ.get("MUSIC_KEY") and _decrypt_ok(t))
             state["music"] = {"at": now_utc().isoformat(), "tracks": len(enc), "unlocked": ok}
-        if REELS and first and not state.get("reel_selftest") and os.environ.get("IG_ACCESS_TOKEN") and not DRY_RUN:
+        if REELS and first and selftest_due(state) and os.environ.get("IG_ACCESS_TOKEN") and not DRY_RUN:
             reel_selftest(state)
         first = False
         save_state(state)

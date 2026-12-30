@@ -141,3 +141,13 @@ Posts it can't delete are listed there so you can delete them in the Instagram a
   `instagram_manage_insights` permission; likes + comments without it) and the follower count. A weekly report
   arrives on Telegram every Monday morning, or any time with `/report`. Claude sees what performed best when it
   picks the next stories.
+
+## Voiced Reels
+
+One-story Reels are read aloud (`voice` in `config.json`) by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M),
+an open-source voice (Apache 2.0) that runs inside the GitHub job: no account, key or usage limit.
+Claude writes a 40-55 word script from the article; each line of text appears as it is spoken, with music very
+quietly underneath. The voice is recorded once with the draft (`cards/*-voice.m4a`), so the posted Reel sounds like
+its Telegram preview. Voiced Reels carry Instagram's "AI info" label. If the voice fails, the Reel is music only.
+
+`"enabled": false` returns to music-only Reels. Other female voices: `hf_beta`, `bf_emma`, `af_heart`.

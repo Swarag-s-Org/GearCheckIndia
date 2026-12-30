@@ -222,5 +222,11 @@
     ]
   },
   "share_to_story": true,
-  "explainer": true
+  "explainer": true,
+  "voice": {
+    "enabled": true,
+    "name": "hf_alpha",
+    "speed": 1.05,
+    "sign_off": "Follow Gear Check India for daily news."
+  }
 }
