@@ -4845,6 +4845,81 @@
       "posted_at": "2026-12-30T12:27:47.639046+00:00",
       "permalink": "https://www.instagram.com/reel/Dhkpo6hMMVu/",
       "story_shared": true
+    },
+    {
+      "id": "8c89f24d31ae",
+      "status": "posted",
+      "created_at": "2026-12-30T14:02:17.878396+00:00",
+      "slides": [
+        {
+          "id": "f0f4b94bad2a1cfd",
+          "title": "Box Office: Shah Rukh Khan's King Races Towards Rs 400 Crore Globally",
+          "category": "entertainment",
+          "source": "NDTV Trending",
+          "link": "https://www.ndtv.com/entertainment/king-box-office-collection-day-6-shah-rukh-khans-film-races-towards-rs-400-crore-globally-12528608",
+          "headline": "Shah Rukh Khan's King races towards ₹400 crore worldwide",
+          "summary": "Shah Rukh Khan's King is nearing the ₹400 crore mark globally, according to NDTV. On Day 6, the film collected ₹13.30 crore net across 13,838 shows.",
+          "blurb": "Shah Rukh Khan's King is closing in on ₹400 crore worldwide, as per NDTV. Day 6 alone brought in ₹13.30 crore net across 13,838 shows. Have you caught it in theatres yet, or is it still on your list?",
+          "card": "cards/20261230-1932-8c89f24d31ae-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "King nears ₹400 crore worldwide",
+      "hook": "SRK fans, the King scoreboard is moving 👑",
+      "question": "Have you watched King? Rate it out of 10 in the comments.",
+      "hashtags": [
+        "#ShahRukhKhan",
+        "#King",
+        "#SRK",
+        "#BoxOffice",
+        "#Bollywood",
+        "#BoxOfficeCollection",
+        "#GearCheckIndia"
+      ],
+      "headline": "Shah Rukh Khan's King races towards ₹400 crore worldwide",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T14:07:17.878396+00:00",
+      "explainer": [
+        {
+          "title": "Day 6 numbers",
+          "body": "King collected ₹13.30 crore net on its sixth day. The film ran across 13,838 shows that day.",
+          "card": "cards/20261230-1932-8c89f24d31ae-x2.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "King is closing in on a big milestone",
+        "points": [
+          "Day 6 net collection: ₹13.30 crore",
+          "13,838 shows on Day 6"
+        ],
+        "voice": {
+          "file": "cards/20261230-1932-8c89f24d31ae-voice.m4a",
+          "script": [
+            "Shah Rukh Khan's King is closing in on a big milestone.",
+            "According to NDTV, the film is nearing four hundred crore rupees worldwide.",
+            "On day six, it collected thirteen point three crore rupees net.",
+            "That came from thirteen thousand eight hundred and thirty-eight shows.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.35,
+            8.26,
+            12.0,
+            15.65
+          ],
+          "total": 18.18
+        },
+        "music": "tech-deep-techno-ambience.mp3"
+      },
+      "tg_message_id": 706,
+      "auto_posted": true,
+      "container_id": "18188946838442229",
+      "posted_at": "2026-12-30T14:08:25.494548+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhk1JN1P4lf/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461474,
@@ -4854,7 +4929,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-30T12:01:43.046571+00:00",
+  "last_auto_draft_at": "2026-12-30T14:01:51.001978+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -4862,13 +4937,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 54,
+  "auto_format_index": 55,
   "ig_usage": {
-    "at": "2026-12-30T12:28:27.099806+00:00",
+    "at": "2026-12-30T14:09:10.673296+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -4896,7 +4971,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T13:51:09.241415+00:00",
+    "at": "2026-12-30T14:03:07.306601+00:00",
     "tracks": 8,
     "unlocked": 8
   },
