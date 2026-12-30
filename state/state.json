@@ -3841,9 +3841,79 @@
       "posted_at": "2026-12-30T05:49:38.956360+00:00",
       "permalink": "https://www.instagram.com/p/Dhj8HwxDaD9/",
       "story_shared": true
+    },
+    {
+      "id": "ce92f0dd6227",
+      "status": "rejected",
+      "created_at": "2026-12-30T06:02:02.765540+00:00",
+      "slides": [
+        {
+          "id": "29793c76fbd69316",
+          "title": "Marizanne Kapp, Chloe Tryon star as South Africa end India's record 12-match T20I winning streak",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/marizanne-kapp-chloe-tryon-star-as-south-africa-end-indias-record-12-match-t20i-winning-streak-101798599227047.html",
+          "headline": "South Africa end India women's record 12-match T20I winning streak",
+          "summary": "South Africa beat India by 29 runs. Marizanne Kapp delivered a commanding all-round performance, while Chloe Tryon took a career-best five-wicket haul.",
+          "blurb": "India's record run of 12 straight T20I wins is over. South Africa won by 29 runs, with Marizanne Kapp starring all-round and Chloe Tryon taking a career-best five wickets. A tough night, but what a streak it was for our team.",
+          "card": "cards/20261230-1132-ce92f0dd6227-1.jpg",
+          "photo_card": "cards/20261230-1132-ce92f0dd6227-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261230-1132-ce92f0dd6227-1-src.jpg"
+        }
+      ],
+      "cover_title": "India's T20I winning streak ends",
+      "hook": "12 wins in a row, and then South Africa said stop 🏏",
+      "question": "How do you think India will bounce back from this one?",
+      "hashtags": [
+        "#INDvSA",
+        "#WomensCricket",
+        "#TeamIndia",
+        "#T20I",
+        "#CricketNews",
+        "#WomenInBlue"
+      ],
+      "headline": "South Africa end India women's record 12-match T20I winning streak",
+      "as_reel": false,
+      "auto_post_at": "2026-12-30T06:07:02.765540+00:00",
+      "explainer": [
+        {
+          "title": "Kapp leads the charge",
+          "body": "South Africa were 49 for three inside seven overs. Marizanne Kapp then hit 71 off 39 balls, lifting them to 179 for six. She later took 2 for 32.",
+          "card": "cards/20261230-1132-ce92f0dd6227-x2.jpg"
+        },
+        {
+          "title": "Tryon turns the chase",
+          "body": "Chloe Tryon took 5 for 16, her first five-wicket haul in T20Is. Harmanpreet Kaur and Jemimah Rodrigues were among her victims. India finished on 150 for nine.",
+          "card": "cards/20261230-1132-ce92f0dd6227-x3.jpg"
+        },
+        {
+          "title": "The streak that ended",
+          "body": "India had won 12 women's T20Is in a row, their longest such run. Their previous best was seven straight wins between September and November 2018.",
+          "card": "cards/20261230-1132-ce92f0dd6227-x4.jpg"
+        },
+        {
+          "title": "What's next",
+          "body": "The three-match series is level at 1-1. The deciding third T20I is set for Wednesday (local time) at the same venue in Potchefstroom.",
+          "card": "cards/20261230-1132-ce92f0dd6227-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "India's 12-match winning run is over",
+        "points": [
+          "Kapp smashed 71 off 39 balls and took two wickets",
+          "Tryon took five wickets for just 16 runs",
+          "Series level at 1-1, with the decider next"
+        ],
+        "voice_error": "No module named 'numpy'",
+        "music": "tech-minimal-techno-01.mp3"
+      },
+      "tg_message_id": 577,
+      "decided_at": "2026-12-30T06:03:47.533258+00:00"
     }
   ],
-  "tg_offset": 274461448,
+  "tg_offset": 274461450,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -3857,7 +3927,7 @@
     "container": "18187986697442229",
     "ok": true
   },
-  "auto_format_index": 42,
+  "auto_format_index": 43,
   "ig_usage": {
     "at": "2026-12-30T05:49:50.701763+00:00",
     "calls": 7,
@@ -3891,7 +3961,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T05:51:15.680069+00:00",
+    "at": "2026-12-30T06:02:34.010030+00:00",
     "tracks": 8,
     "unlocked": 8
   }
