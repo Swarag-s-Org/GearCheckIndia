@@ -4057,16 +4057,110 @@
       "posted_at": "2026-12-30T06:27:30.267336+00:00",
       "permalink": "https://www.instagram.com/reel/DhkAZmYhC7F/",
       "story_shared": true
+    },
+    {
+      "id": "98b6e98033b8",
+      "status": "posted",
+      "created_at": "2026-12-30T08:01:56.604266+00:00",
+      "slides": [
+        {
+          "id": "53146e67b37583ec",
+          "title": "Virender Sehwag's younger son Vedant storms Cooch Behar Trophy with 50 wickets in five matches",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/virender-sehwags-younger-son-vedant-storms-cooch-behar-trophy-with-50-wickets-in-five-matches-101798612314188.html",
+          "headline": "Sehwag's younger son Vedant takes 50 wickets in five Cooch Behar Trophy matches",
+          "summary": "The 16-year-old off-spinner topped the 2026-27 Cooch Behar Trophy wicket charts with 50 wickets in 10 innings for Delhi, including six five-wicket hauls, HT reports.",
+          "blurb": "Virender Sehwag made bowlers suffer, and now his younger son Vedant is troubling batters. The 16-year-old off-spinner has 50 wickets in just 10 innings for Delhi in the Cooch Behar Trophy, with six five-wicket hauls. That's a name to watch for Indian cricket fans.",
+          "card": "cards/20261230-1331-98b6e98033b8-1.jpg",
+          "photo_card": "cards/20261230-1331-98b6e98033b8-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261230-1331-98b6e98033b8-1-src.jpg"
+        }
+      ],
+      "cover_title": "Vedant Sehwag's 50-wicket run",
+      "hook": "A Sehwag is making headlines again, this time with the ball 🏏",
+      "question": "Do you think we'll see Vedant Sehwag in India colours one day?",
+      "hashtags": [
+        "#VedantSehwag",
+        "#VirenderSehwag",
+        "#CoochBeharTrophy",
+        "#IndianCricket",
+        "#DelhiCricket",
+        "#Cricket",
+        "#GearCheckIndia"
+      ],
+      "headline": "Sehwag's younger son Vedant takes 50 wickets in five Cooch Behar Trophy matches",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T08:06:56.604266+00:00",
+      "explainer": [
+        {
+          "title": "The numbers",
+          "body": "Vedant finished with a bowling average of 18.80. He took at least four wickets in nine of 10 innings. He ended 16 wickets ahead of J&K's Ketan Singh, who was second with 34.",
+          "card": "cards/20261230-1331-98b6e98033b8-x2.jpg"
+        },
+        {
+          "title": "Match by match",
+          "body": "He took 11 wickets against Punjab and eight against Chandigarh. Then came 12 each against Rajasthan and Himachal Pradesh, and seven against Hyderabad.",
+          "card": "cards/20261230-1331-98b6e98033b8-x3.jpg"
+        },
+        {
+          "title": "Turning it around",
+          "body": "Delhi lost their first two games. Vedant's 12-wicket hauls then helped them win two in a row. His best was seven for 44 in the first innings against Rajasthan.",
+          "card": "cards/20261230-1331-98b6e98033b8-x4.jpg"
+        },
+        {
+          "title": "Still no knockouts",
+          "body": "Delhi lost their final group game to Hyderabad. They finished fourth in Group C with 14 points and did not qualify for the knockouts, set to begin on January 3 in Bengaluru.",
+          "card": "cards/20261230-1331-98b6e98033b8-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "50 wickets, yet his team missed the knockouts",
+        "points": [
+          "16 wickets clear of the next best bowler",
+          "Four or more wickets in 9 of 10 innings",
+          "Delhi finished fourth in Group C and went out"
+        ],
+        "voice": {
+          "file": "cards/20261230-1331-98b6e98033b8-voice.m4a",
+          "script": [
+            "Fifty wickets, and still no knockout spot.",
+            "HT reports that Virender Sehwag's younger son Vedant took fifty wickets in five Cooch Behar Trophy matches.",
+            "He finished sixteen wickets ahead of the next best bowler.",
+            "He took at least four wickets in nine of ten innings.",
+            "But Delhi finished fourth in Group C and missed the knockouts.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.03,
+            10.46,
+            14.13,
+            17.46,
+            21.11
+          ],
+          "total": 24.09
+        },
+        "music": "tech-deep-techno-ambience.mp3"
+      },
+      "tg_message_id": 605,
+      "decided_at": "2026-12-30T08:03:18.843733+00:00",
+      "container_id": "18188898307442229",
+      "posted_at": "2026-12-30T08:04:24.410369+00:00",
+      "permalink": "https://www.instagram.com/reel/DhkLfYxoIdq/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461454,
+  "tg_offset": 274461455,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-30T05:31:29.322871+00:00",
+  "last_auto_draft_at": "2026-12-30T08:01:36.101012+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -4074,13 +4168,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 45,
+  "auto_format_index": 46,
   "ig_usage": {
-    "at": "2026-12-30T06:38:26.912606+00:00",
-    "calls": 2,
+    "at": "2026-12-30T08:08:36.043925+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":3,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -4108,7 +4202,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T07:51:02.997429+00:00",
+    "at": "2026-12-30T08:02:49.415259+00:00",
     "tracks": 8,
     "unlocked": 8
   }
