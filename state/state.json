@@ -4481,16 +4481,198 @@
       },
       "tg_message_id": 649,
       "decided_at": "2026-12-30T09:54:01.439695+00:00"
+    },
+    {
+      "id": "3b99eaa9fb75",
+      "status": "posted",
+      "created_at": "2026-12-30T10:01:56.224659+00:00",
+      "slides": [
+        {
+          "id": "95d5883d4e41e9a4",
+          "title": "AI explains how you can save ₹27 crore by 60",
+          "category": "business",
+          "source": "Financial Express",
+          "link": "https://shrts.in/bygqucfgil",
+          "headline": "ChatGPT's 20-year plan targets ₹27 crore by 60, starting with no savings at 40",
+          "summary": "The plan assumes a ₹2.2 lakh monthly salary and ₹90,534 in expenses, Financial Express reports. It suggests an emergency fund first, then saving the surplus for 235 months.",
+          "blurb": "No savings at 40? A ChatGPT plan reported by Financial Express aims for ₹27 crore by 60: build a six-month emergency fund in five months, then save the surplus on a ₹2.2 lakh salary with ₹90,534 expenses. The summary we saw doesn't state the assumed returns or salary growth, so don't treat ₹27 crore as a promise.",
+          "card": "cards/20261230-1531-3b99eaa9fb75-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "₹27 crore by 60? ChatGPT's plan",
+      "hook": "Starting from zero savings at 40? 💰",
+      "question": "Would you trust an AI to plan your retirement?",
+      "hashtags": [
+        "#PersonalFinance",
+        "#RetirementPlanning",
+        "#ChatGPT",
+        "#MoneyMatters",
+        "#Savings",
+        "#India",
+        "#GearCheckIndia"
+      ],
+      "headline": "ChatGPT's 20-year plan targets ₹27 crore by 60, starting with no savings at 40",
+      "as_reel": false,
+      "auto_post_at": "2026-12-30T10:06:56.224659+00:00",
+      "explainer": [
+        {
+          "title": "The starting point",
+          "body": "The plan is for someone with no savings at 40. ChatGPT assumed a monthly salary of ₹2.2 lakh and monthly expenses of ₹90,534.",
+          "card": "cards/20261230-1531-3b99eaa9fb75-x2.jpg"
+        },
+        {
+          "title": "The two steps",
+          "body": "First, build a six-month emergency fund in the first five months. Then save the surplus income for the next 235 months.",
+          "card": "cards/20261230-1531-3b99eaa9fb75-x3.jpg"
+        },
+        {
+          "title": "Read before you copy",
+          "body": "The ₹27 crore target rests on ChatGPT's assumed income and expenses. The article text does not state what investment returns the plan assumes.",
+          "card": "cards/20261230-1531-3b99eaa9fb75-x4.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "No savings at 40? ChatGPT's plan aims for ₹27 crore",
+        "points": [
+          "Assumes ₹2.2 lakh salary, ₹90,534 expenses a month",
+          "First five months: build a six-month emergency fund",
+          "Then save the surplus for 235 months"
+        ],
+        "voice": {
+          "file": "cards/20261230-1531-3b99eaa9fb75-voice.m4a",
+          "script": [
+            "No savings at forty? Here is ChatGPT's plan.",
+            "Financial Express reports that ChatGPT's twenty-year plan targets twenty-seven crore rupees by age sixty.",
+            "It assumes a two point two lakh salary and ninety thousand in monthly expenses.",
+            "First, build a six-month emergency fund in five months.",
+            "Then, save the surplus income for two hundred thirty-five months.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            4.01,
+            11.8,
+            17.27,
+            21.22,
+            25.51
+          ],
+          "total": 28.48
+        },
+        "music": "news-pop-09.mp3"
+      },
+      "tg_message_id": 660,
+      "decided_at": "2026-12-30T10:04:37.963485+00:00",
+      "container_id": "18188912929442229",
+      "posted_at": "2026-12-30T10:05:28.887951+00:00",
+      "permalink": "https://www.instagram.com/p/DhkZZSIJByU/",
+      "story_shared": true
+    },
+    {
+      "id": "91dbdd908a97",
+      "status": "posted",
+      "created_at": "2026-12-30T10:03:33.003545+00:00",
+      "slides": [
+        {
+          "id": "4c96807eb547fe9d",
+          "title": "India clears Starlink, Jio and OneWeb for satellite internet services, but spectrum approval is still pending",
+          "category": "tech",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/tech-news/india-clears-starlink-jio-and-oneweb-for-satellite-internet-services-but-spectrum-approval-is-still-pending-11798621232895.html",
+          "headline": "Starlink, Jio and OneWeb get satcom licences; spectrum approval still pending",
+          "summary": "The government has granted satellite communication licences to Starlink, Reliance Jio and OneWeb, clearing a major regulatory hurdle for satellite broadband. Spectrum approval is still pending.",
+          "blurb": "Internet from space just moved a big step closer in India: Starlink, Jio and OneWeb now have their satellite communication licences. Don't expect to switch over just yet, though, because spectrum approval is still pending.",
+          "card": "cards/20261230-1533-91dbdd908a97-1.jpg",
+          "photo_card": "cards/20261230-1533-91dbdd908a97-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261230-1533-91dbdd908a97-1-src.jpg"
+        }
+      ],
+      "cover_title": "Satellite internet clears a big hurdle",
+      "hook": "Internet straight from space is getting closer to India 🛰️",
+      "question": "Would you try satellite internet at home, or are you happy with your current connection?",
+      "hashtags": [
+        "#Starlink",
+        "#Jio",
+        "#OneWeb",
+        "#SatelliteInternet",
+        "#TechNewsIndia",
+        "#Broadband",
+        "#GearCheckIndia"
+      ],
+      "headline": "Starlink, Jio and OneWeb get satcom licences; spectrum approval still pending",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T10:08:33.003545+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "The Telecom Department told the Rajya Sabha that the three firms got Unified Licences with satellite service authorisation, after agreeing to set conditions, including FDI rules.",
+          "card": "cards/20261230-1533-91dbdd908a97-x2.jpg"
+        },
+        {
+          "title": "Why no launch yet",
+          "body": "The licence alone does not allow commercial satellite broadband. The firms still need spectrum and must meet pending security and technical conditions.",
+          "card": "cards/20261230-1533-91dbdd908a97-x3.jpg"
+        },
+        {
+          "title": "No spectrum auction?",
+          "body": "The government says the Telecom Act 2023 allows administrative allocation for satellite services. It says this suits shared, internationally coordinated spectrum.",
+          "card": "cards/20261230-1533-91dbdd908a97-x4.jpg"
+        },
+        {
+          "title": "What's next",
+          "body": "TRAI gave recommendations in May 2025 and an additional response in December 2025. The government is still considering rules for allocating satellite spectrum.",
+          "card": "cards/20261230-1533-91dbdd908a97-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Starlink has a licence. So why can't it launch yet?",
+        "points": [
+          "Starlink, Jio and OneWeb have satcom licences",
+          "Spectrum and some conditions are still pending",
+          "Government favours allocation over auction"
+        ],
+        "voice": {
+          "file": "cards/20261230-1533-91dbdd908a97-voice.m4a",
+          "script": [
+            "Starlink has a licence, so why the wait?",
+            "The government says Starlink, Jio and OneWeb have been granted satellite communication licences.",
+            "All three now hold licences for satellite communication services.",
+            "But they still need spectrum and must meet remaining conditions.",
+            "The government favours allotting this spectrum directly instead of auctioning it.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.99,
+            9.31,
+            14.13,
+            18.17,
+            23.14
+          ],
+          "total": 26.11
+        },
+        "music": "news-welcome-to-the-games.mp3"
+      },
+      "tg_message_id": 668,
+      "decided_at": "2026-12-30T10:05:41.572889+00:00",
+      "container_id": "18188913070442229",
+      "posted_at": "2026-12-30T10:07:31.494870+00:00",
+      "permalink": "https://www.instagram.com/reel/DhkZlTgRs8j/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461469,
+  "tg_offset": 274461472,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-30T08:01:36.101012+00:00",
+  "last_auto_draft_at": "2026-12-30T10:03:15.294945+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -4498,13 +4680,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 50,
+  "auto_format_index": 52,
   "ig_usage": {
-    "at": "2026-12-30T09:30:42.526887+00:00",
-    "calls": 7,
+    "at": "2026-12-30T10:08:59.394366+00:00",
+    "calls": 22,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":4,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -4532,7 +4714,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T09:52:32.785658+00:00",
+    "at": "2026-12-30T10:04:37.603049+00:00",
     "tracks": 8,
     "unlocked": 8
   },
