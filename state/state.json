@@ -4068,18 +4068,19 @@
   },
   "last_auto_draft_at": "2026-12-30T05:31:29.322871+00:00",
   "reel_selftest": {
-    "at": "2026-12-26T04:32:21.977334+00:00",
-    "draft": "29d9785942cb",
-    "container": "18187986697442229",
+    "at": "2026-12-30T06:31:29.621310+00:00",
+    "draft": "4ceb089aa22e",
+    "voice": true,
+    "container": "18188889061442229",
     "ok": true
   },
   "auto_format_index": 45,
   "ig_usage": {
-    "at": "2026-12-30T06:28:00.984540+00:00",
-    "calls": 7,
+    "at": "2026-12-30T06:38:26.912606+00:00",
+    "calls": 2,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":3,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -4107,7 +4108,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T06:21:03.318847+00:00",
+    "at": "2026-12-30T06:31:29.621205+00:00",
     "tracks": 8,
     "unlocked": 8
   }
