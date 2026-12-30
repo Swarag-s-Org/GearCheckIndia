@@ -4663,16 +4663,110 @@
       "posted_at": "2026-12-30T10:07:31.494870+00:00",
       "permalink": "https://www.instagram.com/reel/DhkZlTgRs8j/",
       "story_shared": true
+    },
+    {
+      "id": "c5e3f9b0f478",
+      "status": "posted",
+      "created_at": "2026-12-30T12:02:11.066033+00:00",
+      "slides": [
+        {
+          "id": "0a5eb086d7704af3",
+          "title": "China to proceed with Brahmaputra mega dam despite new concerns",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/international/china-to-proceed-with-brahmaputra-mega-dam-despite-new-concerns/article71432282.ece",
+          "headline": "China to proceed with Brahmaputra mega dam despite new concerns",
+          "summary": "Beijing calls it the 'project of the century' and has included it in its 15th Five-Year Plan. For India, the concern is its possible impact downstream, The Hindu reports.",
+          "blurb": "China is going ahead with its mega dam on the Brahmaputra despite new concerns, The Hindu reports. For India, the big question is what it could mean downstream, especially after the recent devastating flash flood along the Nepal-China border.",
+          "card": "cards/20261230-1732-c5e3f9b0f478-1.jpg",
+          "photo_card": "cards/20261230-1732-c5e3f9b0f478-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261230-1732-c5e3f9b0f478-1-src.jpg"
+        }
+      ],
+      "cover_title": "China's Brahmaputra mega dam",
+      "hook": "A giant dam upstream, and India is watching closely 🌊",
+      "question": "What should India's next step be on this?",
+      "hashtags": [
+        "#Brahmaputra",
+        "#China",
+        "#India",
+        "#MegaDam",
+        "#Assam",
+        "#ArunachalPradesh",
+        "#IndiaNews"
+      ],
+      "headline": "China to proceed with Brahmaputra mega dam despite new concerns",
+      "as_reel": true,
+      "auto_post_at": "2026-12-30T12:07:11.066033+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "Fresh concerns arose after a devastating glacial collapse along the Nepal-China border. They are unlikely to sway Beijing from building the mega dam, The Hindu reports.",
+          "card": "cards/20261230-1732-c5e3f9b0f478-x2.jpg"
+        },
+        {
+          "title": "Where is the dam?",
+          "body": "It is planned on the lower reaches of the Yarlung Zangbo, or Brahmaputra, in Tibet. The area is seismically active and near the border with India.",
+          "card": "cards/20261230-1732-c5e3f9b0f478-x3.jpg"
+        },
+        {
+          "title": "In China's plan",
+          "body": "On July 23, 2026, China released its 15th Five-Year Plan for renewable energy. It called for advancing major projects, including this one.",
+          "card": "cards/20261230-1732-c5e3f9b0f478-x4.jpg"
+        },
+        {
+          "title": "The timing",
+          "body": "The plan came out a month before the August 26 flash flood and mudslides.",
+          "card": "cards/20261230-1732-c5e3f9b0f478-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "A mega dam on the Brahmaputra, near India's border",
+        "points": [
+          "The site in Tibet is seismically active",
+          "China's five-year renewable energy plan backs it",
+          "New concerns are unlikely to sway Beijing: The Hindu"
+        ],
+        "voice": {
+          "file": "cards/20261230-1732-c5e3f9b0f478-voice.m4a",
+          "script": [
+            "A mega dam is planned near India's border.",
+            "The Hindu reports that China is likely to press ahead with its Brahmaputra dam despite new concerns.",
+            "The site in Tibet lies in a seismically active region.",
+            "China's five-year plan for renewable energy calls for advancing the project.",
+            "According to The Hindu, fresh concerns are unlikely to change Beijing's plans.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.67,
+            8.67,
+            12.13,
+            16.8,
+            21.33
+          ],
+          "total": 23.85
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 690,
+      "decided_at": "2026-12-30T12:03:34.073073+00:00",
+      "container_id": "18188928610442229",
+      "posted_at": "2026-12-30T12:04:55.663752+00:00",
+      "permalink": "https://www.instagram.com/reel/DhknBS7hSsN/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461472,
+  "tg_offset": 274461473,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-30T10:03:15.294945+00:00",
+  "last_auto_draft_at": "2026-12-30T12:01:43.046571+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -4680,13 +4774,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 52,
+  "auto_format_index": 53,
   "ig_usage": {
-    "at": "2026-12-30T10:08:59.394366+00:00",
-    "calls": 22,
+    "at": "2026-12-30T12:08:47.409032+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":4,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -4714,7 +4808,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-30T11:51:08.777781+00:00",
+    "at": "2026-12-30T12:03:19.921409+00:00",
     "tracks": 8,
     "unlocked": 8
   },
