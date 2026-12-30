@@ -135,7 +135,7 @@ Posts it can't delete are listed there so you can delete them in the Instagram a
   ("What happened", "Why it matters", ...), only from facts in the article. Toggle per draft with 📚 on Telegram.
 - **Reels** (`reels`): one-story Reels open with the hook on screen in the first second, then the headline and
   2-3 key points animate in over the article photo (or the brand background if you pick the card), ending on a
-  follow card. Autopilot alternates carousel and Reel (`autopilot.formats`). Add licensed tracks to `music/` for sound.
+  follow card. Autopilot posts a Reel when the voice was recorded and pictures when it wasn't (`autopilot.reel_when_voice`; set it to false to alternate via `autopilot.formats`). Add licensed tracks to `music/` for sound.
 - **Stories** (`share_to_story`): every new post is also put on your Story as a 9:16 image. Never retried.
 - **Performance**: each morning the agent reads every recent post's numbers (reach, saves, shares with the
   `instagram_manage_insights` permission; likes + comments without it) and the follower count. A weekly report

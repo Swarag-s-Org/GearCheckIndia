@@ -208,6 +208,7 @@
     "enabled": true,
     "veto_minutes": 5,
     "use_photos": true,
+    "reel_when_voice": true,
     "formats": [
       "carousel",
       "reel"

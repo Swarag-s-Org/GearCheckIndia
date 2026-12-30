@@ -967,6 +967,8 @@ def _run_draft(state: dict, manual: bool) -> int:
             im.thumbnail((1400, 1400))
             im.save(src, "JPEG", quality=88)
             s0["photo_src"] = src.relative_to(ROOT).as_posix()
+    if AUTOPILOT and AUTO.get("reel_when_voice"):  # voice recorded -> Reel; no voice -> picture post
+        d["as_reel"] = REELS and voice_file(d) is not None
     cover = cover_for(d, slides, f"{stem}-{did}-cover.jpg") if len(slides) > 1 else None
 
     if DRY_RUN:
