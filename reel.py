@@ -144,7 +144,7 @@ def build_reel(slides: list[Path], out: Path, *, brand_name: str, handle: str, m
 from card import _fit, _hex, _wrap  # noqa: E402
 
 HOOK_S, POINT_S, END_S = 2.6, 2.4, 2.2
-MUSIC_UNDER_VOICE = -33   # LUFS; the voice is at -15, so music sits well below it
+MUSIC_UNDER_VOICE = -32.2   # LUFS; the voice is at -15, so music sits well below it
 BLOCK_BOTTOM = 1470   # keep text above Instagram's caption/buttons area
 _EMOJI = __import__("re").compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\u2B00-\u2BFF]")
 
