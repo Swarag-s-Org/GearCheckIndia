@@ -5968,16 +5968,110 @@
       "posted_at": "2026-12-31T08:05:45.118651+00:00",
       "permalink": "https://www.instagram.com/reel/DhmwcRfBRJ1/",
       "story_shared": true
+    },
+    {
+      "id": "6b3b68c5cdac",
+      "status": "posted",
+      "created_at": "2026-12-31T10:02:01.644376+00:00",
+      "slides": [
+        {
+          "id": "7dde4f702d536386",
+          "title": "Who is Bilkis Naz Mirz? Meet Gujarat woman chosen as pilot for India's first bullet train, here's how she got the job",
+          "category": "viral",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/india/who-is-bilkis-naz-mirz-meet-gujarat-woman-chosen-as-pilot-for-indias-first-bullet-train-heres-how-she-got-the-job-11798709382317.html",
+          "headline": "Gujarat woman Bilkis Naz Mirz chosen as pilot for India's first bullet train",
+          "summary": "Mint reports that Bilkis Naz Mirz of Gujarat has been chosen as a pilot for India's first bullet train. According to local media, she earlier joined Ahmedabad Metro as a Station Controller and Train Operator.",
+          "blurb": "Meet Bilkis Naz Mirz from Gujarat, who has been chosen as a pilot for India's first bullet train, Mint reports. Local media say she earlier joined the Ahmedabad Metro as a Station Controller and Train Operator. From metro to bullet train is quite a career jump!",
+          "card": "cards/20261231-1532-6b3b68c5cdac-1.jpg",
+          "photo_card": "cards/20261231-1532-6b3b68c5cdac-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-1532-6b3b68c5cdac-1-src.jpg"
+        }
+      ],
+      "cover_title": "Meet a bullet train pilot from Gujarat",
+      "hook": "From the metro cab to India's first bullet train 🚄",
+      "question": "What would you like to say to her as she takes on this new role?",
+      "hashtags": [
+        "#BulletTrain",
+        "#BilkisNazMirz",
+        "#Gujarat",
+        "#IndianRailways",
+        "#AhmedabadMetro",
+        "#WomenInIndia",
+        "#IndiaNews"
+      ],
+      "headline": "Gujarat woman Bilkis Naz Mirz chosen as pilot for India's first bullet train",
+      "as_reel": false,
+      "auto_post_at": "2026-12-31T10:07:01.644376+00:00",
+      "explainer": [
+        {
+          "title": "Who is she?",
+          "body": "Bilkis is a computer science engineering graduate from Khambhat in Anand district. She joined Ahmedabad Metro in June 2021 and spent nearly five years there.",
+          "card": "cards/20261231-1532-6b3b68c5cdac-x2.jpg"
+        },
+        {
+          "title": "How she was selected",
+          "body": "Local media reports say she cleared an all-India written exam and an interview in New Delhi. She is reportedly undergoing specialised training in Surat.",
+          "card": "cards/20261231-1532-6b3b68c5cdac-x3.jpg"
+        },
+        {
+          "title": "A rare first",
+          "body": "Gujarati media report she is Gujarat's first woman chosen for the role. Bilkis says only two women across India have been selected so far, Navbharat Times reported.",
+          "card": "cards/20261231-1532-6b3b68c5cdac-x4.jpg"
+        },
+        {
+          "title": "About the project",
+          "body": "The 508 km Mumbai–Ahmedabad line has 12 planned stations and is designed for speeds up to 350 kmph. It also features India's first undersea tunnel.",
+          "card": "cards/20261231-1532-6b3b68c5cdac-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "From metro trains to India's first bullet train",
+        "points": [
+          "She worked with Ahmedabad Metro for nearly five years",
+          "Reports say she cleared a national exam and interview",
+          "Only two women selected so far, Bilkis reportedly said"
+        ],
+        "voice": {
+          "file": "cards/20261231-1532-6b3b68c5cdac-voice.m4a",
+          "script": [
+            "From metro trains to India's first bullet train.",
+            "Mint reports that Gujarat's Bilkis Naz Mirza has been chosen as a bullet train pilot.",
+            "She worked with Ahmedabad Metro for nearly five years.",
+            "Local reports say she cleared a national written exam and an interview.",
+            "Bilkis reportedly said only two women have been selected so far.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.01,
+            8.3,
+            11.36,
+            15.58,
+            19.75
+          ],
+          "total": 22.27
+        },
+        "music": "corporate-close-up.mp3"
+      },
+      "tg_message_id": 823,
+      "decided_at": "2026-12-31T10:03:30.280178+00:00",
+      "container_id": "18189067579442229",
+      "posted_at": "2026-12-31T10:04:29.800544+00:00",
+      "permalink": "https://www.instagram.com/p/Dhm-FF9Da5z/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461492,
+  "tg_offset": 274461493,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T08:01:35.855570+00:00",
+  "last_auto_draft_at": "2026-12-31T10:01:37.346429+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -5985,10 +6079,10 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 65,
+  "auto_format_index": 66,
   "ig_usage": {
-    "at": "2026-12-31T08:08:55.501545+00:00",
-    "calls": 7,
+    "at": "2026-12-31T10:08:57.020027+00:00",
+    "calls": 17,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
       "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
@@ -6023,7 +6117,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T09:51:08.397625+00:00",
+    "at": "2026-12-31T10:03:15.669556+00:00",
     "tracks": 8,
     "unlocked": 8
   },
