@@ -5604,6 +5604,100 @@
       "posted_at": "2026-12-31T02:37:39.772924+00:00",
       "permalink": "https://www.instagram.com/reel/DhmK5-aNdz5/",
       "story_shared": true
+    },
+    {
+      "id": "6d70e90fcd19",
+      "status": "posted",
+      "created_at": "2026-12-31T04:07:04.183821+00:00",
+      "slides": [
+        {
+          "id": "65026a603cd2ddaf",
+          "title": "Bengaluru resident bought 3,797 protein bars, Noida customer placed 2,922 orders: Blinkit reveals what India ordered in 2026",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/bengaluru-resident-bought-3-797-protein-bars-noida-customer-placed-2-922-orders-blinkit-reveals-what-india-ordered-in-2026-101798686268329.html",
+          "headline": "Blinkit 2026: Bengaluru user bought 3,797 protein bars, Noida user ordered 2,922 times",
+          "summary": "Blinkit has shared its 2026 shopping trends. It says one Bengaluru resident bought 3,797 protein bars, while a customer in Noida placed 2,922 orders.",
+          "blurb": "Blinkit has revealed how India shopped in 2026, and some numbers are wild 😅 One person in Bengaluru bought 3,797 protein bars, and a Noida customer placed 2,922 orders. Suddenly your own order history doesn't look so bad, right?",
+          "card": "cards/20261231-0937-6d70e90fcd19-1.jpg",
+          "photo_card": "cards/20261231-0937-6d70e90fcd19-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-0937-6d70e90fcd19-1-src.jpg"
+        }
+      ],
+      "cover_title": "3,797 protein bars?!",
+      "hook": "Think you order too much online? Wait till you see this 🛒",
+      "question": "What did you order the most in 2026? Be honest!",
+      "hashtags": [
+        "#Blinkit",
+        "#Bengaluru",
+        "#Noida",
+        "#QuickCommerce",
+        "#YearEnd2026",
+        "#ViralNews",
+        "#IndiaNews"
+      ],
+      "headline": "Blinkit 2026: Bengaluru user bought 3,797 protein bars, Noida user ordered 2,922 times",
+      "as_reel": true,
+      "auto_post_at": "2026-12-31T04:12:04.183821+00:00",
+      "explainer": [
+        {
+          "title": "Biggest and smallest",
+          "body": "Blinkit says the year's biggest single order, worth ₹3,86,853, came from Gurugram. The smallest, from Agra, cost just ₹11. A Hyderabad customer spent ₹1,54,460 on delivery partner tips.",
+          "card": "cards/20261231-0937-6d70e90fcd19-x2.jpg"
+        },
+        {
+          "title": "What India ordered",
+          "body": "According to Blinkit, Indians ordered 17,78,94,089 printouts and 1,59,20,216 litres of Diet Coke. The Diet Coke figure was up 215% from last year.",
+          "card": "cards/20261231-0937-6d70e90fcd19-x3.jpg"
+        },
+        {
+          "title": "Curious combos",
+          "body": "Dahi and cheeni were ordered together 37,69,474 times. Kolkata paired doodh with cola 2,29,727 times, while Hyderabad saw 3,61,960 orders for nimbu and mirchi together.",
+          "card": "cards/20261231-0937-6d70e90fcd19-x4.jpg"
+        },
+        {
+          "title": "City and cart trivia",
+          "body": "Delhi ordered 12,90,847 packs of pav, ahead of Mumbai's 9,86,583. Indians also ordered 35,32,553 wired earphones, and one customer ordered 675 Hot Wheels cars.",
+          "card": "cards/20261231-0937-6d70e90fcd19-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "One Blinkit order cost over ₹3.8 lakh",
+        "points": [
+          "Biggest order: ₹3,86,853, from Gurugram",
+          "Smallest order: just ₹11, from Agra",
+          "Diet Coke orders rose 215% from last year"
+        ],
+        "voice": {
+          "file": "cards/20261231-0937-6d70e90fcd19-voice.m4a",
+          "script": [
+            "One Blinkit order cost over three point eight lakh rupees.",
+            "Blinkit has revealed some surprising shopping trends from twenty twenty-six.",
+            "It says the biggest single order of the year came from Gurugram.",
+            "The smallest came from Agra, at just eleven rupees.",
+            "And Diet Coke orders jumped two hundred fifteen percent from last year.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.46,
+            7.73,
+            11.36,
+            14.56,
+            18.53
+          ],
+          "total": 21.06
+        },
+        "music": "tech-deep-techno-ambience.mp3"
+      },
+      "tg_message_id": 776,
+      "auto_posted": true,
+      "container_id": "18189033199442229",
+      "posted_at": "2026-12-31T04:13:10.154041+00:00",
+      "permalink": "https://www.instagram.com/reel/DhmV1HnB20r/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461486,
@@ -5613,7 +5707,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T02:31:19.596422+00:00",
+  "last_auto_draft_at": "2026-12-31T04:06:39.119716+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -5621,9 +5715,9 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 61,
+  "auto_format_index": 62,
   "ig_usage": {
-    "at": "2026-12-31T02:38:19.515240+00:00",
+    "at": "2026-12-31T04:13:38.951128+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -5659,7 +5753,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T03:58:53.669247+00:00",
+    "at": "2026-12-31T04:08:00.386997+00:00",
     "tracks": 8,
     "unlocked": 8
   },
