@@ -5792,9 +5792,92 @@
       "posted_at": "2026-12-31T05:38:48.126387+00:00",
       "permalink": "https://www.instagram.com/reel/Dhmfm7_zbtq/",
       "story_shared": true
+    },
+    {
+      "id": "f54e5aa323cf",
+      "status": "posted",
+      "created_at": "2026-12-31T07:52:42.637202+00:00",
+      "slides": [
+        {
+          "id": "27de3f275d879c87",
+          "title": "BYD Sealion 7 Dynamic To Become Costlier By Rs. 1 Lakh From Jan 1",
+          "category": "ev",
+          "source": "GaadiWaadi",
+          "link": "https://gaadiwaadi.com/byd-sealion-7-dynamic-to-become-costlier-by-rs-1-lakh-from-jan-1/",
+          "headline": "BYD Sealion 7 Dynamic to cost Rs 1 lakh more from January 1",
+          "summary": "BYD India has confirmed a Rs 1 lakh price hike for the Dynamic, the entry-level variant of its Sealion 7 electric SUV. Other variants and models will cost the same.",
+          "blurb": "Eyeing the BYD Sealion 7? BYD India has confirmed that the entry-level Dynamic variant gets Rs 1 lakh costlier from January 1. The other variants and models stay at the same price, so this one mainly matters if the base trim was on your list.",
+          "card": "cards/20261231-1322-f54e5aa323cf-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "BYD Sealion 7 price hike",
+      "hook": "New year, new price tag for one BYD electric SUV ⚡",
+      "question": "Would a Rs 1 lakh hike change your choice of electric SUV?",
+      "hashtags": [
+        "#BYD",
+        "#BYDSealion7",
+        "#ElectricCars",
+        "#ElectricSUV",
+        "#EVIndia",
+        "#CarNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "BYD Sealion 7 Dynamic to cost Rs 1 lakh more from January 1",
+      "as_reel": false,
+      "auto_post_at": "2026-12-31T07:57:42.637202+00:00",
+      "explainer": [
+        {
+          "title": "When it applies",
+          "body": "The revised price takes effect from January 1, 2027. BYD India has confirmed the increase for the Sealion 7 electric SUV.",
+          "card": "cards/20261231-1322-f54e5aa323cf-x2.jpg"
+        },
+        {
+          "title": "Who is affected",
+          "body": "Buyers looking at the entry-level Dynamic variant will have to pay more. Prices of the other variants and models remain unchanged.",
+          "card": "cards/20261231-1322-f54e5aa323cf-x3.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Eyeing the BYD Sealion 7? Check this price change",
+        "points": [
+          "Entry-level Dynamic gets Rs 1 lakh costlier",
+          "New price applies from January 1, 2027",
+          "Other variants and models stay unchanged"
+        ],
+        "voice": {
+          "file": "cards/20261231-1322-f54e5aa323cf-voice.m4a",
+          "script": [
+            "Eyeing the BYD Sealion Seven? Check this first.",
+            "BYD India has confirmed a price hike for one variant of this electric SUV.",
+            "The entry-level Dynamic variant will cost one lakh rupees more.",
+            "The new price applies from January first, twenty twenty-seven.",
+            "Other variants and models will cost the same as before.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.31,
+            8.41,
+            12.25,
+            16.03,
+            19.19
+          ],
+          "total": 21.72
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 803,
+      "decided_at": "2026-12-31T07:54:14.462319+00:00",
+      "container_id": "18189055657442229",
+      "posted_at": "2026-12-31T07:54:56.172021+00:00",
+      "permalink": "https://www.instagram.com/p/DhmvQHwCUte/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461488,
+  "tg_offset": 274461491,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -5809,13 +5892,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 63,
+  "auto_format_index": 64,
   "ig_usage": {
-    "at": "2026-12-31T05:39:02.475610+00:00",
-    "calls": 7,
+    "at": "2026-12-31T07:58:23.791375+00:00",
+    "calls": 13,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -5847,7 +5930,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T07:41:11.364480+00:00",
+    "at": "2026-12-31T07:51:41.515261+00:00",
     "tracks": 8,
     "unlocked": 8
   },
