@@ -5875,16 +5875,109 @@
       "posted_at": "2026-12-31T07:54:56.172021+00:00",
       "permalink": "https://www.instagram.com/p/DhmvQHwCUte/",
       "story_shared": true
+    },
+    {
+      "id": "bc967906831d",
+      "status": "posted",
+      "created_at": "2026-12-31T08:02:05.915224+00:00",
+      "slides": [
+        {
+          "id": "196ff9cdb30e85b9",
+          "title": "Massive avalanche hits J&K's Gurez, buries village, Army base; dozens missing",
+          "category": "india",
+          "source": "India Today",
+          "link": "https://www.indiatoday.in/india/story/jammu-and-kashmir-gurez-avalanche-buries-tulail-valley-village-army-base-several-feared-missing-signal-cut-one-of-the-biggest-3072479-2026-12-31?utm_source=rss",
+          "headline": "Massive avalanche hits Gurez in J&K, dozens reported missing",
+          "summary": "A massive avalanche has struck Gurez in Jammu and Kashmir, burying a village and an Army base, according to India Today. Dozens are reported missing.",
+          "blurb": "A massive avalanche has hit Gurez in Jammu and Kashmir, and India Today reports that a village and an Army base have been buried. Dozens are reported missing. This is a developing story, so details may change.",
+          "card": "cards/20261231-1332-bc967906831d-1.jpg",
+          "photo_card": "cards/20261231-1332-bc967906831d-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-1332-bc967906831d-1-src.jpg"
+        }
+      ],
+      "cover_title": "Avalanche hits Gurez in J&K",
+      "hook": "Worrying news from Kashmir on the last day of the year 🙏",
+      "question": "Would you like to leave a message of hope for those missing and the people of Gurez?",
+      "hashtags": [
+        "#Gurez",
+        "#JammuAndKashmir",
+        "#Avalanche",
+        "#Bandipora",
+        "#IndiaNews",
+        "#Kashmir"
+      ],
+      "headline": "Massive avalanche hits Gurez in J&K, dozens reported missing",
+      "as_reel": true,
+      "auto_post_at": "2026-12-31T08:07:05.915224+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "An avalanche hit GG Sheikh village in Gurez's Tulail Valley, burying the village and an Army unit base. Several people are feared missing and many others are stranded.",
+          "card": "cards/20261231-1332-bc967906831d-x2.jpg"
+        },
+        {
+          "title": "Rescue hurdles",
+          "body": "All roads to the area are blocked and mobile signals are cut off. The Gurez SDM told India Today an NDRF team was on its way.",
+          "card": "cards/20261231-1332-bc967906831d-x3.jpg"
+        },
+        {
+          "title": "Official response",
+          "body": "The Chief Minister is closely monitoring the situation. His office is coordinating with teams on the ground for rescue and relief operations.",
+          "card": "cards/20261231-1332-bc967906831d-x4.jpg"
+        },
+        {
+          "title": "The bigger picture",
+          "body": "Avalanches have struck Sonamarg, Gurez and Machil over the past four days. Heavy snow and rain have blocked roads and stranded tourists across the Kashmir Valley.",
+          "card": "cards/20261231-1332-bc967906831d-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "A village buried under snow, and cut off",
+        "points": [
+          "Village and Army unit base buried in Gurez",
+          "Roads blocked and mobile signals cut off",
+          "NDRF team on its way, the Gurez SDM said"
+        ],
+        "voice": {
+          "file": "cards/20261231-1332-bc967906831d-voice.m4a",
+          "script": [
+            "A village buried under snow, and cut off.",
+            "India Today reports a massive avalanche in Gurez, Jammu and Kashmir, with several feared missing.",
+            "It buried GG Sheikh village and an Army unit base.",
+            "Blocked roads and lost mobile signals are making it hard to reach them.",
+            "The Gurez S D M said an N D R F team was on its way.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.54,
+            8.33,
+            11.72,
+            15.71,
+            19.47
+          ],
+          "total": 22.0
+        },
+        "music": "hiphop-basketball-training.mp3"
+      },
+      "tg_message_id": 813,
+      "decided_at": "2026-12-31T08:04:31.521720+00:00",
+      "container_id": "18189056326442229",
+      "posted_at": "2026-12-31T08:05:45.118651+00:00",
+      "permalink": "https://www.instagram.com/reel/DhmwcRfBRJ1/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461491,
+  "tg_offset": 274461492,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T05:31:26.764440+00:00",
+  "last_auto_draft_at": "2026-12-31T08:01:35.855570+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -5892,13 +5985,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 64,
+  "auto_format_index": 65,
   "ig_usage": {
-    "at": "2026-12-31T07:58:23.791375+00:00",
-    "calls": 13,
+    "at": "2026-12-31T08:08:55.501545+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -5930,7 +6023,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T07:51:41.515261+00:00",
+    "at": "2026-12-31T08:03:17.627712+00:00",
     "tracks": 8,
     "unlocked": 8
   },
