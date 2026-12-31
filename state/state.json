@@ -6324,16 +6324,110 @@
       "posted_at": "2026-12-31T14:04:29.394597+00:00",
       "permalink": "https://www.instagram.com/p/DhnZiB1ihg6/",
       "story_shared": true
+    },
+    {
+      "id": "aa2db76829be",
+      "status": "posted",
+      "created_at": "2026-12-31T16:02:23.975586+00:00",
+      "slides": [
+        {
+          "id": "caff936a79884dad",
+          "title": "India's men's and women's cricket teams qualify for 2028 Los Angeles Olympics",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/indias-mens-and-womens-cricket-teams-qualify-for-2028-los-angeles-olympics-101798724757525.html",
+          "headline": "India's men's and women's cricket teams qualify for the LA 2028 Olympics",
+          "summary": "Both Indian cricket teams have qualified for the 2028 Los Angeles Olympics. All cricket matches at the Games will be played at the Fairgrounds in Pomona, Southern California.",
+          "blurb": "Team India is going to the Olympics, and it's both the men's and women's sides! 🇮🇳 Cricket at LA 2028 will be played at the Fairgrounds in Pomona, Southern California, so fans can start dreaming of a shot at two medals.",
+          "card": "cards/20261231-2132-aa2db76829be-1.jpg",
+          "photo_card": "cards/20261231-2132-aa2db76829be-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-2132-aa2db76829be-1-src.jpg"
+        }
+      ],
+      "cover_title": "Team India is Olympics-bound",
+      "hook": "Cricket + Olympics + India. Yes, it's happening! 🏏",
+      "question": "Who do you want to see leading India's charge for gold in LA 2028?",
+      "hashtags": [
+        "#TeamIndia",
+        "#LA2028",
+        "#Olympics",
+        "#IndianCricket",
+        "#CricketAtOlympics",
+        "#WomenInBlue",
+        "#Cricket"
+      ],
+      "headline": "India's men's and women's cricket teams qualify for the LA 2028 Olympics",
+      "as_reel": true,
+      "auto_post_at": "2026-12-31T16:07:23.975586+00:00",
+      "explainer": [
+        {
+          "title": "How India got in",
+          "body": "India's men qualified as Asia's highest-ranked side in the ICC T20I rankings. The women earned their berth through their finish in the ICC Women's T20 World Cup. The ICC and IOC confirmed it on Thursday.",
+          "card": "cards/20261231-2132-aa2db76829be-x2.jpg"
+        },
+        {
+          "title": "Who else is in",
+          "body": "Great Britain (via England), Australia and South Africa have qualified in both events. Hosts USA have also secured a men's spot.",
+          "card": "cards/20261231-2132-aa2db76829be-x3.jpg"
+        },
+        {
+          "title": "Spots still open",
+          "body": "The last men's spot will be decided at a qualifier in Bangladesh, February 5-13, 2027. The women's fifth spot goes by T20I rankings, and the sixth via a qualifier in the USA in 2028.",
+          "card": "cards/20261231-2132-aa2db76829be-x4.jpg"
+        },
+        {
+          "title": "Medal format",
+          "body": "Each event has six teams in two groups of three. Teams play four matches each before the medal games: the top two fight for gold, third and fourth for bronze.",
+          "card": "cards/20261231-2132-aa2db76829be-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Cricket at the Olympics: is India in?",
+        "points": [
+          "Men got in on ICC T20I rankings",
+          "Women qualified via their T20 World Cup finish",
+          "Six teams will compete in each event"
+        ],
+        "voice": {
+          "file": "cards/20261231-2132-aa2db76829be-voice.m4a",
+          "script": [
+            "Cricket at the Olympics. Is India in?",
+            "Yes, India's men's and women's teams have both qualified for Los Angeles twenty twenty-eight.",
+            "The men got in through the I C C T twenty international rankings.",
+            "The women qualified through their finish at the T twenty World Cup.",
+            "Six teams will compete for medals in each event.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.46,
+            7.9,
+            11.61,
+            15.05,
+            17.91
+          ],
+          "total": 20.44
+        },
+        "music": "tech-minimal-techno-01.mp3"
+      },
+      "tg_message_id": 860,
+      "decided_at": "2026-12-31T16:04:16.938044+00:00",
+      "container_id": "18189110878442229",
+      "posted_at": "2026-12-31T16:05:27.757871+00:00",
+      "permalink": "https://www.instagram.com/reel/DhnnVHLMH6Y/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461496,
+  "tg_offset": 274461497,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T14:01:35.139397+00:00",
+  "last_auto_draft_at": "2026-12-31T16:01:57.807267+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -6341,13 +6435,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 69,
+  "auto_format_index": 70,
   "ig_usage": {
-    "at": "2026-12-31T14:08:54.923344+00:00",
-    "calls": 15,
+    "at": "2026-12-31T16:09:22.056444+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -6379,7 +6473,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T15:51:05.684067+00:00",
+    "at": "2026-12-31T16:04:00.182273+00:00",
     "tracks": 8,
     "unlocked": 8
   },
