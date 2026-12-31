@@ -5510,6 +5510,100 @@
         "total_interactions": 3,
         "at": "2026-12-31T00:31:47.500370+00:00"
       }
+    },
+    {
+      "id": "18bc89f12bcc",
+      "status": "posted",
+      "created_at": "2026-12-31T02:31:40.732625+00:00",
+      "slides": [
+        {
+          "id": "00207c6dbd74c056",
+          "title": "Death toll in avalanches in J&K, Ladakh touches 23; three others missing",
+          "category": "india",
+          "source": "The Hindu",
+          "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/death-toll-in-avalanches-in-jk-ladakh-touches-23-three-others-missing/article71873393.ece",
+          "headline": "Avalanche death toll in J&K and Ladakh rises to 23, three still missing",
+          "summary": "Police, Army, Border Roads Organisation and National Highways teams are carrying out rescue, relief and road-restoration work in affected areas, officials say.",
+          "blurb": "Heartbreaking news from the mountains: avalanches in J&K and Ladakh have now claimed 23 lives, and three people are still missing. Police, the Army and road teams are working on rescue, relief and reopening routes, so if you're planning a trip up there, please check local advisories first.",
+          "card": "cards/20261231-0801-18bc89f12bcc-1.jpg",
+          "photo_card": "cards/20261231-0801-18bc89f12bcc-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-0801-18bc89f12bcc-1-src.jpg"
+        }
+      ],
+      "cover_title": "J&K and Ladakh avalanches",
+      "hook": "A grim end to the year in J&K and Ladakh 🏔️",
+      "question": "Do you have family or friends in the affected areas, and are they safe?",
+      "hashtags": [
+        "#JammuAndKashmir",
+        "#Ladakh",
+        "#Avalanche",
+        "#IndianArmy",
+        "#BRO",
+        "#IndiaNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Avalanche death toll in J&K and Ladakh rises to 23, three still missing",
+      "as_reel": true,
+      "auto_post_at": "2026-12-31T02:36:40.732625+00:00",
+      "explainer": [
+        {
+          "title": "Who is still missing",
+          "body": "Two security guards posted at a power company at Nilgrath near Sonamarg are reported missing. A snow-clearance helper went missing on the Chandanwari-Pahalgam road after an avalanche on December 27.",
+          "card": "cards/20261231-0801-18bc89f12bcc-x2.jpg"
+        },
+        {
+          "title": "Rescue at Minamarg",
+          "body": "Officials said 65 people were rescued alive near Minamarg police post in Drass. Ladakh's chief secretary said all civilians stranded at Minamarg have been shifted.",
+          "card": "cards/20261231-0801-18bc89f12bcc-x3.jpg"
+        },
+        {
+          "title": "The wider toll",
+          "body": "The report puts deaths from weather-related incidents in both UTs at 28 in five days. The dead include four Army personnel and four tourists from Odisha, who died in a boulder slip.",
+          "card": "cards/20261231-0801-18bc89f12bcc-x4.jpg"
+        },
+        {
+          "title": "Warning in Kishtwar",
+          "body": "A medium-danger avalanche warning was issued for 24 hours for areas above 2,200 metres. Residents were advised to avoid avalanche-prone slopes, steep snowy hillsides and nallahs.",
+          "card": "cards/20261231-0801-18bc89f12bcc-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Buried under snow: three people are still missing",
+        "points": [
+          "Avalanche toll in J&K and Ladakh has risen to 23",
+          "65 people rescued alive near Minamarg, officials say",
+          "Kishtwar was put on a 24-hour avalanche warning"
+        ],
+        "voice": {
+          "file": "cards/20261231-0801-18bc89f12bcc-voice.m4a",
+          "script": [
+            "Three people are still missing in the snow.",
+            "The Hindu reports that the avalanche death toll in Jammu and Kashmir and Ladakh is now twenty-three.",
+            "The toll reached twenty-three after five more bodies were recovered in a day.",
+            "Officials say sixty-five people were rescued alive near Minamarg in Drass.",
+            "Kishtwar was also put on a twenty-four hour avalanche warning.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.39,
+            8.07,
+            12.15,
+            16.72,
+            20.26
+          ],
+          "total": 22.79
+        },
+        "music": "corporate-close-up.mp3"
+      },
+      "tg_message_id": 766,
+      "auto_posted": true,
+      "container_id": "18189023794442229",
+      "posted_at": "2026-12-31T02:37:39.772924+00:00",
+      "permalink": "https://www.instagram.com/reel/DhmK5-aNdz5/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461486,
@@ -5519,7 +5613,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-30T16:01:39.941949+00:00",
+  "last_auto_draft_at": "2026-12-31T02:31:19.596422+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -5527,12 +5621,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 60,
+  "auto_format_index": 61,
   "ig_usage": {
-    "at": "2026-12-31T00:38:27.022282+00:00",
-    "calls": 67,
+    "at": "2026-12-31T02:38:19.515240+00:00",
+    "calls": 7,
     "usage": {
-      "X-Business-Use-Case-Usage": "{\"17841413266865280\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}],\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}"
+      "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -5564,7 +5659,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T02:21:10.063072+00:00",
+    "at": "2026-12-31T02:32:32.085835+00:00",
     "tracks": 8,
     "unlocked": 8
   },
