@@ -222,7 +222,8 @@
       "17:30",
       "19:30",
       "21:30"
-    ]
+    ],
+    "section_slots": {"11:00": "tech", "17:30": "auto"}
   },
   "share_to_story": true,
   "explainer": true,

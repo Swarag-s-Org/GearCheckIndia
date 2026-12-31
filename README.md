@@ -130,7 +130,7 @@ Posts it can't delete are listed there so you can delete them in the Instagram a
 ## Growth features
 
 - **Posting times** (`autopilot.post_times`, IST): a draft at 08:00, 11:00, 13:30, 17:30, 19:30 and 21:30, each
-  posting itself 5 minutes later unless you reject it. `/draft` still adds one any time (no daily cap while `max_posts_per_day` is 0). Send the bot a news link, a forwarded post, plain news text or a picture of the news (Inshorts card, screenshot) to get a draft of that story.
+  posting itself 5 minutes later unless you reject it. `/draft` still adds one any time (no daily cap while `max_posts_per_day` is 0). Send the bot a news link, a forwarded post, plain news text or a picture of the news (Inshorts card, screenshot) to get a draft of that story. Send a topic (`electric scooters`, or `/topic electric scooters`) and it searches the web for the latest news on it. `autopilot.section_slots` reserves posting times for a section (11:00 tech, 17:30 auto); if nothing good is there, any topic is used.
 - **Explainer slides** (`explainer`): for a one-story post Claude reads the full article and adds 2-4 slides
   ("What happened", "Why it matters", ...), only from facts in the article. Toggle per draft with 📚 on Telegram.
 - **Reels** (`reels`): one-story Reels open with the hook on screen in the first second, then the headline and
