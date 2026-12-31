@@ -6149,6 +6149,91 @@
       "posted_at": "2026-12-31T10:18:23.756464+00:00",
       "permalink": "https://www.instagram.com/p/Dhm_q-1Dq5C/",
       "story_shared": true
+    },
+    {
+      "id": "da1316f592e6",
+      "status": "posted",
+      "created_at": "2026-12-31T12:06:59.197169+00:00",
+      "slides": [
+        {
+          "id": "1dfb477fefefde0b",
+          "title": "Higher ethanol blends face fresh scrutiny as Parliamentary panel flags emission risks, fuel economy penalty",
+          "category": "cars",
+          "source": "ET Auto",
+          "link": "https://auto.economictimes.indiatimes.com/news/oil-and-lubes/higher-ethanol-blends-face-fresh-scrutiny-as-parliamentary-panel-flags-emission-risks-fuel-economy-penalty/137192327",
+          "headline": "Parliamentary panel flags mileage and emission concerns over higher ethanol blends",
+          "summary": "A Parliamentary panel has flagged emission risks and a fuel economy penalty with higher ethanol blends. It cautioned that the ethanol push should not divert policy focus and funds from electric and hydrogen vehicles.",
+          "blurb": "Worried about what more ethanol in your fuel means for mileage? A Parliamentary panel has now flagged a fuel economy penalty and emission risks with higher blends. It also says the ethanol push shouldn't take attention or money away from electric and hydrogen vehicles.",
+          "card": "cards/20261231-1736-da1316f592e6-1.jpg",
+          "photo_card": "cards/20261231-1736-da1316f592e6-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-1736-da1316f592e6-1-src.jpg"
+        }
+      ],
+      "cover_title": "Ethanol blends under scrutiny",
+      "hook": "Your mileage is back in the ethanol debate ⛽",
+      "question": "Have you noticed any change in your vehicle's mileage lately?",
+      "hashtags": [
+        "#Ethanol",
+        "#EthanolBlending",
+        "#Mileage",
+        "#FuelEconomy",
+        "#CarsIndia",
+        "#BikesIndia",
+        "#ElectricVehicles",
+        "#GearCheckIndia"
+      ],
+      "headline": "Parliamentary panel flags mileage and emission concerns over higher ethanol blends",
+      "as_reel": true,
+      "auto_post_at": "2026-12-31T12:11:59.197169+00:00",
+      "explainer": [
+        {
+          "title": "What the panel flagged",
+          "body": "A Parliamentary panel has raised concerns over higher ethanol blends. It flagged emission risks and a penalty on fuel economy.",
+          "card": "cards/20261231-1736-da1316f592e6-x2.jpg"
+        },
+        {
+          "title": "The EV and hydrogen angle",
+          "body": "The panel cautioned that the focus on ethanol should not divert policy attention or fiscal support from zero-emission mobility, including electric and hydrogen fuel-cell vehicles.",
+          "card": "cards/20261231-1736-da1316f592e6-x3.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "More ethanol in fuel? A panel has concerns",
+        "points": [
+          "Panel flags emission risks with higher blends",
+          "It also flags a fuel economy penalty",
+          "Says EVs and hydrogen must not lose focus or funds"
+        ],
+        "voice": {
+          "file": "cards/20261231-1736-da1316f592e6-voice.m4a",
+          "script": [
+            "More ethanol in your fuel? There are concerns.",
+            "A Parliamentary panel has flagged mileage and emission concerns over higher ethanol blends.",
+            "It says higher blends carry emission risks.",
+            "It also points to a penalty on fuel economy.",
+            "And it says ethanol must not take focus or funds from electric and hydrogen vehicles.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.86,
+            8.37,
+            10.93,
+            13.73,
+            18.87
+          ],
+          "total": 21.4
+        },
+        "music": "corporate-close-up.mp3"
+      },
+      "tg_message_id": 841,
+      "auto_posted": true,
+      "container_id": "18189082249442229",
+      "posted_at": "2026-12-31T12:13:36.724780+00:00",
+      "permalink": "https://www.instagram.com/reel/DhnMzg5IAzL/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461495,
@@ -6158,7 +6243,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T10:01:37.346429+00:00",
+  "last_auto_draft_at": "2026-12-31T12:06:37.344949+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -6166,13 +6251,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 67,
+  "auto_format_index": 68,
   "ig_usage": {
-    "at": "2026-12-31T10:18:36.694673+00:00",
-    "calls": 15,
+    "at": "2026-12-31T12:13:51.435486+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":5,\"total_cputime\":0,\"total_time\":2}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -6204,7 +6289,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T11:58:57.302450+00:00",
+    "at": "2026-12-31T12:08:09.024840+00:00",
     "tracks": 8,
     "unlocked": 8
   },
