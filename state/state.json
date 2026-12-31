@@ -5698,6 +5698,100 @@
       "posted_at": "2026-12-31T04:13:10.154041+00:00",
       "permalink": "https://www.instagram.com/reel/DhmV1HnB20r/",
       "story_shared": true
+    },
+    {
+      "id": "b37a9bcf17fe",
+      "status": "posted",
+      "created_at": "2026-12-31T05:31:56.205054+00:00",
+      "slides": [
+        {
+          "id": "15e01aefe23fdba0",
+          "title": "Kane Williamson earns knighthood in New Zealand New Year Honours for outstanding cricket career",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/kane-williamson-earns-knighthood-in-new-zealand-new-year-honours-for-outstanding-cricket-career-101798693268872.html",
+          "headline": "Kane Williamson earns knighthood in New Zealand's New Year Honours",
+          "summary": "The former New Zealand captain is set to become only the second cricketer from his country to be knighted, after Richard Hadlee. He said it was \"never on my radar\".",
+          "blurb": "It's going to be Sir Kane Williamson! 🏏 The former New Zealand captain is being knighted, and only Richard Hadlee had received that honour among the country's cricketers before him. Williamson, known for his modesty, called it \"just so unexpected\".",
+          "card": "cards/20261231-1101-b37a9bcf17fe-1.jpg",
+          "photo_card": "cards/20261231-1101-b37a9bcf17fe-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20261231-1101-b37a9bcf17fe-1-src.jpg"
+        }
+      ],
+      "cover_title": "Sir Kane Williamson",
+      "hook": "Cricket's nice guy is now a knight 👑",
+      "question": "What's your favourite Kane Williamson moment?",
+      "hashtags": [
+        "#KaneWilliamson",
+        "#SirKane",
+        "#Cricket",
+        "#NewZealandCricket",
+        "#BlackCaps",
+        "#CricketNews",
+        "#NewYearHonours"
+      ],
+      "headline": "Kane Williamson earns knighthood in New Zealand's New Year Honours",
+      "as_reel": true,
+      "auto_post_at": "2026-12-31T05:36:56.205054+00:00",
+      "explainer": [
+        {
+          "title": "The numbers",
+          "body": "Williamson scored a century on Test debut in 2010. He retired this year with a New Zealand record 9,515 Test runs at an average of 54.06.",
+          "card": "cards/20261231-1101-b37a9bcf17fe-x2.jpg"
+        },
+        {
+          "title": "As captain",
+          "body": "He led New Zealand to the 2019 World Cup final and was player of the tournament. In 2021, his side beat India to win the first World Test Championship.",
+          "card": "cards/20261231-1101-b37a9bcf17fe-x3.jpg"
+        },
+        {
+          "title": "'I thought it was spam'",
+          "body": "Williamson said he first took the email offering the knighthood for spam. He took time and asked questions before deciding to accept it.",
+          "card": "cards/20261231-1101-b37a9bcf17fe-x4.jpg"
+        },
+        {
+          "title": "What the PM said",
+          "body": "PM Christopher Luxon called him one of New Zealand's greatest-ever cricketers, who \"embodied the values of leadership, humility and excellence\".",
+          "card": "cards/20261231-1101-b37a9bcf17fe-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "He thought his knighthood email was spam",
+        "points": [
+          "New Zealand record: 9,515 Test runs",
+          "Captained NZ to the 2021 World Test Championship title",
+          "Joins Richard Hadlee as a knighted NZ cricketer"
+        ],
+        "voice": {
+          "file": "cards/20261231-1101-b37a9bcf17fe-voice.m4a",
+          "script": [
+            "He thought his knighthood email was spam.",
+            "Kane Williamson will be knighted in New Zealand's New Year Honours, the Prime Minister said.",
+            "He holds New Zealand's Test record of nine thousand, five hundred and fifteen runs.",
+            "He captained them to the World Test Championship title in twenty twenty-one.",
+            "He joins Richard Hadlee as New Zealand's only knighted cricketers.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.46,
+            7.34,
+            12.21,
+            16.48,
+            20.52
+          ],
+          "total": 23.04
+        },
+        "music": "news-pop-09.mp3"
+      },
+      "tg_message_id": 786,
+      "auto_posted": true,
+      "container_id": "18189042319442229",
+      "posted_at": "2026-12-31T05:38:48.126387+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhmfm7_zbtq/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461486,
@@ -5707,7 +5801,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2026-12-26T01:11:59.108119+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T04:06:39.119716+00:00",
+  "last_auto_draft_at": "2026-12-31T05:31:26.764440+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -5715,9 +5809,9 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 62,
+  "auto_format_index": 63,
   "ig_usage": {
-    "at": "2026-12-31T04:13:38.951128+00:00",
+    "at": "2026-12-31T05:39:02.475610+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -5753,7 +5847,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T05:21:10.242342+00:00",
+    "at": "2026-12-31T05:33:10.538368+00:00",
     "tracks": 8,
     "unlocked": 8
   },
