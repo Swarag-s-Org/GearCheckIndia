@@ -6062,9 +6062,96 @@
       "posted_at": "2026-12-31T10:04:29.800544+00:00",
       "permalink": "https://www.instagram.com/p/Dhm-FF9Da5z/",
       "story_shared": true
+    },
+    {
+      "id": "04c6b64ab7b7",
+      "status": "posted",
+      "created_at": "2026-12-31T10:16:35.541659+00:00",
+      "slides": [
+        {
+          "id": "5241c245d6139718",
+          "title": "ICICI Bank services go offline",
+          "category": "business",
+          "source": "CNBC-TV18",
+          "link": "https://shrts.in/cyxjhyd8ke",
+          "headline": "ICICI Bank customers report trouble with online and mobile banking",
+          "summary": "Several customers complained on social media about problems with ICICI Bank's digital services, CNBC-TV18 reported. Downdetector data showed a spike in complaints around 12:30 pm.",
+          "blurb": "Having trouble with ICICI Bank online? You may not be the only one. Customers said they couldn't transfer money, pay bills or recharge phones, and some flagged issues with the iMobile app, according to CNBC-TV18.",
+          "card": "cards/20261231-1546-04c6b64ab7b7-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "ICICI Bank users report service issues",
+      "hook": "Payment not going through on ICICI Bank? 📱",
+      "question": "Did you face any trouble with ICICI Bank's app or net banking?",
+      "hashtags": [
+        "#ICICIBank",
+        "#iMobile",
+        "#NetBanking",
+        "#DigitalBanking",
+        "#BankingNews",
+        "#India"
+      ],
+      "headline": "ICICI Bank customers report trouble with online and mobile banking",
+      "as_reel": false,
+      "auto_post_at": "2026-12-31T10:21:35.541659+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "Multiple ICICI Bank customers are facing issues with online and mobile banking, going by several complaints on social media.",
+          "card": "cards/20261231-1546-04c6b64ab7b7-x2.jpg"
+        },
+        {
+          "title": "What users flagged",
+          "body": "Customers claimed they could not transfer money, pay bills or complete mobile recharges. They also flagged issues with the bank's iMobile app.",
+          "card": "cards/20261231-1546-04c6b64ab7b7-x3.jpg"
+        },
+        {
+          "title": "The data",
+          "body": "Downdetector, which tracks user complaints, also showed a spike in reports around 12:30 pm.",
+          "card": "cards/20261231-1546-04c6b64ab7b7-x4.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "ICICI Bank app giving you trouble? You're not alone",
+        "points": [
+          "Users say money transfers and bill payments failed",
+          "Issues with the iMobile app were also flagged",
+          "Downdetector showed a complaint spike near 12:30 pm"
+        ],
+        "voice": {
+          "file": "cards/20261231-1546-04c6b64ab7b7-voice.m4a",
+          "script": [
+            "Trouble with ICICI Bank online? You're not alone.",
+            "CNBC T V eighteen reports that several customers have complained about the bank's digital services.",
+            "Users claim they couldn't transfer money, pay bills or recharge phones.",
+            "They also flagged problems with the bank's i Mobile app.",
+            "Downdetector showed complaints spiking around twelve thirty in the afternoon.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.27,
+            9.65,
+            13.64,
+            16.78,
+            20.84
+          ],
+          "total": 23.36
+        },
+        "music": "corporate-close-up.mp3"
+      },
+      "tg_message_id": 833,
+      "decided_at": "2026-12-31T10:17:32.332084+00:00",
+      "container_id": "18189068512442229",
+      "posted_at": "2026-12-31T10:18:23.756464+00:00",
+      "permalink": "https://www.instagram.com/p/Dhm_q-1Dq5C/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461493,
+  "tg_offset": 274461495,
   "last_error": {
     "at": "2026-12-26T01:11:59.108103+00:00",
     "mode": "check",
@@ -6079,13 +6166,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 66,
+  "auto_format_index": 67,
   "ig_usage": {
-    "at": "2026-12-31T10:08:57.020027+00:00",
-    "calls": 17,
+    "at": "2026-12-31T10:18:36.694673+00:00",
+    "calls": 15,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":5,\"total_cputime\":0,\"total_time\":2}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -6117,7 +6204,7 @@
     }
   ],
   "music": {
-    "at": "2026-12-31T10:03:15.669556+00:00",
+    "at": "2026-12-31T10:11:04.133175+00:00",
     "tracks": 8,
     "unlocked": 8
   },
