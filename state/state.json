@@ -6903,6 +6903,78 @@
       "posted_at": "2027-01-01T05:39:33.060987+00:00",
       "permalink": "https://www.instagram.com/reel/DhpEgTBzIWm/",
       "story_shared": true
+    },
+    {
+      "id": "6b752ee41464",
+      "status": "posted",
+      "created_at": "2027-01-01T08:02:06.096040+00:00",
+      "slides": [
+        {
+          "id": "f72ff9c1530f771b",
+          "title": "SIM-Binding Comes Into Effect: What WhatsApp, Telegram Users Must Know",
+          "category": "tech",
+          "source": "NDTV Trending",
+          "link": "https://www.ndtv.com/india-news/sim-binding-comes-into-effect-what-whatsapp-telegram-users-must-know-12537325",
+          "headline": "SIM-binding: DoT relaxes verification rules for existing WhatsApp, Telegram accounts",
+          "summary": "From January 1, the telecom department has eased SIM-binding rules for existing accounts. It has asked messaging companies to offer an option to voluntarily verify that the SIM is in the device.",
+          "blurb": "Use WhatsApp or Telegram? SIM-binding kicks in from January 1, but the telecom department has relaxed how existing accounts are verified. Messaging companies have been asked to give users an option to voluntarily confirm the SIM is in their device.",
+          "card": "cards/20270101-1332-6b752ee41464-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "WhatsApp SIM-binding rules eased",
+      "hook": "WhatsApp and Telegram users, this New Year update is for you 📱",
+      "question": "Would you voluntarily verify your SIM on your messaging apps?",
+      "hashtags": [
+        "#SIMBinding",
+        "#WhatsApp",
+        "#Telegram",
+        "#DoT",
+        "#TechNews",
+        "#IndiaNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "SIM-binding: DoT relaxes verification rules for existing WhatsApp, Telegram accounts",
+      "as_reel": true,
+      "auto_post_at": "2027-01-01T08:07:06.096040+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "Use WhatsApp or Telegram? A SIM rule has eased",
+        "points": [
+          "DoT has relaxed SIM-binding rules for existing accounts",
+          "The change applies from January 1, 2027",
+          "Apps asked to offer a voluntary SIM check"
+        ],
+        "voice": {
+          "file": "cards/20270101-1332-6b752ee41464-voice.m4a",
+          "script": [
+            "On WhatsApp or Telegram? Here's a SIM rule update.",
+            "NDTV reports that the telecom department has eased SIM-binding verification for existing accounts.",
+            "The relaxed rules cover accounts that already exist.",
+            "The change applies from January first, twenty twenty-seven.",
+            "Messaging companies are asked to offer a voluntary check for the SIM.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.69,
+            10.52,
+            13.43,
+            17.04,
+            20.96
+          ],
+          "total": 23.49
+        },
+        "music": "calm-staring-at-the-night-sky.mp3"
+      },
+      "tg_message_id": 910,
+      "auto_posted": true,
+      "container_id": "18189228646442229",
+      "posted_at": "2027-01-01T08:08:12.364655+00:00",
+      "permalink": "https://www.instagram.com/reel/DhpVhB3gvqx/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461501,
@@ -6912,7 +6984,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-01T05:31:24.782676+00:00",
+  "last_auto_draft_at": "2027-01-01T08:01:41.603414+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -6920,10 +6992,10 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 74,
+  "auto_format_index": 75,
   "ig_usage": {
-    "at": "2027-01-01T05:39:46.736393+00:00",
-    "calls": 8,
+    "at": "2027-01-01T08:08:41.407075+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
       "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
@@ -6962,7 +7034,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T07:51:19.562459+00:00",
+    "at": "2027-01-01T08:02:55.924764+00:00",
     "tracks": 8,
     "unlocked": 8
   },
