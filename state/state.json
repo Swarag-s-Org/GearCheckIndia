@@ -6622,6 +6622,99 @@
       "posted_at": "2027-01-01T02:24:18.038769+00:00",
       "permalink": "https://www.instagram.com/reel/DhouJ6eKm7R/",
       "story_shared": true
+    },
+    {
+      "id": "38d3e1b4d45e",
+      "status": "posted",
+      "created_at": "2027-01-01T02:31:38.135621+00:00",
+      "slides": [
+        {
+          "id": "94d9024bb01492f1",
+          "title": "Liberia-flagged tanker carrying 13 Indians attacked in Strait of Hormuz, 2 missing",
+          "category": "india",
+          "source": "India Today",
+          "link": "https://www.indiatoday.in/world/story/strait-of-hormuz-tanker-attack-two-indian-seafarers-missing-ptag-3072934-2027-01-01?utm_source=rss",
+          "headline": "Tanker with 13 Indians on board attacked in Strait of Hormuz, 2 missing",
+          "summary": "A Liberia-flagged tanker carrying 13 Indians was attacked in the Strait of Hormuz, India Today reports. Two people are reported missing.",
+          "blurb": "A Liberia-flagged tanker with 13 Indians on board has been attacked in the Strait of Hormuz, and two people are reported missing, according to India Today. The report summary doesn't make clear whether the missing are Indians, so we're not assuming either way. Hoping everyone is found safe 🙏",
+          "card": "cards/20270101-0801-38d3e1b4d45e-1.jpg",
+          "photo_card": "cards/20270101-0801-38d3e1b4d45e-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270101-0801-38d3e1b4d45e-1-src.jpg"
+        }
+      ],
+      "cover_title": "Tanker with 13 Indians attacked",
+      "hook": "Worrying news from the Strait of Hormuz for Indians at sea 🚢",
+      "question": "What more do you think can be done to keep Indian seafarers safe?",
+      "hashtags": [
+        "#StraitOfHormuz",
+        "#IndianSeafarers",
+        "#MerchantNavy",
+        "#IndiaNews",
+        "#BreakingNews",
+        "#WorldNews"
+      ],
+      "headline": "Tanker with 13 Indians on board attacked in Strait of Hormuz, 2 missing",
+      "as_reel": true,
+      "auto_post_at": "2027-01-01T02:36:38.135621+00:00",
+      "explainer": [
+        {
+          "title": "Who is missing",
+          "body": "Three crew members are reported missing, two of them Indians, the Indian Consulate in Dubai told PTI. The tanker has been named as MT Al Faya.",
+          "card": "cards/20270101-0801-38d3e1b4d45e-x2.jpg"
+        },
+        {
+          "title": "Rescue under way",
+          "body": "Shipping Minister Sarbananda Sonowal said firefighting and search-and-rescue operations are under way. The consulate is in touch with authorities and the ship management company.",
+          "card": "cards/20270101-0801-38d3e1b4d45e-x3.jpg"
+        },
+        {
+          "title": "Earlier attack",
+          "body": "Days earlier, Indian seafarer Tudar Bellarmine Fernando was killed in a drone attack on MV Ocean Freedom in the same strait. India condemned that attack.",
+          "card": "cards/20270101-0801-38d3e1b4d45e-x4.jpg"
+        },
+        {
+          "title": "The numbers",
+          "body": "The IMO has reported over 187 attacks on commercial vessels since March 1. At least 33 sailors have been killed, including at least 16 Indians, according to the report.",
+          "card": "cards/20270101-0801-38d3e1b4d45e-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Another attack on a ship with Indians in Hormuz",
+        "points": [
+          "3 crew reported missing, 2 of them Indians",
+          "Firefighting and search operations are under way",
+          "Days ago, an Indian sailor died in another attack here"
+        ],
+        "voice": {
+          "file": "cards/20270101-0801-38d3e1b4d45e-voice.m4a",
+          "script": [
+            "Another ship with Indians on board has been attacked in Hormuz.",
+            "India's consulate in Dubai says a tanker carrying thirteen Indians was attacked in the Strait of Hormuz.",
+            "Three crew members are reported missing, and two of them are Indians.",
+            "The shipping minister says firefighting and search operations are under way.",
+            "Days earlier, an Indian sailor was killed in another attack in the strait.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.63,
+            9.48,
+            13.11,
+            17.36,
+            21.26
+          ],
+          "total": 23.79
+        },
+        "music": "tech-deep-techno-ambience.mp3"
+      },
+      "tg_message_id": 885,
+      "auto_posted": true,
+      "container_id": "18189185155442229",
+      "posted_at": "2027-01-01T02:37:42.191413+00:00",
+      "permalink": "https://www.instagram.com/reel/DhovslppT47/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461500,
@@ -6631,7 +6724,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2026-12-31T16:01:57.807267+00:00",
+  "last_auto_draft_at": "2027-01-01T02:31:14.543274+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -6639,13 +6732,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 71,
+  "auto_format_index": 72,
   "ig_usage": {
-    "at": "2027-01-01T02:28:25.459997+00:00",
+    "at": "2027-01-01T02:38:34.391763+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":1,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -6681,7 +6774,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T02:21:27.886730+00:00",
+    "at": "2027-01-01T02:32:29.725128+00:00",
     "tracks": 8,
     "unlocked": 8
   },
