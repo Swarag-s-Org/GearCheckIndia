@@ -7233,16 +7233,89 @@
       "posted_at": "2027-01-01T12:04:24.138053+00:00",
       "permalink": "https://www.instagram.com/p/Dhpwl81HrJ_/",
       "story_shared": true
+    },
+    {
+      "id": "41dd172b80cd",
+      "status": "posted",
+      "created_at": "2027-01-01T14:02:00.102343+00:00",
+      "slides": [
+        {
+          "id": "76f44709fa391855",
+          "title": "Pakistan batter goes level with Rohit Sharma; scores 264 runs in One-Day game",
+          "category": "sports",
+          "source": "Times of India",
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/pakistan-batter-goes-level-with-rohit-sharma-scores-264-off-141-balls-in-one-day-game/articleshow/137223653.cms",
+          "headline": "Pakistan's Ayub hits 264* in one-day game, draws level with Rohit Sharma's score",
+          "summary": "The left-hander struck 18 fours and 20 sixes at a strike rate of 187.23. Pakistan head coach Mike Hesson was present to watch the innings.",
+          "blurb": "Pakistan batter Ayub has smashed 264 not out in a one-day game, drawing level with a number Indian fans link with Rohit Sharma. He hit 18 fours and 20 sixes, and his side Hyderabad Kingsmen Academy won by a massive 335 runs.",
+          "card": "cards/20270101-1932-41dd172b80cd-1.jpg",
+          "photo_card": "cards/20270101-1932-41dd172b80cd-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270101-1932-41dd172b80cd-1-src.jpg"
+        }
+      ],
+      "cover_title": "264* and level with Rohit Sharma",
+      "hook": "264 is a number every Rohit Sharma fan knows. Someone just matched it 🏏",
+      "question": "What's your favourite memory of a Rohit Sharma big innings?",
+      "hashtags": [
+        "#RohitSharma",
+        "#Cricket",
+        "#CricketNews",
+        "#Ayub",
+        "#OneDayCricket",
+        "#PakistanCricket",
+        "#CricketRecords"
+      ],
+      "headline": "Pakistan's Ayub hits 264* in one-day game, draws level with Rohit Sharma's score",
+      "as_reel": false,
+      "auto_post_at": "2027-01-01T14:07:00.102343+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "264 not out, with 20 sixes in one innings",
+        "points": [
+          "Ayub's 264* draws level with Rohit Sharma's score",
+          "18 fours and 20 sixes at a strike rate of 187.23",
+          "Pakistan head coach Mike Hesson watched the innings"
+        ],
+        "voice": {
+          "file": "cards/20270101-1932-41dd172b80cd-voice.m4a",
+          "script": [
+            "Twenty sixes in a single innings!",
+            "Times of India reports that Pakistan's Ayub hit two hundred sixty-four not out in a one-day game.",
+            "That score draws him level with Rohit Sharma's two hundred sixty-four.",
+            "He hit eighteen fours and twenty sixes at a huge strike rate.",
+            "Pakistan head coach Mike Hesson was there to watch.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.37,
+            8.13,
+            11.98,
+            15.56,
+            18.6
+          ],
+          "total": 21.12
+        },
+        "music": "tech-minimal-techno-01.mp3"
+      },
+      "tg_message_id": 942,
+      "decided_at": "2027-01-01T14:04:45.463037+00:00",
+      "container_id": "18189263977442229",
+      "posted_at": "2027-01-01T14:05:02.575324+00:00",
+      "permalink": "https://www.instagram.com/p/Dhp-Z1gidhb/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461504,
+  "tg_offset": 274461505,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-01T12:01:31.993289+00:00",
+  "last_auto_draft_at": "2027-01-01T14:01:30.863524+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7250,13 +7323,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 78,
+  "auto_format_index": 79,
   "ig_usage": {
-    "at": "2027-01-01T12:08:51.594645+00:00",
-    "calls": 17,
+    "at": "2027-01-01T14:08:50.531516+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -7292,7 +7365,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T13:51:04.030900+00:00",
+    "at": "2027-01-01T14:02:56.749346+00:00",
     "tracks": 8,
     "unlocked": 8
   },
