@@ -6809,6 +6809,100 @@
       "posted_at": "2027-01-01T04:04:08.122800+00:00",
       "permalink": "https://www.instagram.com/p/Dho5ooBDElH/",
       "story_shared": true
+    },
+    {
+      "id": "c2ec4ca88b7e",
+      "status": "posted",
+      "created_at": "2027-01-01T05:31:51.776143+00:00",
+      "slides": [
+        {
+          "id": "935e571b47df7622",
+          "title": "India favours platform-led child safety over blanket social media ban; proposes algorithm transparency, tighter safeguards",
+          "category": "tech",
+          "source": "Mint Tech",
+          "link": "https://www.livemint.com/technology/india-favours-platform-led-child-safety-over-blanket-social-media-ban-proposes-algorithm-transparency-tighter-safeguards-11798774652653.html",
+          "headline": "India favours platform-led child safety over a blanket social media ban",
+          "summary": "India is leaning towards making platforms responsible for child safety instead of a blanket social media ban. It has proposed algorithm transparency and tighter safeguards, Mint reports.",
+          "blurb": "India isn't keen on a blanket social media ban for children, Mint reports. Instead, it favours having platforms handle safety, with proposals for algorithm transparency and tighter safeguards. A big one for every parent and young user.",
+          "card": "cards/20270101-1101-c2ec4ca88b7e-1.jpg",
+          "photo_card": "cards/20270101-1101-c2ec4ca88b7e-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270101-1101-c2ec4ca88b7e-1-src.jpg"
+        }
+      ],
+      "cover_title": "Kids and social media: India's approach",
+      "hook": "Ban social media for kids, or make the apps safer? 📱",
+      "question": "What would protect children better: a ban or stricter rules for platforms?",
+      "hashtags": [
+        "#SocialMedia",
+        "#ChildSafety",
+        "#OnlineSafety",
+        "#India",
+        "#TechNews",
+        "#Parenting",
+        "#DigitalIndia"
+      ],
+      "headline": "India favours platform-led child safety over a blanket social media ban",
+      "as_reel": true,
+      "auto_post_at": "2027-01-01T05:36:51.776143+00:00",
+      "explainer": [
+        {
+          "title": "No blanket ban",
+          "body": "IT Minister Ashwini Vaishnaw ruled out an age-based ban. He argued platforms could escape responsibility by saying a user had declared themselves an adult.",
+          "card": "cards/20270101-1101-c2ec4ca88b7e-x2.jpg"
+        },
+        {
+          "title": "What platforms may do",
+          "body": "A consultation paper proposes privacy-protecting age estimation, parental controls, and safeguards against tracking children for targeted ads.",
+          "card": "cards/20270101-1101-c2ec4ca88b7e-x3.jpg"
+        },
+        {
+          "title": "More user control",
+          "body": "It also proposes labels on synthetic content, more disclosure on algorithms and paid promotions, and an option to switch off algorithm-driven feeds.",
+          "card": "cards/20270101-1101-c2ec4ca88b7e-x4.jpg"
+        },
+        {
+          "title": "What about free speech?",
+          "body": "Vaishnaw said opinions and criticism are outside the framework. On parody and satire, he stopped short of an unconditional exemption.",
+          "card": "cards/20270101-1101-c2ec4ca88b7e-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "No social media ban for kids? India's other plan",
+        "points": [
+          "Platforms would have to estimate users' ages",
+          "Parental controls and no ad tracking of children",
+          "Users could switch off algorithm-driven feeds"
+        ],
+        "voice": {
+          "file": "cards/20270101-1101-c2ec4ca88b7e-voice.m4a",
+          "script": [
+            "Will India ban social media for children?",
+            "The IT Minister has ruled out a blanket ban, favouring tougher duties for platforms.",
+            "Under the proposal, platforms would estimate users' ages while protecting privacy.",
+            "They would offer parental controls and stop tracking children for targeted ads.",
+            "Users could also switch off feeds driven by algorithms.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.78,
+            7.69,
+            12.7,
+            17.14,
+            20.62
+          ],
+          "total": 23.15
+        },
+        "music": "news-pop-09.mp3"
+      },
+      "tg_message_id": 905,
+      "auto_posted": true,
+      "container_id": "18189212914442229",
+      "posted_at": "2027-01-01T05:39:33.060987+00:00",
+      "permalink": "https://www.instagram.com/reel/DhpEgTBzIWm/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461501,
@@ -6818,7 +6912,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-01T04:01:38.073460+00:00",
+  "last_auto_draft_at": "2027-01-01T05:31:24.782676+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -6826,13 +6920,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 73,
+  "auto_format_index": 74,
   "ig_usage": {
-    "at": "2027-01-01T04:08:37.888800+00:00",
-    "calls": 17,
+    "at": "2027-01-01T05:39:46.736393+00:00",
+    "calls": 8,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -6868,7 +6962,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T05:21:06.756490+00:00",
+    "at": "2027-01-01T05:33:13.409746+00:00",
     "tracks": 8,
     "unlocked": 8
   },
