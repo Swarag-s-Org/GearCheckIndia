@@ -7139,16 +7139,110 @@
       "posted_at": "2027-01-01T10:08:24.256109+00:00",
       "permalink": "https://www.instagram.com/reel/DhpjRZQhhL8/",
       "story_shared": true
+    },
+    {
+      "id": "5f996b244cf3",
+      "status": "posted",
+      "created_at": "2027-01-01T12:01:57.586271+00:00",
+      "slides": [
+        {
+          "id": "7edcde2d1995ce8d",
+          "title": "Tata Car Sales Dec 2026 Up 17% – Nexon, Punch Cross 2.3 Lakh Each In 2026",
+          "category": "cars",
+          "source": "RushLane",
+          "link": "https://www.rushlane.com/tata-car-sales-dec-2026-up-17-nexon-punch-cross-2-3-lakh-each-in-2026-12564258.html",
+          "headline": "Tata closes 2026 with record car sales; Nexon, Punch cross 2.3 lakh each",
+          "summary": "Tata Motors closed 2026 at 7.84 lakh passenger vehicles, including exports, its sixth straight record year. Nexon and Punch crossed 2.3 lakh units each.",
+          "blurb": "Tata has just had its sixth record year in a row for passenger vehicles, ending 2026 at 7.84 lakh units including exports. The Nexon and Punch crossed 2.3 lakh each, and December sales were up 17%. Chances are you've spotted plenty of both on your commute!",
+          "card": "cards/20270101-1731-5f996b244cf3-1.jpg",
+          "photo_card": "cards/20270101-1731-5f996b244cf3-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270101-1731-5f996b244cf3-1-src.jpg"
+        }
+      ],
+      "cover_title": "Tata's record year: Nexon & Punch shine",
+      "hook": "Nexon or Punch? India bought a LOT of both in 2026 🚗",
+      "question": "Which one would you bring home, the Nexon or the Punch?",
+      "hashtags": [
+        "#TataMotors",
+        "#TataNexon",
+        "#TataPunch",
+        "#CarSales",
+        "#CarsOfIndia",
+        "#AutoNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Tata closes 2026 with record car sales; Nexon, Punch cross 2.3 lakh each",
+      "as_reel": false,
+      "auto_post_at": "2027-01-01T12:06:57.586271+00:00",
+      "explainer": [
+        {
+          "title": "The numbers",
+          "body": "Tata sold 7,83,960 passenger vehicles in 2026, including exports, up 33.5% from 2025. It estimates the industry grew 17–18% to nearly 53 lakh units.",
+          "card": "cards/20270101-1731-5f996b244cf3-x2.jpg"
+        },
+        {
+          "title": "EV and CNG surge",
+          "body": "Annual EV sales rose 92.85% to 1,56,448 units, nearly 20% of Tata's total. CNG models had their best-ever year at 2.10 lakh units.",
+          "card": "cards/20270101-1731-5f996b244cf3-x3.jpg"
+        },
+        {
+          "title": "December snapshot",
+          "body": "Total sales, including exports, rose 20.17% year-on-year to 60,711 units. EV sales jumped 128.27% to 15,764, though total sales dipped 2.33% from November.",
+          "card": "cards/20270101-1731-5f996b244cf3-x4.jpg"
+        },
+        {
+          "title": "What's next",
+          "body": "MD and CEO Shailesh Chandra expects healthy demand in January–March 2027, but growth could moderate. He flagged commodity costs, interest rates and component supply.",
+          "card": "cards/20270101-1731-5f996b244cf3-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Tata's EV sales nearly doubled in 2026",
+        "points": [
+          "EV sales up 92.85% to 1,56,448 units",
+          "CNG had its best-ever year at 2.10 lakh units",
+          "Nexon, Punch were India's top 2 SUVs, Tata's CEO said"
+        ],
+        "voice": {
+          "file": "cards/20270101-1731-5f996b244cf3-voice.m4a",
+          "script": [
+            "Tata's electric car sales nearly doubled.",
+            "Tata Motors closed twenty twenty-six with record passenger vehicle sales, its sixth straight record year.",
+            "Electric vehicle sales rose nearly ninety-three percent to about one point five six lakh.",
+            "C N G models also had their best year, at two point one lakh.",
+            "Tata's C E O said Nexon and Punch were India's top two S U Vs.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.8,
+            8.86,
+            14.34,
+            18.34,
+            22.61
+          ],
+          "total": 25.13
+        },
+        "music": "calm-staring-at-the-night-sky.mp3"
+      },
+      "tg_message_id": 936,
+      "decided_at": "2027-01-01T12:03:15.091640+00:00",
+      "container_id": "18189250933442229",
+      "posted_at": "2027-01-01T12:04:24.138053+00:00",
+      "permalink": "https://www.instagram.com/p/Dhpwl81HrJ_/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461503,
+  "tg_offset": 274461504,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-01T10:01:27.950345+00:00",
+  "last_auto_draft_at": "2027-01-01T12:01:31.993289+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7156,13 +7250,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 77,
+  "auto_format_index": 78,
   "ig_usage": {
-    "at": "2027-01-01T10:08:38.338730+00:00",
-    "calls": 7,
+    "at": "2027-01-01T12:08:51.594645+00:00",
+    "calls": 17,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -7198,7 +7292,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T11:51:07.643214+00:00",
+    "at": "2027-01-01T12:03:11.764232+00:00",
     "tracks": 8,
     "unlocked": 8
   },
