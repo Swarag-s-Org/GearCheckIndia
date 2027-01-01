@@ -7306,6 +7306,101 @@
       "posted_at": "2027-01-01T14:05:02.575324+00:00",
       "permalink": "https://www.instagram.com/p/Dhp-Z1gidhb/",
       "story_shared": true
+    },
+    {
+      "id": "accb703860a3",
+      "status": "posted",
+      "created_at": "2027-01-01T16:01:56.271589+00:00",
+      "slides": [
+        {
+          "id": "dcb0efbbeb20a5bd",
+          "title": "TRAI’s New Rules Could Get You Extra Validity and Bill Discounts for Network Outages from January 1",
+          "category": "tech",
+          "source": "Smartprix",
+          "link": "https://www.smartprix.com/bytes/trais-new-rules-from-january-1-2027-bring-extra-prepaid-validity-postpaid-bill-rebates-for-prolonged-outages-and-clearer-4g-and-5g-speed-details/",
+          "headline": "New TRAI rules bring compensation for long mobile network outages from January 1",
+          "summary": "TRAI's new quality-of-service rules apply to Jio, Airtel, Vi and BSNL. Eligible customers are set to get compensation for major, prolonged network outages, and operators must follow new network speed disclosure norms.",
+          "blurb": "Network gone for ages? TRAI's new rules for Jio, Airtel, Vi and BSNL mean eligible users could get extra validity or bill discounts for prolonged outages. The rules take effect from January 1, and also change how operators disclose network speeds.",
+          "card": "cards/20270101-2131-accb703860a3-1.jpg",
+          "photo_card": "cards/20270101-2131-accb703860a3-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270101-2131-accb703860a3-1-src.jpg"
+        }
+      ],
+      "cover_title": "Network down? You may get compensated",
+      "hook": "Long network outage? Your telecom operator may now owe you something 📶",
+      "question": "Which network gives you the most trouble where you live?",
+      "hashtags": [
+        "#TRAI",
+        "#Jio",
+        "#Airtel",
+        "#Vi",
+        "#BSNL",
+        "#MobileNetwork",
+        "#TechNews",
+        "#India"
+      ],
+      "headline": "New TRAI rules bring compensation for long mobile network outages from January 1",
+      "as_reel": true,
+      "auto_post_at": "2027-01-01T16:06:56.271589+00:00",
+      "explainer": [
+        {
+          "title": "When you get compensated",
+          "body": "A qualifying outage must last more than 24 hours. More than 12 hours in a calendar day counts as a full day. Natural disasters and other force majeure events are excluded.",
+          "card": "cards/20270101-2131-accb703860a3-x2.jpg"
+        },
+        {
+          "title": "What you get",
+          "body": "Prepaid users in the affected district get extra plan validity. Postpaid users get a proportional rental rebate on the next bill. It's automatic, with no claim needed.",
+          "card": "cards/20270101-2131-accb703860a3-x3.jpg"
+        },
+        {
+          "title": "What doesn't qualify",
+          "body": "Weak signal in one spot, short drops and isolated tower failures don't automatically count. The outage must meet TRAI's definition of a Significant Network Outage.",
+          "card": "cards/20270101-2131-accb703860a3-x4.jpg"
+        },
+        {
+          "title": "Speeds and coverage",
+          "body": "From January 1, every tariff plan must show typical 4G and 5G download and upload speeds. From April 1, operators must publish 2G to 5G coverage maps.",
+          "card": "cards/20270101-2131-accb703860a3-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Network down over a day? You may get compensation",
+        "points": [
+          "Prepaid users get extra plan validity",
+          "Postpaid users get a rebate on the next bill",
+          "Weak signal in one spot doesn't automatically count"
+        ],
+        "voice": {
+          "file": "cards/20270101-2131-accb703860a3-voice.m4a",
+          "script": [
+            "Mobile network down for over a day? Listen up.",
+            "New TRAI rules offer compensation for major outages lasting over twenty-four hours, from January first.",
+            "Eligible prepaid users get extra validity on their active plan.",
+            "Eligible postpaid users get a proportional rental rebate on their next bill.",
+            "But weak signal in just one spot doesn't automatically count.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.16,
+            9.86,
+            13.83,
+            18.25,
+            21.92
+          ],
+          "total": 24.45
+        },
+        "music": "tech-minimal-techno-01.mp3"
+      },
+      "tg_message_id": 952,
+      "auto_posted": true,
+      "container_id": "18189277063442229",
+      "posted_at": "2027-01-01T16:08:27.082833+00:00",
+      "permalink": "https://www.instagram.com/reel/DhqMezvp8nI/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461505,
@@ -7315,7 +7410,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-01T14:01:30.863524+00:00",
+  "last_auto_draft_at": "2027-01-01T16:01:33.938015+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7323,9 +7418,9 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 79,
+  "auto_format_index": 80,
   "ig_usage": {
-    "at": "2027-01-01T14:08:50.531516+00:00",
+    "at": "2027-01-01T16:08:40.123211+00:00",
     "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
@@ -7365,7 +7460,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T15:51:08.581392+00:00",
+    "at": "2027-01-01T16:03:04.253430+00:00",
     "tracks": 8,
     "unlocked": 8
   },
