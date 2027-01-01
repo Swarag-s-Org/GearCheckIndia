@@ -7067,6 +7067,78 @@
       "posted_at": "2027-01-01T08:57:21.594233+00:00",
       "permalink": "https://www.instagram.com/p/DhpbMItj3u3/",
       "story_shared": true
+    },
+    {
+      "id": "0d6aba023dfd",
+      "status": "posted",
+      "created_at": "2027-01-01T10:01:49.457892+00:00",
+      "slides": [
+        {
+          "id": "dc1d1e1d5a154177",
+          "title": "UK Enters New Year With Law Barring Cigarettes To Anyone Born After 2008",
+          "category": "world",
+          "source": "NDTV",
+          "link": "https://www.ndtv.com/world-news/uk-enters-new-year-with-law-barring-cigarettes-to-anyone-born-after-2008-12538051#publisher=newsstand",
+          "headline": "UK starts New Year with cigarette ban for anyone born after 2008",
+          "summary": "The UK has entered the New Year with a law barring cigarettes to anyone born after 2008. Legal cigarettes there are already extremely expensive, and many smokers buy contraband, NDTV reports.",
+          "blurb": "The UK has kicked off the New Year with a law that bars cigarettes to anyone born after 2008. It's a bold move that could get people in India asking if we should try it too. One catch: legal smokes there are very pricey, and many smokers already buy contraband.",
+          "card": "cards/20270101-1531-0d6aba023dfd-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "UK's new cigarette law",
+      "hook": "Born after 2008? In the UK, cigarettes are now off the table 🚭",
+      "question": "Should India bring in a law like this? Yes or no, and why?",
+      "hashtags": [
+        "#UK",
+        "#SmokingBan",
+        "#PublicHealth",
+        "#WorldNews",
+        "#NewYear2027",
+        "#India",
+        "#GearCheckIndia"
+      ],
+      "headline": "UK starts New Year with cigarette ban for anyone born after 2008",
+      "as_reel": true,
+      "auto_post_at": "2027-01-01T10:06:49.457892+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "Born after 2008? No cigarettes for you in the UK",
+        "points": [
+          "Law bars cigarettes to anyone born after 2008",
+          "Legal cigarettes in the UK are extremely expensive",
+          "Many smokers there buy contraband"
+        ],
+        "voice": {
+          "file": "cards/20270101-1531-0d6aba023dfd-voice.m4a",
+          "script": [
+            "Born after two thousand eight? Here's a UK rule to know.",
+            "NDTV reports that the UK has entered the New Year with a new cigarette ban.",
+            "The law bars cigarettes to anyone born after two thousand eight.",
+            "Cigarettes sold legally in the UK are already extremely expensive.",
+            "So, many smokers there buy contraband.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.5,
+            8.48,
+            12.06,
+            16.1,
+            18.42
+          ],
+          "total": 20.95
+        },
+        "music": "news-pop-09.mp3"
+      },
+      "tg_message_id": 926,
+      "auto_posted": true,
+      "container_id": "18189240982442229",
+      "posted_at": "2027-01-01T10:08:24.256109+00:00",
+      "permalink": "https://www.instagram.com/reel/DhpjRZQhhL8/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461503,
@@ -7076,7 +7148,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-01T08:01:41.603414+00:00",
+  "last_auto_draft_at": "2027-01-01T10:01:27.950345+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7084,13 +7156,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 76,
+  "auto_format_index": 77,
   "ig_usage": {
-    "at": "2027-01-01T08:58:11.283622+00:00",
-    "calls": 17,
+    "at": "2027-01-01T10:08:38.338730+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":3,\"total_cputime\":0,\"total_time\":2}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -7126,7 +7198,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T09:50:58.504848+00:00",
+    "at": "2027-01-01T10:02:58.008308+00:00",
     "tracks": 8,
     "unlocked": 8
   },
