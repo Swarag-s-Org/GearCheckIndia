@@ -6975,9 +6975,101 @@
       "posted_at": "2027-01-01T08:08:12.364655+00:00",
       "permalink": "https://www.instagram.com/reel/DhpVhB3gvqx/",
       "story_shared": true
+    },
+    {
+      "id": "80fb475b45c8",
+      "status": "posted",
+      "created_at": "2027-01-01T08:55:03.022203+00:00",
+      "slides": [
+        {
+          "id": "f244c66a97b04a4b",
+          "title": "New ₹10, ₹20, ₹100 notes to be issued by RBI",
+          "category": "business",
+          "source": "Inshorts",
+          "link": "https://shrts.in/bpvjitfnco",
+          "headline": "RBI to issue ₹10, ₹20 and ₹100 notes with upgrades; old ones stay valid",
+          "summary": "According to Inshorts, RBI will add enhanced security features to ₹10 and ₹20 notes and over-print varnish to ₹100 notes, keeping the existing designs. Earlier series notes remain legal tender.",
+          "blurb": "No need to worry about the cash in your wallet: older notes stay legal tender. As per Inshorts, new ₹10 and ₹20 notes will get a clearer Gandhi watermark and three-colour UV fibres, while new ₹100 notes will come with a varnish coating.",
+          "card": "cards/20270101-1425-80fb475b45c8-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "New ₹10, ₹20 and ₹100 notes",
+      "hook": "Some new notes are on the way from RBI 💵",
+      "question": "Which note do you find gets worn out the fastest?",
+      "hashtags": [
+        "#RBI",
+        "#NewNotes",
+        "#IndianCurrency",
+        "#MoneyNews",
+        "#BusinessNews",
+        "#India"
+      ],
+      "headline": "RBI to issue ₹10, ₹20 and ₹100 notes with upgrades; old ones stay valid",
+      "as_reel": false,
+      "auto_post_at": "2027-01-01T09:00:03.022203+00:00",
+      "explainer": [
+        {
+          "title": "₹10 and ₹20 notes",
+          "body": "RBI will issue them in the existing design with enhanced security features. These include a clearer Mahatma Gandhi watermark.",
+          "card": "cards/20270101-1425-80fb475b45c8-x2.jpg"
+        },
+        {
+          "title": "New security fibres",
+          "body": "The ₹10 and ₹20 notes will have three-coloured UV-fluorescent security fibres, instead of the two-coloured ones.",
+          "card": "cards/20270101-1425-80fb475b45c8-x3.jpg"
+        },
+        {
+          "title": "What about ₹100?",
+          "body": "RBI will also issue ₹100 banknotes in the existing design, with over-print varnish.",
+          "card": "cards/20270101-1425-80fb475b45c8-x4.jpg"
+        },
+        {
+          "title": "Your old notes",
+          "body": "No need to worry about the notes you have from earlier series. They will continue to be legal tender.",
+          "card": "cards/20270101-1425-80fb475b45c8-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Upgrades are coming to ₹10, ₹20 and ₹100 notes",
+        "points": [
+          "₹10 and ₹20: clearer Mahatma Gandhi watermark",
+          "Their UV security fibres will have three colours",
+          "₹100 notes get over-print varnish; old notes stay valid"
+        ],
+        "voice": {
+          "file": "cards/20270101-1425-80fb475b45c8-voice.m4a",
+          "script": [
+            "Your ten, twenty and hundred rupee notes are getting upgrades.",
+            "According to Inshorts, the R B I will issue upgraded notes in the existing designs.",
+            "Ten and twenty rupee notes get a clearer Mahatma Gandhi watermark.",
+            "Their U V security fibres will have three colours instead of two.",
+            "Hundred rupee notes get over-print varnish, and earlier notes remain legal tender.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.63,
+            8.62,
+            12.55,
+            16.37,
+            21.05
+          ],
+          "total": 23.58
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 921,
+      "decided_at": "2027-01-01T08:56:18.219741+00:00",
+      "container_id": "18189233689442229",
+      "posted_at": "2027-01-01T08:57:21.594233+00:00",
+      "permalink": "https://www.instagram.com/p/DhpbMItj3u3/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461501,
+  "tg_offset": 274461503,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
@@ -6992,13 +7084,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 75,
+  "auto_format_index": 76,
   "ig_usage": {
-    "at": "2027-01-01T08:08:41.407075+00:00",
-    "calls": 7,
+    "at": "2027-01-01T08:58:11.283622+00:00",
+    "calls": 17,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":3,\"total_cputime\":0,\"total_time\":2}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -7034,7 +7126,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-01T08:41:01.073978+00:00",
+    "at": "2027-01-01T08:51:13.252098+00:00",
     "tracks": 8,
     "unlocked": 8
   },
