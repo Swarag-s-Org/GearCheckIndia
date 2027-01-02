@@ -8295,16 +8295,110 @@
       "posted_at": "2027-01-02T14:09:38.474884+00:00",
       "permalink": "https://www.instagram.com/reel/Dhsjrj2B2nN/",
       "story_shared": true
+    },
+    {
+      "id": "00aeb538ebca",
+      "status": "posted",
+      "created_at": "2027-01-02T16:01:54.767729+00:00",
+      "slides": [
+        {
+          "id": "011daf54f9d440ff",
+          "title": "Five cheetah cubs born at Kuno National Park on New Year’s Day; population rises to 68",
+          "category": "viral",
+          "source": "HT Trending",
+          "link": "https://www.hindustantimes.com/trending/five-cheetah-cubs-born-at-kuno-national-park-on-new-year-s-day-population-rises-to-68-101798903759810.html",
+          "headline": "Five cheetah cubs born at Kuno on New Year's Day, India's count rises to 68",
+          "summary": "Five cheetah cubs were born at Kuno National Park on New Year's Day. With these births, India's cheetah population has risen to 68, according to the Environment Ministry.",
+          "blurb": "Kuno National Park has started the year with five new cheetah cubs, born on New Year's Day 🐆 The Environment Ministry says India now has 68 cheetahs, which is happy news for the country's wildlife.",
+          "card": "cards/20270102-2131-00aeb538ebca-1.jpg",
+          "photo_card": "cards/20270102-2131-00aeb538ebca-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270102-2131-00aeb538ebca-1-src.jpg"
+        }
+      ],
+      "cover_title": "Five new cheetah cubs at Kuno",
+      "hook": "India's New Year began with five tiny new arrivals 🐾",
+      "question": "What names would you give these five cubs?",
+      "hashtags": [
+        "#Cheetah",
+        "#KunoNationalPark",
+        "#CheetahCubs",
+        "#Wildlife",
+        "#MadhyaPradesh",
+        "#IndiaNews",
+        "#GoodNews"
+      ],
+      "headline": "Five cheetah cubs born at Kuno on New Year's Day, India's count rises to 68",
+      "as_reel": false,
+      "auto_post_at": "2027-01-02T16:06:54.767729+00:00",
+      "explainer": [
+        {
+          "title": "Meet the mother",
+          "body": "Veera, a seven-year-old female cheetah, gave birth to the five cubs at Kuno in Madhya Pradesh. This is her second litter, said Union Environment Minister Bhupender Yadav.",
+          "card": "cards/20270102-2131-00aeb538ebca-x2.jpg"
+        },
+        {
+          "title": "The numbers",
+          "body": "India now has 68 cheetahs, including 49 born in India, according to the Environment Ministry. It called this a sign of growing progress in reintroduction and conservation.",
+          "card": "cards/20270102-2131-00aeb538ebca-x3.jpg"
+        },
+        {
+          "title": "Cub survival",
+          "body": "At an earlier workshop, Yadav said India's cub survival rate of 69% has been the best among cheetah reintroduction projects worldwide.",
+          "card": "cards/20270102-2131-00aeb538ebca-x4.jpg"
+        },
+        {
+          "title": "What's next",
+          "body": "Yadav has called for a long-term vision for cheetah conservation. He also stressed habitat management and balancing ecology with the economic development of local communities.",
+          "card": "cards/20270102-2131-00aeb538ebca-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Kuno started 2027 with five tiny arrivals",
+        "points": [
+          "Mother Veera, seven, has now had her second litter",
+          "India has 68 cheetahs, 49 of them born in India",
+          "Minister: India's 69% cub survival is the best so far"
+        ],
+        "voice": {
+          "file": "cards/20270102-2131-00aeb538ebca-voice.m4a",
+          "script": [
+            "Kuno began the new year with five tiny arrivals.",
+            "Five cheetah cubs were born at Kuno National Park on New Year's Day, the Environment Minister announced.",
+            "Their mother, seven-year-old Veera, has now had her second litter.",
+            "India now has sixty-eight cheetahs, including forty-nine born in the country.",
+            "The minister says India's sixty-nine percent cub survival rate is the best so far.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.18,
+            9.2,
+            12.87,
+            17.31,
+            22.24
+          ],
+          "total": 24.77
+        },
+        "music": "tech-minimal-techno-01.mp3"
+      },
+      "tg_message_id": 1044,
+      "decided_at": "2027-01-02T16:02:53.967191+00:00",
+      "container_id": "18189401011442229",
+      "posted_at": "2027-01-02T16:03:48.792275+00:00",
+      "permalink": "https://www.instagram.com/p/DhswytWF1i2/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461513,
+  "tg_offset": 274461514,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-02T14:01:34.969264+00:00",
+  "last_auto_draft_at": "2027-01-02T16:01:33.573825+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -8312,13 +8406,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 89,
+  "auto_format_index": 90,
   "ig_usage": {
-    "at": "2027-01-02T14:09:50.865642+00:00",
-    "calls": 8,
+    "at": "2027-01-02T16:08:33.116306+00:00",
+    "calls": 17,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -8358,7 +8452,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-02T15:50:59.497278+00:00",
+    "at": "2027-01-02T16:02:51.038804+00:00",
     "tracks": 8,
     "unlocked": 8
   },
