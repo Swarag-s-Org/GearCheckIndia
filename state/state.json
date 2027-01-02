@@ -8202,6 +8202,99 @@
       "posted_at": "2027-01-02T12:08:04.813372+00:00",
       "permalink": "https://www.instagram.com/reel/DhsVxUMB0SU/",
       "story_shared": true
+    },
+    {
+      "id": "645e0e6862c9",
+      "status": "posted",
+      "created_at": "2027-01-02T14:02:02.022905+00:00",
+      "slides": [
+        {
+          "id": "c5e681a3c7f5cfa9",
+          "title": "Vijay Hazare: Jaiswal slams another ton, Mumbai beat UP to enter semis",
+          "category": "sports",
+          "source": "HT Cricket",
+          "link": "https://www.hindustantimes.com/cricket/vijay-hazare-jaiswal-slams-another-ton-mumbai-beat-up-to-enter-semis-101798892486875.html",
+          "headline": "Jaiswal hits fifth ton of the tournament as Mumbai enter Vijay Hazare semis",
+          "summary": "Yashasvi Jaiswal scored 117 as Mumbai beat UP by six wickets in Vizianagaram. The win, reaching 328, puts Mumbai in the Vijay Hazare Trophy semi-finals.",
+          "blurb": "Jaiswal just can't stop scoring! His 117, a fifth century of this tournament, helped Mumbai chase down a big one against UP with six wickets in hand. Mumbai are now into the Vijay Hazare Trophy semi-finals.",
+          "card": "cards/20270102-1932-645e0e6862c9-1.jpg",
+          "photo_card": "cards/20270102-1932-645e0e6862c9-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270102-1932-645e0e6862c9-1-src.jpg"
+        }
+      ],
+      "cover_title": "Jaiswal's fifth ton sends Mumbai through",
+      "hook": "Five centuries in one tournament? Jaiswal is on fire 🔥",
+      "question": "Should Jaiswal be a regular in India's ODI side now?",
+      "hashtags": [
+        "#YashasviJaiswal",
+        "#VijayHazareTrophy",
+        "#MumbaiCricket",
+        "#IndianCricket",
+        "#Cricket",
+        "#TeamIndia"
+      ],
+      "headline": "Jaiswal hits fifth ton of the tournament as Mumbai enter Vijay Hazare semis",
+      "as_reel": true,
+      "auto_post_at": "2027-01-02T14:07:02.022905+00:00",
+      "explainer": [
+        {
+          "title": "Jaiswal's blitz",
+          "body": "His 117 came off just 71 balls, with 10 fours and nine sixes. He raced to fifty in 28 balls and reached his hundred in 66.",
+          "card": "cards/20270102-1932-645e0e6862c9-x2.jpg"
+        },
+        {
+          "title": "How the chase went",
+          "body": "Divyaansh Saxena made 67 off 65 balls and skipper Sarfaraz Khan hit 66 off 34. Mumbai got home with 49 balls to spare.",
+          "card": "cards/20270102-1932-645e0e6862c9-x3.jpg"
+        },
+        {
+          "title": "UP's total fell short",
+          "body": "UP posted 327/8, with Rinku Singh scoring 84. Sameer Rizvi and Prince Yadav made 60 each and Priyam Garg 53. Tushar Deshpande took 4/52 for Mumbai.",
+          "card": "cards/20270102-1932-645e0e6862c9-x4.jpg"
+        },
+        {
+          "title": "What's next",
+          "body": "Jaiswal has 781 runs in the tournament at an average of over 195. He will miss the semi-final to join India's camp for the Australia Test series, the report says.",
+          "card": "cards/20270102-1932-645e0e6862c9-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Five hundreds in six games. Jaiswal again!",
+        "points": [
+          "117 off 71 balls, with nine sixes",
+          "Mumbai chased 328 with 49 balls to spare",
+          "Jaiswal will miss the semi-final, says report"
+        ],
+        "voice": {
+          "file": "cards/20270102-1932-645e0e6862c9-voice.m4a",
+          "script": [
+            "Five hundreds in six games for Jaiswal!",
+            "Mumbai beat Uttar Pradesh by six wickets to reach the Vijay Hazare Trophy semi-finals.",
+            "Yashasvi Jaiswal smashed one hundred and seventeen off seventy-one balls, including nine sixes.",
+            "Mumbai chased down three hundred and twenty-eight with forty-nine balls to spare.",
+            "But the report says Jaiswal will miss the semi-final to join India's camp.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.63,
+            8.05,
+            14.0,
+            18.46,
+            22.78
+          ],
+          "total": 25.3
+        },
+        "music": "corporate-close-up.mp3"
+      },
+      "tg_message_id": 1034,
+      "auto_posted": true,
+      "container_id": "18189389173442229",
+      "posted_at": "2027-01-02T14:09:38.474884+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhsjrj2B2nN/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461513,
@@ -8211,7 +8304,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-02T12:01:30.545481+00:00",
+  "last_auto_draft_at": "2027-01-02T14:01:34.969264+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -8219,10 +8312,10 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 88,
+  "auto_format_index": 89,
   "ig_usage": {
-    "at": "2027-01-02T12:08:50.528357+00:00",
-    "calls": 7,
+    "at": "2027-01-02T14:09:50.865642+00:00",
+    "calls": 8,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
       "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
@@ -8265,7 +8358,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-02T13:51:16.829017+00:00",
+    "at": "2027-01-02T14:03:22.472895+00:00",
     "tracks": 8,
     "unlocked": 8
   },
