@@ -7970,16 +7970,178 @@
       },
       "tg_message_id": 1005,
       "decided_at": "2027-01-02T09:48:28.050914+00:00"
+    },
+    {
+      "id": "31e6c3bca5ac",
+      "status": "rejected",
+      "created_at": "2027-01-02T10:07:07.013793+00:00",
+      "slides": [
+        {
+          "id": "c56a994f783ebdd9",
+          "title": "Rohit-Kohli Set For Eden Farewell As India Begin World Cup Year vs Zimbabwe",
+          "category": "sports",
+          "source": "NDTV Trending",
+          "link": "https://sports.ndtv.com/india-vs-zimbabwe-2027/ro-ko-set-for-eden-farewell-as-india-kick-off-world-cup-year-against-zimbabwe-12541203",
+          "headline": "Rohit Sharma set to play his 300th ODI at Eden Gardens on Sunday",
+          "summary": "India open their World Cup year against Zimbabwe on Sunday. Rohit Sharma is set for his 300th ODI, with Virat Kohli alongside him, in what NDTV bills as an Eden farewell for the pair.",
+          "blurb": "Sunday is a big one: Rohit Sharma is set to walk out for his 300th ODI at Eden Gardens, a ground he has a long bond with. Virat Kohli will be alongside him as India begin their World Cup year against Zimbabwe, and NDTV is calling it an Eden farewell for the two.",
+          "card": "cards/20270102-1537-31e6c3bca5ac-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Rohit's 300th ODI at Eden Gardens",
+      "hook": "300 ODIs, Eden Gardens and RoKo together 🏏",
+      "question": "What's your favourite Rohit Sharma memory at Eden Gardens?",
+      "hashtags": [
+        "#RohitSharma",
+        "#ViratKohli",
+        "#INDvZIM",
+        "#EdenGardens",
+        "#TeamIndia",
+        "#Cricket",
+        "#RoKo"
+      ],
+      "headline": "Rohit Sharma set to play his 300th ODI at Eden Gardens on Sunday",
+      "as_reel": true,
+      "auto_post_at": "2027-01-02T10:12:07.013793+00:00",
+      "explainer": [],
+      "use_explainer": false,
+      "reel": {
+        "hook": "A milestone night for Rohit Sharma at Eden",
+        "points": [
+          "Rohit is set to play his 300th ODI on Sunday",
+          "India face Zimbabwe to open their World Cup year",
+          "NDTV bills it as an Eden farewell for Rohit and Kohli"
+        ],
+        "voice": {
+          "file": "cards/20270102-1537-31e6c3bca5ac-voice.m4a",
+          "script": [
+            "A big milestone awaits Rohit Sharma.",
+            "He is set to play his three hundredth one day international at Eden Gardens.",
+            "The milestone match is due on Sunday.",
+            "India open their World Cup year against Zimbabwe, with Virat Kohli alongside Rohit.",
+            "NDTV bills the game as an Eden farewell for the pair.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.54,
+            6.9,
+            9.2,
+            14.5,
+            17.76
+          ],
+          "total": 20.29
+        },
+        "music": "news-welcome-to-the-games.mp3"
+      },
+      "tg_message_id": 1008,
+      "decided_at": "2027-01-02T10:08:06.100603+00:00"
+    },
+    {
+      "id": "21d06c951593",
+      "status": "posted",
+      "created_at": "2027-01-02T10:09:24.655432+00:00",
+      "slides": [
+        {
+          "id": "db7c5f647a44d6d0",
+          "title": "Iran-US War: PM Modi chairs high-level security meet with Amit Shah, Rajnath Singh and Ajit Doval",
+          "category": "india",
+          "source": "news24online.com",
+          "link": "https://news24online.com/india/iran-us-war-pm-modi-chairs-high-level-security-meet-with-amit-shah-rajnath-singh-and-ajit-doval/967997",
+          "headline": "PM Modi chairs top security meet on West Asia conflict, urges restraint",
+          "summary": "PM Modi chaired a Cabinet Committee on Security meeting to review the West Asia conflict and its possible impact on India. He urged all sides to show restraint and said the safety of Indians in the region, including seafarers, is the highest priority.",
+          "blurb": "PM Modi has reviewed the US-Israel-Iran conflict with Amit Shah, Rajnath Singh and NSA Ajit Doval, and says dialogue and diplomacy are the way forward. It matters here because many Indians live and work in West Asia, and energy supplies and trade are also a concern.",
+          "card": "cards/20270102-1539-21d06c951593-1.jpg",
+          "photo_card": "cards/20270102-1539-21d06c951593-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270102-1539-21d06c951593-1-src.jpg"
+        }
+      ],
+      "cover_title": "India reviews West Asia conflict",
+      "hook": "India is keeping a close watch on West Asia 🌍",
+      "question": "Do you have family or friends in West Asia right now? How are they doing?",
+      "hashtags": [
+        "#PMModi",
+        "#WestAsia",
+        "#IranUSConflict",
+        "#India",
+        "#IndiansAbroad",
+        "#EnergySecurity",
+        "#IndiaNews"
+      ],
+      "headline": "PM Modi chairs top security meet on West Asia conflict, urges restraint",
+      "as_reel": false,
+      "auto_post_at": "2027-01-02T10:14:24.655432+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "The Cabinet Committee on Security met on Saturday. Home Minister Amit Shah, Defence Minister Rajnath Singh and NSA Ajit Doval were among those present.",
+          "card": "cards/20270102-1539-21d06c951593-x2.jpg"
+        },
+        {
+          "title": "Why it matters",
+          "body": "Many Indians live and work in West Asia. The government is also watching energy supplies and trade routes, as major disruption could affect India's economic interests.",
+          "card": "cards/20270102-1539-21d06c951593-x3.jpg"
+        },
+        {
+          "title": "Indian killed in Dubai",
+          "body": "According to reports, an Indian national died when debris from an air defence interception fell on a building in Nad Al Sheba amid Iranian attacks. Two people were injured.",
+          "card": "cards/20270102-1539-21d06c951593-x4.jpg"
+        },
+        {
+          "title": "What else changed",
+          "body": "PM Modi's video meeting with all chief ministers, expected to focus on Free Trade Agreements and exports, has been rescheduled due to the West Asia situation.",
+          "card": "cards/20270102-1539-21d06c951593-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "West Asia conflict: what is India worried about?",
+        "points": [
+          "Safety of Indians, including seafarers, is top priority",
+          "Energy supplies and trade are also a concern",
+          "PM's meet with chief ministers has been rescheduled"
+        ],
+        "voice": {
+          "file": "cards/20270102-1539-21d06c951593-voice.m4a",
+          "script": [
+            "What worries India about the West Asia conflict?",
+            "Prime Minister Modi chaired a top security meeting and urged all sides to show restraint.",
+            "He said the safety of Indians there, including seafarers, comes first.",
+            "Energy supplies and trade are also major concerns.",
+            "His meeting with chief ministers has now been rescheduled.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            3.01,
+            8.33,
+            12.21,
+            15.61,
+            18.92
+          ],
+          "total": 21.44
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 1018,
+      "decided_at": "2027-01-02T10:10:25.791622+00:00",
+      "container_id": "18189366619442229",
+      "posted_at": "2027-01-02T10:11:27.070709+00:00",
+      "permalink": "https://www.instagram.com/p/DhsIdlLDbEV/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461509,
+  "tg_offset": 274461512,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-02T08:01:32.095749+00:00",
+  "last_auto_draft_at": "2027-01-02T10:06:44.751196+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7987,13 +8149,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 85,
+  "auto_format_index": 87,
   "ig_usage": {
-    "at": "2027-01-02T08:08:41.753847+00:00",
-    "calls": 7,
+    "at": "2027-01-02T10:14:04.378036+00:00",
+    "calls": 17,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":1}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -8033,9 +8195,22 @@
     }
   ],
   "music": {
-    "at": "2027-01-02T09:59:03.262335+00:00",
+    "at": "2027-01-02T10:08:05.750432+00:00",
     "tracks": 8,
     "unlocked": 8
   },
-  "shared": []
+  "shared": [],
+  "topic_log": [
+    {
+      "at": "2027-01-02T10:08:19.098857+00:00",
+      "topic": "India on US iran war",
+      "result": "drafted",
+      "articles": [
+        {
+          "url": "https://news24online.com/india/iran-us-war-pm-modi-chairs-high-level-security-meet-with-amit-shah-rajnath-singh-and-ajit-doval/967997",
+          "outcome": "drafted"
+        }
+      ]
+    }
+  ]
 }
