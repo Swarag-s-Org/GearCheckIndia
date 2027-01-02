@@ -7793,6 +7793,100 @@
       "posted_at": "2027-01-02T05:36:42.858064+00:00",
       "permalink": "https://www.instagram.com/p/DhrpBfQl09s/",
       "story_shared": true
+    },
+    {
+      "id": "74a081a0a5fc",
+      "status": "posted",
+      "created_at": "2027-01-02T08:01:57.239135+00:00",
+      "slides": [
+        {
+          "id": "c403a8d0a60e0c85",
+          "title": "Indian national killed in Dubai in Nad Al Sheba area in US-Iran war as debris falls - who was he? Still not known",
+          "category": "india",
+          "source": "Mint",
+          "link": "https://www.livemint.com/news/world/indian-national-killed-in-dubai-in-nad-al-sheba-area-in-us-iran-war-as-debris-falls-who-was-he-still-not-known-11798869420608.html",
+          "headline": "Indian national killed in Dubai as debris from air defence interception hits building",
+          "summary": "An Indian was killed and two others injured in Dubai's Nad Al Sheba area, the Dubai Media Office said. It came amid Iranian retaliatory strikes after US-Israeli attacks.",
+          "blurb": "Sad news from Dubai: an Indian national has died and two others were injured after debris from an air defence interception struck a building, according to the Dubai Media Office. With so many Indian families having loved ones in the Gulf, this one hits close to home.",
+          "card": "cards/20270102-1331-74a081a0a5fc-1.jpg",
+          "photo_card": "cards/20270102-1331-74a081a0a5fc-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270102-1331-74a081a0a5fc-1-src.jpg"
+        }
+      ],
+      "cover_title": "Indian killed in Dubai amid Iran strikes",
+      "hook": "The West Asia conflict has now claimed an Indian life in Dubai 🙏",
+      "question": "Do you have family or friends in the Gulf right now, and are they safe?",
+      "hashtags": [
+        "#Dubai",
+        "#UAE",
+        "#IndiansInUAE",
+        "#WestAsia",
+        "#Iran",
+        "#IndiaNews",
+        "#GulfNews"
+      ],
+      "headline": "Indian national killed in Dubai as debris from air defence interception hits building",
+      "as_reel": true,
+      "auto_post_at": "2027-01-02T08:06:57.239135+00:00",
+      "explainer": [
+        {
+          "title": "What happened",
+          "body": "Debris from an air defence interception hit a building in Nad Al Sheba on Saturday, the Dubai Media Office said. The two injured have received medical care.",
+          "card": "cards/20270102-1331-74a081a0a5fc-x2.jpg"
+        },
+        {
+          "title": "Advice for Indians",
+          "body": "India's missions in the UAE urged nationals to stay vigilant, follow local authorities and rely only on official sources. Both missions continue to function normally.",
+          "card": "cards/20270102-1331-74a081a0a5fc-x3.jpg"
+        },
+        {
+          "title": "Iran's claims",
+          "body": "Iran's Revolutionary Guard claimed it hit Israeli bases and US bases in the UAE, Qatar, Saudi Arabia and Kuwait, according to IRNA.",
+          "card": "cards/20270102-1331-74a081a0a5fc-x4.jpg"
+        },
+        {
+          "title": "Elsewhere in the Gulf",
+          "body": "Saudi Arabia's defence ministry said it intercepted and destroyed at least five ballistic missiles fired from Iran towards Al Kharj.",
+          "card": "cards/20270102-1331-74a081a0a5fc-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "An Indian has been killed in Dubai. Here's how",
+        "points": [
+          "Interception debris hit a building in Nad Al Sheba",
+          "Two others were injured and have received medical care",
+          "Indian missions urge nationals in the UAE to be cautious"
+        ],
+        "voice": {
+          "file": "cards/20270102-1331-74a081a0a5fc-voice.m4a",
+          "script": [
+            "An Indian national has been killed in Dubai.",
+            "The Dubai Media Office says debris from an air defence interception caused the death.",
+            "The debris fell on a building in the Nad Al Sheba area.",
+            "Two other people were injured and have received medical care.",
+            "India's missions have urged nationals in the U A E to be cautious.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.95,
+            7.88,
+            11.1,
+            14.45,
+            18.06
+          ],
+          "total": 20.59
+        },
+        "music": "tech-deep-techno-ambience.mp3"
+      },
+      "tg_message_id": 992,
+      "auto_posted": true,
+      "container_id": "18189356218442229",
+      "posted_at": "2027-01-02T08:08:22.304881+00:00",
+      "permalink": "https://www.instagram.com/reel/Dhr6VUaShNN/",
+      "story_shared": true
     }
   ],
   "tg_offset": 274461506,
@@ -7802,7 +7896,7 @@
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-02T05:31:19.929159+00:00",
+  "last_auto_draft_at": "2027-01-02T08:01:32.095749+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7810,13 +7904,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 83,
+  "auto_format_index": 84,
   "ig_usage": {
-    "at": "2027-01-02T05:38:39.709513+00:00",
-    "calls": 17,
+    "at": "2027-01-02T08:08:41.753847+00:00",
+    "calls": 7,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -7856,7 +7950,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-02T07:51:03.482509+00:00",
+    "at": "2027-01-02T08:03:02.363259+00:00",
     "tracks": 8,
     "unlocked": 8
   },
