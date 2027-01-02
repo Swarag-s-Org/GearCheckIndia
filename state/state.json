@@ -7699,16 +7699,110 @@
       "posted_at": "2027-01-02T04:08:45.019414+00:00",
       "permalink": "https://www.instagram.com/reel/Dhre6GdJrtC/",
       "story_shared": true
+    },
+    {
+      "id": "7727941fe25f",
+      "status": "posted",
+      "created_at": "2027-01-02T05:31:40.835415+00:00",
+      "slides": [
+        {
+          "id": "fbc3bbfccf9049e1",
+          "title": "Google Starts 2027 by Making the Pixel 11 Series Up to ₹15,000 More Expensive",
+          "category": "tech",
+          "source": "Smartprix",
+          "link": "https://www.smartprix.com/bytes/google-starts-2027-by-making-the-pixel-11-series-up-to-%e2%82%b915000-more-expensive/",
+          "headline": "Google Pixel 11 prices in India go up by as much as ₹15,000",
+          "summary": "The revised prices took effect on January 1, 2027, according to a report. The hike covers seven storage variants across the Pixel 11, 11 Pro, 11 Pro XL and 11 Pro Fold.",
+          "blurb": "Planning to buy a Pixel 11? It may now cost you up to ₹15,000 more in India, with the new prices effective from January 1, according to a report. Worth checking the latest price before you budget for one.",
+          "card": "cards/20270102-1101-7727941fe25f-1.jpg",
+          "photo_card": "cards/20270102-1101-7727941fe25f-1-photo.jpg",
+          "choice": "photo",
+          "photo_src": "cards/20270102-1101-7727941fe25f-1-src.jpg"
+        }
+      ],
+      "cover_title": "Pixel 11 gets costlier in India",
+      "hook": "New year, new price tag for Pixel fans 📱",
+      "question": "Would you still buy a Pixel 11 after this hike, or pick another phone?",
+      "hashtags": [
+        "#GooglePixel",
+        "#Pixel11",
+        "#Google",
+        "#Smartphones",
+        "#TechNews",
+        "#PriceHike",
+        "#GearCheckIndia"
+      ],
+      "headline": "Google Pixel 11 prices in India go up by as much as ₹15,000",
+      "as_reel": false,
+      "auto_post_at": "2027-01-02T05:36:40.835415+00:00",
+      "explainer": [
+        {
+          "title": "New prices",
+          "body": "The base Pixel 11 256GB now starts at ₹99,999. The Pixel 11 Pro Fold 512GB is now ₹1,96,999. Moneycontrol reported the revision, citing a note to channel partners.",
+          "card": "cards/20270102-1101-7727941fe25f-x2.jpg"
+        },
+        {
+          "title": "Temporary discount",
+          "body": "Google Store India has a ₹10,000 discount till January 31. It keeps 256GB models at old prices, while 512GB models still cost ₹5,000 more than before.",
+          "card": "cards/20270102-1101-7727941fe25f-x3.jpg"
+        },
+        {
+          "title": "Why the hike?",
+          "body": "Google hasn't publicly announced or explained it. Smartprix says rising memory and component costs are a likely reason. Offline stores may still have older stock at pre-hike prices.",
+          "card": "cards/20270102-1101-7727941fe25f-x4.jpg"
+        },
+        {
+          "title": "Not just India",
+          "body": "Prices are also up in the US, UK, Germany and Japan. In the US, the Pixel 11 Pro 256GB has gone from $1,099 to $1,199.",
+          "card": "cards/20270102-1101-7727941fe25f-x5.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "Buying a Pixel 11? Check the new price first",
+        "points": [
+          "Base Pixel 11 256GB now starts at ₹99,999",
+          "₹10,000 Google Store discount runs till January 31",
+          "Offline stores may still have old-price stock"
+        ],
+        "voice": {
+          "file": "cards/20270102-1101-7727941fe25f-voice.m4a",
+          "script": [
+            "Buying a Pixel eleven? Check this first.",
+            "Pixel eleven prices in India are up by as much as fifteen thousand rupees, according to reports.",
+            "The base model now starts at ninety-nine thousand, nine hundred and ninety-nine rupees.",
+            "Google Store has a ten thousand rupee discount until January thirty-first.",
+            "Some offline shops may still have stock at the old prices.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.58,
+            8.56,
+            13.73,
+            18.34,
+            21.56
+          ],
+          "total": 24.09
+        },
+        "music": "news-welcome-to-the-games.mp3"
+      },
+      "tg_message_id": 982,
+      "decided_at": "2027-01-02T05:35:42.429591+00:00",
+      "container_id": "18189344860442229",
+      "posted_at": "2027-01-02T05:36:42.858064+00:00",
+      "permalink": "https://www.instagram.com/p/DhrpBfQl09s/",
+      "story_shared": true
     }
   ],
-  "tg_offset": 274461505,
+  "tg_offset": 274461506,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
     "error": "RuntimeError: Telegram getUpdates failed: Bad Gateway",
     "last_seen": "2027-01-01T02:11:36.975720+00:00"
   },
-  "last_auto_draft_at": "2027-01-02T04:01:32.149233+00:00",
+  "last_auto_draft_at": "2027-01-02T05:31:19.929159+00:00",
   "reel_selftest": {
     "at": "2026-12-30T06:31:29.621310+00:00",
     "draft": "4ceb089aa22e",
@@ -7716,13 +7810,13 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 82,
+  "auto_format_index": 83,
   "ig_usage": {
-    "at": "2027-01-02T04:09:00.645869+00:00",
-    "calls": 7,
+    "at": "2027-01-02T05:38:39.709513+00:00",
+    "calls": 17,
     "usage": {
       "X-Business-Use-Case-Usage": "{\"1580319845159269\":[{\"type\":\"instagram\",\"call_count\":1,\"total_cputime\":1,\"total_time\":1,\"estimated_time_to_regain_access\":0}]}",
-      "X-App-Usage": "{\"call_count\":0,\"total_cputime\":0,\"total_time\":0}"
+      "X-App-Usage": "{\"call_count\":2,\"total_cputime\":0,\"total_time\":0}"
     }
   },
   "dedupe_done": "cleanup 2026-12-28T12:29",
@@ -7762,7 +7856,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-02T05:21:14.770480+00:00",
+    "at": "2027-01-02T05:32:52.700884+00:00",
     "tracks": 8,
     "unlocked": 8
   },
