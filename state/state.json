@@ -7887,9 +7887,92 @@
       "posted_at": "2027-01-02T08:08:22.304881+00:00",
       "permalink": "https://www.instagram.com/reel/Dhr6VUaShNN/",
       "story_shared": true
+    },
+    {
+      "id": "cf3ac3f07f24",
+      "status": "rejected",
+      "created_at": "2027-01-02T09:47:25.560565+00:00",
+      "slides": [
+        {
+          "id": "640bd2c6c48e3942",
+          "title": "Iran's Consulate General in Mazar-e-Sharif has issued a cryptic warning on X, posting \"Father of Missiles: SEE YOU SOON...\" following the US-Israel at",
+          "category": "world",
+          "source": "Shared news",
+          "link": "",
+          "headline": "Iran consulate posts cryptic 'Father of Missiles' warning on X",
+          "summary": "Iran's consulate in Mazar-e-Sharif wrote of a 'Father of Missiles' on X. The report links it to a US-Israel attack on Iran involving the 'Mother of All Bombs'. The post gave no details.",
+          "blurb": "Iran's consulate in Mazar-e-Sharif has posted \"Father of Missiles: SEE YOU SOON...\" on X. According to the report, it follows a US-Israel attack on Iran involving the 'Mother of All Bombs'. The post didn't explain the weapon or the warning, and it comes as Tehran-Washington tensions rise.",
+          "card": "cards/20270102-1517-cf3ac3f07f24-1.jpg",
+          "photo_card": null,
+          "choice": "card"
+        }
+      ],
+      "cover_title": "Iran's 'Father of Missiles' warning",
+      "hook": "A short post from an Iranian consulate is raising big questions 👀",
+      "question": "What do you think this message is meant to signal?",
+      "hashtags": [
+        "#Iran",
+        "#USA",
+        "#Israel",
+        "#MiddleEast",
+        "#WorldNews",
+        "#GearCheckIndia"
+      ],
+      "headline": "Iran consulate posts cryptic 'Father of Missiles' warning on X",
+      "as_reel": true,
+      "auto_post_at": "2027-01-02T09:52:25.560565+00:00",
+      "explainer": [
+        {
+          "title": "What was posted",
+          "body": "Iran's Consulate General in Mazar-e-Sharif wrote on X: \"Father of Missiles: SEE YOU SOON...\"",
+          "card": "cards/20270102-1517-cf3ac3f07f24-x2.jpg"
+        },
+        {
+          "title": "The context",
+          "body": "The warning followed the US-Israel attack on Iran involving the powerful 'Mother of All Bombs', according to the report. It comes amid escalating tensions between Tehran and Washington.",
+          "card": "cards/20270102-1517-cf3ac3f07f24-x3.jpg"
+        },
+        {
+          "title": "What's not known",
+          "body": "The post gave no details about the weapon or the warning itself.",
+          "card": "cards/20270102-1517-cf3ac3f07f24-x4.jpg"
+        }
+      ],
+      "use_explainer": true,
+      "reel": {
+        "hook": "'Father of Missiles': what is Iran hinting at?",
+        "points": [
+          "The post read: 'Father of Missiles: SEE YOU SOON...'",
+          "It followed a US-Israel attack on Iran, the report says",
+          "No details were given about the weapon or warning"
+        ],
+        "voice": {
+          "file": "cards/20270102-1517-cf3ac3f07f24-voice.m4a",
+          "script": [
+            "What is this 'Father of Missiles' warning?",
+            "Iran's consulate in Mazar-e-Sharif has posted a cryptic warning on X.",
+            "It read, Father of Missiles, see you soon.",
+            "The report says it followed a US-Israel attack on Iran.",
+            "The post gave no details about the weapon or the warning.",
+            "Follow Gear Check India for daily news."
+          ],
+          "starts": [
+            0.15,
+            2.44,
+            7.05,
+            9.44,
+            12.7,
+            15.93
+          ],
+          "total": 18.46
+        },
+        "music": "hiphop-hip-hop-02.mp3"
+      },
+      "tg_message_id": 1005,
+      "decided_at": "2027-01-02T09:48:28.050914+00:00"
     }
   ],
-  "tg_offset": 274461506,
+  "tg_offset": 274461509,
   "last_error": {
     "at": "2027-01-01T02:11:36.975702+00:00",
     "mode": "check",
@@ -7904,7 +7987,7 @@
     "container": "18188889061442229",
     "ok": true
   },
-  "auto_format_index": 84,
+  "auto_format_index": 85,
   "ig_usage": {
     "at": "2027-01-02T08:08:41.753847+00:00",
     "calls": 7,
@@ -7950,7 +8033,7 @@
     }
   ],
   "music": {
-    "at": "2027-01-02T09:31:23.510401+00:00",
+    "at": "2027-01-02T09:41:14.349542+00:00",
     "tracks": 8,
     "unlocked": 8
   },
